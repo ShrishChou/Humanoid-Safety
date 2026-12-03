@@ -14,4 +14,4 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export OMP_NUM_THREADS=1
 .venv/bin/python scripts/m3_push_sweep.py --walker "${WALKER:-sumo}" --shard "$SLURM_ARRAY_TASK_ID" \
-  --nshards "${SLURM_ARRAY_TASK_COUNT:-10}" --out "${OUT:-results/m3}"
+  --nshards "${NSHARDS:-10}" --out "${OUT:-results/m3}"

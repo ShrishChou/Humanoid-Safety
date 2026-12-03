@@ -62,7 +62,7 @@ def report(res: Path) -> str:
   for r in rows:
     states[(r["side"], r["impulse"], r["onset_k"], r["delay"])].append(r)
   Ls = sorted({r["person"] for r in rows if r["person"] != "absent"}, key=float)
-  out = [f"## {rows[0]['walker']}  ({len(rows)} branches, {len(states)} state x delay groups)", ""]
+  out = [f"## {res.name.removeprefix('e1_')} walker  ({len(rows)} branches, {len(states)} state x delay groups)", ""]
   for delay in sorted({k[3] for k in states}, key=int):
     gs = {k: g for k, g in states.items() if k[3] == delay}
     nom_fall = [k for k, g in gs.items() if next(r for r in g if r["cmd"] == "nominal"

@@ -1,11 +1,11 @@
 {
-  "git": "fedceec+dirty",
-  "python": "3.12.3",
-  "host": "node1602",
+  "git": "d1b4f54",
+  "python": "3.12.1",
+  "host": "node3310",
   "mujoco": "3.10.0",
   "onnxruntime": "1.32.0",
-  "scene": "assets/g1_flat",
-  "scene_sha": "9eb4b449e81d4f87",
+  "scene": "assets/g1fm_flat",
+  "scene_sha": "e481733d4ddde7b0",
   "sim_options": {
     "timestep": 0.005,
     "integrator": "implicitfast",
@@ -27,9 +27,9 @@
     "enableflags": [],
     "decimation": 4
   },
-  "policy": "/home/shrishc/G1-Force-Movement/logs/rsl_rl/humanoid_bimanual_reach/2026-12-03_12-46-11_g1fm-s1-seed0/model_3999.onnx",
-  "policy_sha": "4ae347746d097028",
-  "policy_run": "2026-12-03_12-46-11_g1fm-s1-seed0/model_3999.pt",
+  "policy": "/home/shrishc/G1-Force-Movement/logs/rsl_rl/humanoid_bimanual_reach/2026-12-03_13-40-36_g1fm-s1p-seed0/model_9999.onnx",
+  "policy_sha": "50cf282e0f21d267",
+  "policy_run": "2026-12-03_13-40-36_g1fm-s1p-seed0/model_9999.pt",
   "push_grid": {
     "speed": [
       0.0,

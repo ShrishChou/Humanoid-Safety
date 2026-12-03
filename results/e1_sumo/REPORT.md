@@ -1,6 +1,6 @@
 # E1 redirection
 
-## sumo  (4032 branches, 96 state x delay groups)
+## sumo walker  (4032 branches, 96 state x delay groups)
 
 ### command change 0 ms after push onset
 

@@ -1,0 +1,93 @@
+{
+  "git": "fedceec+dirty",
+  "python": "3.12.3",
+  "host": "node1602",
+  "mujoco": "3.10.0",
+  "onnxruntime": "1.32.0",
+  "scene": "assets/g1fm_flat",
+  "scene_sha": "e481733d4ddde7b0",
+  "sim_options": {
+    "timestep": 0.005,
+    "integrator": "implicitfast",
+    "impratio": 1.0,
+    "cone": "pyramidal",
+    "jacobian": "auto",
+    "solver": "newton",
+    "iterations": 10,
+    "tolerance": 1e-08,
+    "ls_iterations": 20,
+    "ls_tolerance": 0.01,
+    "ccd_iterations": 50,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "disableflags": [],
+    "enableflags": [],
+    "decimation": 4
+  },
+  "policy": "/home/shrishc/G1-Force-Movement/logs/rsl_rl/humanoid_bimanual_reach/2026-12-03_12-46-11_g1fm-s1-seed0/model_3999.onnx",
+  "policy_sha": "4ae347746d097028",
+  "policy_run": "2026-12-03_12-46-11_g1fm-s1-seed0/model_3999.pt",
+  "push_grid": {
+    "speed": [
+      0.0,
+      0.6
+    ],
+    "point": [
+      "pelvis",
+      "chest"
+    ],
+    "dir_deg": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "impulse": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60
+    ]
+  },
+  "slip_grid": {
+    "speed": [
+      0.3,
+      0.6,
+      1.0
+    ],
+    "mu": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      1.0
+    ],
+    "ahead": [
+      0.25,
+      0.29,
+      0.33,
+      0.37,
+      0.41,
+      0.45,
+      0.49,
+      0.53,
+      0.57,
+      0.61,
+      0.65,
+      0.69
+    ]
+  }
+}

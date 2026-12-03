@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 from pathlib import Path
 
 import imageio.v2 as imageio
@@ -67,7 +68,9 @@ def main() -> None:
   a = ap.parse_args()
   out = Path(a.out) if a.out else Path(a.cases).parent / "videos"
   out.mkdir(parents=True, exist_ok=True)
-  walker = OnnxWalker()
+  # replay with the walker the sweep ran (recorded in the sweep's manifest)
+  man = json.loads((Path(a.cases).parent / "manifest.json").read_text())
+  walker = OnnxWalker(Path(man["policy"]))
   with open(a.cases) as f:
     rows = list(csv.DictReader(f))
   for row in rows:

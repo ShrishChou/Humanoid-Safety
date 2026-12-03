@@ -59,6 +59,38 @@ waits.
    injury. Report contact counts and impulses, vary proxy size and posture, and do not use the
    word "safe" in results.
 
+## Walker choice and redirection (E1), 2026-12-03
+
+Three walkers, all evaluated in the same CPU harness:
+
+- **SUMO walker**: the external mjlab velocity policy.
+- **Reach walker**: the first stage of the G1-Force-Movement FALCON port, trained with walking plus a hand-reach command and no torso disturbance (4000 iterations).
+- **Torso-load walker**: the reach walker fine-tuned for 10,000 iterations with sustained torso-wrench disturbances.
+
+The force-aware stage of the FALCON port (hand forces, dual agent) has not been trained or evaluated yet.
+
+| | SUMO | reach | torso-load |
+|---|---|---|---|
+| Clean walking 0–1 m/s, falls | 0/20 | 0/20 | 0/20 |
+| Speed achieved at a 1.0 m/s command | 0.95 | 1.00 | 0.66 |
+| Heading drift over 8 s | 3° | 6–15° | 27–33° |
+| Body tilt while walking | 2–3° | 13–15° | 19–20° |
+| Push fall rate, walking 0.6 m/s, 30 / 40 / 60 N·s | 0.39 / 0.56 / 0.65 | 0.09 / 0.53 / 0.81 | 0.00 / 0.19 / 0.54 |
+| Slip falls (of 36) at μ 0.1 / 0.2 | 5 / 0 | 21 / 1 | 17 / 16 |
+| E1: states where the nominal command falls (of 48; 15–30 N·s) | 13 | 3 | 0 |
+| E1: first-step lateral spread across commands (median std) | 11.5 cm | 7.1 cm | 4.3 cm |
+| E1, person at 0.8 m: nominal touches / a command avoids / contact unavoidable (of 48) | 35 / 9 / 25 | 47 / 9 / 37 | 43 / 10 / 33 |
+| E1, person at 1.1 m: nominal touches / a command avoids / contact unavoidable (of 48) | 18 / 6 / 12 | 26 / 10 / 15 | 17 / 6 / 11 |
+
+What the table shows:
+
+- **Balance is no longer the limit.** The torso-load walker survives every E1 state under every command, and it falls far less at 40 N·s than the other two walkers.
+- **Steering is the limit.** The more robust the walker, the less a command change moves its recovery step: 4 cm for the torso-load walker against 11 cm for SUMO. With a person within 1.1 m of the route, a constant command avoids contact in only 6–10 of 48 states. Contact cannot be avoided by any command in 11–37 of 48.
+- **Hand commands do not help.** Tucking the hands, or reaching toward the push, never lowers the contact rate. Tucking raises the peak force on the person from about 700 N to about 800–900 N. Peak forces are against an immovable capsule, so they are upper bounds.
+- **There are regressions.** The torso-load walker slips at μ 0.2 (16/36 falls, against 0–1 for the others), and it tracks speed and heading poorly.
+
+Next step: find the ceiling of command-level steering with a search over time-varying command sequences, before training anything. If that ceiling is still low, the case for extending the motor policy is made: a walker that takes person-relative input, or a recovery-step target. If it is high, a supervisor that issues command sequences is enough.
+
 ## Order of work and exit gates
 
 | Step | Work | Exit gate (advance only when true) | Compute |

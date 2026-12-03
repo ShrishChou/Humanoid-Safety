@@ -13,4 +13,4 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export OMP_NUM_THREADS=1
 .venv/bin/python scripts/e1_redirect.py --walker "${WALKER:-sumo}" --shard "$SLURM_ARRAY_TASK_ID" \
-  --nshards "${SLURM_ARRAY_TASK_COUNT:-8}" --out "${OUT:-results/e1_sumo}"
+  --nshards "${NSHARDS:-8}" --out "${OUT:-results/e1_sumo}"

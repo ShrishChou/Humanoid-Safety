@@ -1,0 +1,46 @@
+{
+  "git": "fedceec+dirty",
+  "python": "3.12.16",
+  "host": "login007",
+  "mujoco": "3.10.0",
+  "onnxruntime": "1.32.0",
+  "scene": "assets/g1fm_flat",
+  "scene_sha": "e481733d4ddde7b0",
+  "sim_options": {
+    "timestep": 0.005,
+    "integrator": "implicitfast",
+    "impratio": 1.0,
+    "cone": "pyramidal",
+    "jacobian": "auto",
+    "solver": "newton",
+    "iterations": 10,
+    "tolerance": 1e-08,
+    "ls_iterations": 20,
+    "ls_tolerance": 0.01,
+    "ccd_iterations": 50,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "disableflags": [],
+    "enableflags": [],
+    "decimation": 4
+  },
+  "policy": "/home/shrishc/G1-Force-Movement/logs/rsl_rl/humanoid_bimanual_reach/2026-12-03_12-46-11_g1fm-s1-seed0/model_3999.onnx",
+  "policy_sha": "4ae347746d097028",
+  "policy_run": "2026-12-03_12-46-11_g1fm-s1-seed0/model_3999.pt",
+  "speeds": [
+    0.0,
+    0.3,
+    0.6,
+    1.0
+  ],
+  "onsets": [
+    0.0,
+    0.13,
+    0.27,
+    0.41,
+    0.55
+  ]
+}

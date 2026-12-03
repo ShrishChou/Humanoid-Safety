@@ -11,7 +11,7 @@ from pathlib import Path
 import mujoco
 import onnxruntime
 
-from hsafe.model import DEFAULT_SCENE, ROOT, sim_options
+from hsafe.model import ASSET_DIR, ROOT, sim_options
 
 
 def sha256(p: Path) -> str:
@@ -30,11 +30,12 @@ def git_rev() -> str:
 
 
 def manifest(walker, extra: dict | None = None) -> dict:
+  scene = ASSET_DIR / walker.scene
   return {
     "git": git_rev(), "python": platform.python_version(), "host": platform.node(),
     "mujoco": mujoco.__version__, "onnxruntime": onnxruntime.__version__,
-    "scene": str(DEFAULT_SCENE.relative_to(ROOT)), "scene_sha": sha256(DEFAULT_SCENE / "scene.xml"),
-    "sim_options": sim_options(),
+    "scene": str(scene.relative_to(ROOT)), "scene_sha": sha256(scene / "scene.xml"),
+    "sim_options": sim_options(scene),
     "policy": str(walker.path), "policy_sha": sha256(walker.path), "policy_run": walker.meta.run_path,
     **(extra or {}),
   }
