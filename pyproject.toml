@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hsafe"
+version = "0.1.0"
+description = "Human-aware fall recovery supervisor for the Unitree G1 (MuJoCo)."
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    # Same mjlab revision as ~/quadcoop (v1.5.0 + 1 commit): GPU training of walker / recovery policies,
+    # and the source of the G1 MJCF + actuator model that the CPU harness loads.
+    "mjlab @ git+https://github.com/mujocolab/mjlab.git@c0e0648d21324aaf922467bfa67782ed877d8c19",
+    "mujoco-warp==3.10.0.1",
+    "mujoco==3.10.0",
+    "onnxruntime>=1.20",
+    "matplotlib",
+    "pyyaml",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
