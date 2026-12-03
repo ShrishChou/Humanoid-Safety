@@ -62,15 +62,15 @@ def main() -> None:
     F = imp / 0.1
     push = Push(sim.t, 0.1, (-np.sin(yaw) * side * F, np.cos(yaw) * side * F, 0.0),
                 "torso_link", (0.0, 0.0, 0.25))
-    for (cname, cmd), delay, L in itertools.product(command_set(SPEED, side).items(), DELAYS, PERSON_L):
+    for (cname, cmd), delay, L in itertools.product(command_set(SPEED, side, walker.uses_hands).items(), DELAYS, PERSON_L):
       xy = None if L is None else tuple(p0 + R @ np.array([AHEAD, side * L]))
       r = branch(sim, snap, push, side, cmd, delay, xy, HORIZON, frame)
       rows.append({"walker": a.walker if a.walker == "sumo" else Path(a.walker).parent.name,
                    "side": side, "impulse": imp, "onset_k": k, "cmd": cname, "delay": delay,
                    "person": "absent" if L is None else f"{L:.1f}", **r})
     print(f"[{time.time() - t0:6.1f}s] side={side:+d} imp={imp} onset={k}: "
-          f"{sum(r['fell'] for r in rows[-len(PERSON_L) * len(DELAYS) * 7:])} falls, "
-          f"{sum(r['person_contact'] for r in rows[-len(PERSON_L) * len(DELAYS) * 7:])} contacts", flush=True)
+          f"{sum(r['fell'] for r in rows[-len(PERSON_L) * len(DELAYS) * len(command_set(SPEED, side, walker.uses_hands)):])} falls, "
+          f"{sum(r['person_contact'] for r in rows[-len(PERSON_L) * len(DELAYS) * len(command_set(SPEED, side, walker.uses_hands)):])} contacts", flush=True)
   out = Path(a.out)
   (out / "shards").mkdir(parents=True, exist_ok=True)
   p = out / "shards" / f"shard{a.shard:03d}of{a.nshards:03d}.csv"

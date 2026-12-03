@@ -65,8 +65,19 @@ def person_contact(sim: G1Sim) -> float:
 
 
 # Alternative task commands, expressed relative to the push: `away` is the push direction (+1 left).
-def command_set(speed: float, side: int) -> dict[str, tuple[float, float, float]]:
-  return {
+HANDS_TUCK = (0.2, 0.05, 0.05, 0.2, -0.05, 0.05)      # pelvis frame: hands low and close in
+
+
+def hands_toward(side: int) -> tuple:
+  """Push-side hand reaches out and up toward the push side; the other hand tucks."""
+  out = (0.3, 0.35 * side, 0.3)
+  tuck = (0.2, -0.05 * side, 0.05)
+  return (out + tuck) if side > 0 else (tuck + out)
+
+
+def command_set(speed: float, side: int, hands: bool = False) -> dict[str, tuple]:
+  """name -> twist, or name -> (twist, hand targets) for hand-command walkers."""
+  cmds = {
     "nominal": (speed, 0.0, 0.0),
     "stop": (0.0, 0.0, 0.0),
     "slow": (0.5 * speed, 0.0, 0.0),
@@ -75,6 +86,13 @@ def command_set(speed: float, side: int) -> dict[str, tuple[float, float, float]
     "turn_away": (speed, 0.0, -0.8 * side),          # yaw away from the push side
     "back_off": (-0.3, -0.3 * side, 0.0),
   }
+  if hands:
+    cmds.update({
+      "hands_tuck": ((speed, 0.0, 0.0), HANDS_TUCK),
+      "hands_toward_push": ((speed, 0.0, 0.0), hands_toward(side)),
+      "stop_hands_tuck": ((0.0, 0.0, 0.0), HANDS_TUCK),
+    })
+  return cmds
 
 
 def _heading_frame(sim: G1Sim):
@@ -97,7 +115,11 @@ def branch(sim: G1Sim, snap, push: Push, side: int, cmd, delay_ticks: int, perso
   feet_xy = []
   for k in range(int(round(horizon / sim.ctrl_dt))):
     if k == delay_ticks:
-      sim.command(cmd)
+      if len(cmd) == 2:            # (twist, hand targets)
+        sim.command(cmd[0])
+        sim.exec.hands = np.asarray(cmd[1], float)
+      else:
+        sim.command(cmd)
     rec = sim.step()
     f = person_contact(sim)
     if f > 1.0 and t_contact is None:

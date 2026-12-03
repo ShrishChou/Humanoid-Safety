@@ -15,7 +15,7 @@ from typing import Callable, Protocol
 import mujoco
 import numpy as np
 
-from hsafe.model import build_model, sim_options
+from hsafe.model import ASSET_DIR, build_model, sim_options
 from hsafe.walker import OnnxWalker, RobotIO
 
 STATE_SPEC = mujoco.mjtState.mjSTATE_INTEGRATION
@@ -150,9 +150,10 @@ class G1Sim:
   def __init__(self, walker: OnnxWalker | None = None,
                scene_edit: Callable[[mujoco.MjSpec], None] | None = None, seed: int = 0):
     self.walker = walker or OnnxWalker()
-    self.m = build_model(scene_edit)
+    scene_dir = ASSET_DIR / self.walker.scene
+    self.m = build_model(scene_edit, scene_dir=scene_dir)
     self.d = mujoco.MjData(self.m)
-    self.decimation = sim_options()["decimation"]
+    self.decimation = sim_options(scene_dir)["decimation"]
     self.ctrl_dt = self.m.opt.timestep * self.decimation
     self.io = RobotIO(self.m, self.walker.meta)
     self.rng = np.random.default_rng(seed)

@@ -1,0 +1,21 @@
+{
+  "timestep": 0.005,
+  "integrator": "implicitfast",
+  "impratio": 1.0,
+  "cone": "pyramidal",
+  "jacobian": "auto",
+  "solver": "newton",
+  "iterations": 10,
+  "tolerance": 1e-08,
+  "ls_iterations": 20,
+  "ls_tolerance": 0.01,
+  "ccd_iterations": 50,
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "disableflags": [],
+  "enableflags": [],
+  "decimation": 4
+}

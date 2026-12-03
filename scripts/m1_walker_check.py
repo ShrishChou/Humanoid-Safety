@@ -20,6 +20,7 @@ import numpy as np
 from hsafe import manifest
 from hsafe.gait import gait_stats
 from hsafe.sim import G1Sim
+from hsafe.walker import SUMO_POLICY, OnnxWalker
 
 SPEEDS = (0.0, 0.3, 0.6, 1.0)
 ONSETS = (0.0, 0.13, 0.27, 0.41, 0.55)   # command onset delays after a 1.5 s stand, s
@@ -49,8 +50,8 @@ def palm_clearance(sim: G1Sim) -> tuple[float, float]:
   return float(to_floor), float(min(body))
 
 
-def run_one(speed: float, onset: float) -> tuple[dict, np.ndarray]:
-  sim = G1Sim()
+def run_one(speed: float, onset: float, walker=None) -> tuple[dict, np.ndarray]:
+  sim = G1Sim(walker)
   fall = sim.run(1.5)
   if onset:
     fall = fall or sim.run(onset)
@@ -86,13 +87,15 @@ def run_one(speed: float, onset: float) -> tuple[dict, np.ndarray]:
 def main() -> None:
   ap = argparse.ArgumentParser()
   ap.add_argument("--out", default="results/m1")
+  ap.add_argument("--walker", default="sumo", help="'sumo' or a path to an exported ONNX policy")
   a = ap.parse_args()
+  walker = OnnxWalker(SUMO_POLICY if a.walker == "sumo" else Path(a.walker))
   out = Path(a.out)
   (out / "replays").mkdir(parents=True, exist_ok=True)
   rows = []
   for v in SPEEDS:
     for o in ONSETS:
-      r, q = run_one(v, o)
+      r, q = run_one(v, o, walker)
       rows.append(r)
       np.savez_compressed(out / "replays" / f"walk_v{v:.1f}_o{o:.2f}.npz", qpos=q, dt=0.02)
       print(f"v={v:.1f} onset={o:.2f} fall={r['fall']} vx={r['vx_mean']:+.2f} vy={r['vy_mean']:+.2f} "
@@ -100,7 +103,7 @@ def main() -> None:
             f"track95={r['track_err_p95']:.3f} palm_floor={r['palm_floor_min']:.2f} "
             f"palm_body={r['palm_body_min']:.3f}")
   (out / "walker_check.json").write_text(json.dumps(rows, indent=1))
-  manifest.write(out / "manifest.json", G1Sim().walker, {"speeds": SPEEDS, "onsets": ONSETS})
+  manifest.write(out / "manifest.json", walker, {"speeds": SPEEDS, "onsets": ONSETS})
 
 
 if __name__ == "__main__":

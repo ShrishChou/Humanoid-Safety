@@ -60,6 +60,8 @@ class OnnxWalker:
       obs_names=md["observation_names"].split(","),
       run_path=md.get("run_path", "?"),
     )
+    # scene the policy was trained in (assets/<scene>); SUMO's file predates this key -> g1_flat
+    self.scene = md.get("scene", "g1_flat")
     unknown = [n for n in self.meta.obs_names if n not in OBS_DIMS]
     assert not unknown, f"harness cannot build observation terms {unknown}"
     self.nj = len(self.meta.joint_names)

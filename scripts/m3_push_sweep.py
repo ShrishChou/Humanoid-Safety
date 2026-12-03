@@ -24,7 +24,7 @@ from pathlib import Path
 
 from hsafe import manifest
 from hsafe.sweep import PUSH_GRID, SLIP_GRID, run_push_condition, run_slip_condition
-from hsafe.walker import OnnxWalker
+from hsafe.walker import SUMO_POLICY, OnnxWalker
 
 
 def main() -> None:
@@ -32,6 +32,7 @@ def main() -> None:
   ap.add_argument("--shard", type=int, default=0)
   ap.add_argument("--nshards", type=int, default=1)
   ap.add_argument("--out", default="results/m3")
+  ap.add_argument("--walker", default="sumo", help="'sumo' or a path to an exported ONNX policy")
   ap.add_argument("--quick", action="store_true", help="tiny grid for a smoke test")
   a = ap.parse_args()
   out = Path(a.out)
@@ -44,7 +45,7 @@ def main() -> None:
     jobs = [("push", (0.6, "chest", 90)), ("slip", (0.6, 0.05))]
   jobs = jobs[a.shard::a.nshards]
 
-  walker = OnnxWalker()
+  walker = OnnxWalker(SUMO_POLICY if a.walker == "sumo" else Path(a.walker))
   rows: list[dict] = []
   t0 = time.time()
   for kind, c in jobs:
