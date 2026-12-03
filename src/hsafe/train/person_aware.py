@@ -13,8 +13,9 @@ hand reach, torso wrench DR, random pushes); added:
   observation       person_rel = (dx, dy) of the person in the pelvis yaw frame (clipped to 3 m) and
                     a present flag; appended last, so the torso-load checkpoint loads with zero-
                     initialised new input weights (G1-Force-Movement's obs-growth loader)
-  rewards           person_contact: -(found + |F| / 200 N, capped at 10) per step
-                    person_clearance: -(relu(0.35 - pelvis surface distance) / 0.35)
+  rewards           person_contact: -w_c (found + |F| / 200 N, capped at 10) per step
+                    person_clearance: -w_k relu(0.35 - pelvis surface distance) / 0.35
+                    (w_c, w_k from PA_CONTACT_W / PA_CLEAR_W, default 1)
 
 Runs in the G1-Force-Movement venv via scripts/train_person_aware.py.
 """
@@ -22,6 +23,7 @@ Runs in the G1-Force-Movement venv via scripts/train_person_aware.py.
 from __future__ import annotations
 
 import math
+import os
 
 import mujoco
 import torch
@@ -139,8 +141,10 @@ def person_aware_env_cfg(play: bool = False):
   cfg.events["person"] = EventTermCfg(func=place_person_and_push, mode="interval", interval_range_s=(2.0, 4.0))
   for group in ("actor", "critic"):
     cfg.observations[group].terms["person_rel"] = ObservationTermCfg(func=person_rel)
-  cfg.rewards["person_contact"] = RewardTermCfg(func=person_contact, weight=-1.0)
-  cfg.rewards["person_clearance"] = RewardTermCfg(func=person_clearance, weight=-1.0)
+  cfg.rewards["person_contact"] = RewardTermCfg(func=person_contact,
+                                                weight=-float(os.environ.get("PA_CONTACT_W", "1.0")))
+  cfg.rewards["person_clearance"] = RewardTermCfg(func=person_clearance,
+                                                  weight=-float(os.environ.get("PA_CLEAR_W", "1.0")))
   return cfg
 
 

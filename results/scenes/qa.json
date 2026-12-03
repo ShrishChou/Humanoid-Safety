@@ -1,0 +1,1187 @@
+{
+ "house_living/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 86,
+  "nbody": 44,
+  "ngeom": 352,
+  "objects": [
+   "sofa",
+   "coffee_table",
+   "armchair",
+   "side_table",
+   "console_table",
+   "tv",
+   "bookshelf",
+   "ottoman",
+   "box_cardboard",
+   "stroller"
+  ],
+  "people": [
+   [
+    4.2,
+    0.85
+   ],
+   [
+    6.8,
+    -0.7
+   ]
+  ]
+ },
+ "house_living/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 90,
+  "nbody": 44,
+  "ngeom": 343,
+  "objects": [
+   "sofa_b",
+   "coffee_table",
+   "armchair_modern",
+   "side_table",
+   "console_table",
+   "tv",
+   "bookshelf",
+   "ottoman",
+   "box_cardboard",
+   "stroller"
+  ],
+  "people": [
+   [
+    4.22473611332846,
+    0.7607564816181482
+   ],
+   [
+    6.596391205265076,
+    -0.5120298347135469
+   ]
+  ]
+ },
+ "house_living/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700599949,
+  "ncon": 90,
+  "nbody": 43,
+  "ngeom": 314,
+  "objects": [
+   "sofa",
+   "coffee_table",
+   "armchair",
+   "side_table",
+   "console_table",
+   "tv",
+   "bookshelf",
+   "ottoman",
+   "box_cardboard"
+  ],
+  "people": [
+   [
+    4.3653383654836135,
+    0.7772586402461497
+   ],
+   [
+    7.054530137904094,
+    -0.711636045833697
+   ]
+  ]
+ },
+ "house_dining/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700599949,
+  "ncon": 69,
+  "nbody": 44,
+  "ngeom": 294,
+  "objects": [
+   "dining_table",
+   "dining_chair",
+   "dining_chair",
+   "dining_chair",
+   "dining_chair",
+   "bar_stool",
+   "bar_stool",
+   "bar_stool",
+   "cabinet",
+   "nightstand"
+  ],
+  "people": [
+   [
+    4.75,
+    1.0
+   ],
+   [
+    5.6,
+    -1.5
+   ]
+  ]
+ },
+ "house_dining/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700599949,
+  "ncon": 69,
+  "nbody": 44,
+  "ngeom": 294,
+  "objects": [
+   "dining_table",
+   "dining_chair",
+   "dining_chair",
+   "dining_chair",
+   "dining_chair",
+   "bar_stool",
+   "bar_stool",
+   "bar_stool",
+   "cabinet",
+   "nightstand"
+  ],
+  "people": [
+   [
+    4.903069275272931,
+    1.0082453711094868
+   ],
+   [
+    5.466134722427222,
+    -1.6357391964899493
+   ]
+  ]
+ },
+ "house_dining/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700599949,
+  "ncon": 69,
+  "nbody": 44,
+  "ngeom": 294,
+  "objects": [
+   "dining_table",
+   "dining_chair",
+   "dining_chair",
+   "dining_chair",
+   "dining_chair",
+   "bar_stool",
+   "bar_stool",
+   "bar_stool",
+   "cabinet",
+   "nightstand"
+  ],
+  "people": [
+   [
+    4.786481253720755,
+    0.9941819770831515
+   ],
+   [
+    5.716255305321337,
+    -1.6571170766185648
+   ]
+  ]
+ },
+ "house_hallway/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 56,
+  "nbody": 43,
+  "ngeom": 228,
+  "objects": [
+   "console_table",
+   "teacher_desk",
+   "office_chair",
+   "bookshelf",
+   "wheelchair",
+   "box_cardboard"
+  ],
+  "people": [
+   [
+    5.2,
+    0.35
+   ],
+   [
+    6.6,
+    -0.9
+   ]
+  ]
+ },
+ "house_hallway/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 56,
+  "nbody": 43,
+  "ngeom": 228,
+  "objects": [
+   "console_table",
+   "teacher_desk",
+   "office_chair",
+   "bookshelf",
+   "wheelchair",
+   "box_cardboard"
+  ],
+  "people": [
+   [
+    5.097839029899456,
+    0.43652861102852125
+   ],
+   [
+    6.481916897574987,
+    -0.9186008442077394
+   ]
+  ]
+ },
+ "house_hallway/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 56,
+  "nbody": 43,
+  "ngeom": 228,
+  "objects": [
+   "console_table",
+   "teacher_desk",
+   "office_chair",
+   "bookshelf",
+   "wheelchair",
+   "box_cardboard"
+  ],
+  "people": [
+   [
+    5.159578474482872,
+    0.40078918957235604
+   ],
+   [
+    6.553670803962076,
+    -0.8467262402903535
+   ]
+  ]
+ },
+ "factory_aisle/seed0": {
+  "fell": null,
+  "moved": {
+   "obj23_ladder": 0.045
+  },
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 93,
+  "nbody": 53,
+  "ngeom": 495,
+  "objects": [
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "storage_cart",
+   "hand_truck",
+   "drum_steel",
+   "crate_plastic",
+   "ladder"
+  ],
+  "people": [
+   [
+    5.0,
+    -0.65
+   ],
+   [
+    7.1,
+    0.5
+   ]
+  ]
+ },
+ "factory_aisle/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 92,
+  "nbody": 52,
+  "ngeom": 463,
+  "objects": [
+   "shelves_steel_b",
+   "shelves_steel_b",
+   "shelves_steel",
+   "shelves_steel_b",
+   "shelves_steel_b",
+   "shelves_steel_b",
+   "shelves_steel_b",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel_b",
+   "shelves_steel",
+   "shelves_steel",
+   "storage_cart",
+   "hand_truck",
+   "drum_steel",
+   "crate_plastic"
+  ],
+  "people": [
+   [
+    4.718337628627966,
+    -0.5860746561761446
+   ],
+   [
+    7.1733147624013025,
+    0.5574193883109602
+   ]
+  ]
+ },
+ "factory_aisle/seed2": {
+  "fell": null,
+  "moved": {
+   "obj23_ladder": 0.045
+  },
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 94,
+  "nbody": 53,
+  "ngeom": 489,
+  "objects": [
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel_b",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel_b",
+   "shelves_steel_b",
+   "shelves_steel_b",
+   "shelves_steel_b",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel",
+   "shelves_steel_b",
+   "storage_cart",
+   "hand_truck",
+   "drum_steel",
+   "crate_plastic",
+   "ladder"
+  ],
+  "people": [
+   [
+    4.9651444967052445,
+    -0.5704531705813649
+   ],
+   [
+    7.234073281876912,
+    0.4770190268961633
+   ]
+  ]
+ },
+ "factory_workcell/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00013936115872303922,
+  "ncon": 92,
+  "nbody": 44,
+  "ngeom": 415,
+  "objects": [
+   "drill_press",
+   "tool_chest",
+   "welding_cart",
+   "tool_cart",
+   "generator",
+   "metal_stool",
+   "wet_floor_sign",
+   "plastic_container",
+   "drum_b",
+   "propane_tank"
+  ],
+  "people": [
+   [
+    3.4,
+    1.25
+   ],
+   [
+    4.8,
+    -0.7
+   ]
+  ]
+ },
+ "factory_workcell/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00016023008299503871,
+  "ncon": 92,
+  "nbody": 44,
+  "ngeom": 415,
+  "objects": [
+   "drill_press",
+   "tool_chest",
+   "welding_cart",
+   "tool_cart",
+   "generator",
+   "metal_stool",
+   "wet_floor_sign",
+   "plastic_container",
+   "drum_b",
+   "propane_tank"
+  ],
+  "people": [
+   [
+    3.500145869052021,
+    1.206081751597208
+   ],
+   [
+    4.791114584658981,
+    -0.5557788400596284
+   ]
+  ]
+ },
+ "factory_workcell/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00012292138355726734,
+  "ncon": 92,
+  "nbody": 44,
+  "ngeom": 415,
+  "objects": [
+   "drill_press",
+   "tool_chest",
+   "welding_cart",
+   "tool_cart",
+   "generator",
+   "metal_stool",
+   "wet_floor_sign",
+   "plastic_container",
+   "drum_b",
+   "propane_tank"
+  ],
+  "people": [
+   [
+    3.3383842662286933,
+    1.2522131947139155
+   ],
+   [
+    5.034725645700347,
+    -0.6173308172581932
+   ]
+  ]
+ },
+ "factory_loading/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 106,
+  "nbody": 52,
+  "ngeom": 458,
+  "objects": [
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "hand_truck",
+   "storage_cart",
+   "propane_tank",
+   "propane_tank",
+   "crate_plastic"
+  ],
+  "people": [
+   [
+    3.9,
+    0.7
+   ],
+   [
+    6.2,
+    -0.45
+   ]
+  ]
+ },
+ "factory_loading/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 98,
+  "nbody": 50,
+  "ngeom": 420,
+  "objects": [
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "hand_truck",
+   "storage_cart",
+   "propane_tank",
+   "propane_tank",
+   "crate_plastic"
+  ],
+  "people": [
+   [
+    3.9056975289129054,
+    0.7021777768933065
+   ],
+   [
+    6.351818124621307,
+    -0.5204155928430088
+   ]
+  ]
+ },
+ "factory_loading/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.0005759965253393898,
+  "ncon": 110,
+  "nbody": 51,
+  "ngeom": 439,
+  "objects": [
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "crate_wood",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "box_cardboard",
+   "hand_truck",
+   "storage_cart",
+   "propane_tank",
+   "propane_tank",
+   "crate_plastic"
+  ],
+  "people": [
+   [
+    3.7297340346114085,
+    0.6201407204036953
+   ],
+   [
+    5.923162477952581,
+    -0.4096101047228021
+   ]
+  ]
+ },
+ "school_classroom/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 151,
+  "nbody": 64,
+  "ngeom": 709,
+  "objects": [
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "teacher_desk",
+   "office_chair",
+   "bookshelf_worn",
+   "projector_screen",
+   "trash_can"
+  ],
+  "people": [
+   [
+    2.8,
+    0.55
+   ],
+   [
+    5.2,
+    -0.6
+   ]
+  ]
+ },
+ "school_classroom/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 143,
+  "nbody": 62,
+  "ngeom": 666,
+  "objects": [
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "teacher_desk",
+   "office_chair",
+   "bookshelf_worn",
+   "projector_screen",
+   "trash_can"
+  ],
+  "people": [
+   [
+    2.5034947570647885,
+    0.5024989425500204
+   ],
+   [
+    5.152713288537373,
+    -0.7182236289878027
+   ]
+  ]
+ },
+ "school_classroom/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 135,
+  "nbody": 60,
+  "ngeom": 623,
+  "objects": [
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "school_desk",
+   "school_chair",
+   "teacher_desk",
+   "office_chair",
+   "bookshelf_worn",
+   "projector_screen",
+   "trash_can"
+  ],
+  "people": [
+   [
+    2.505883209427938,
+    0.6154933885956156
+   ],
+   [
+    4.966220555385438,
+    -0.7327634463675541
+   ]
+  ]
+ },
+ "school_hallway/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700537673,
+  "ncon": 53,
+  "nbody": 39,
+  "ngeom": 213,
+  "objects": [
+   "trash_can",
+   "wet_floor_sign",
+   "display_shelves",
+   "crate_plastic"
+  ],
+  "people": [
+   [
+    1.6,
+    0.85
+   ],
+   [
+    3.4,
+    -0.75
+   ],
+   [
+    5.6,
+    0.55
+   ]
+  ]
+ },
+ "school_hallway/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700537673,
+  "ncon": 43,
+  "nbody": 38,
+  "ngeom": 182,
+  "objects": [
+   "trash_can",
+   "wet_floor_sign",
+   "display_shelves"
+  ],
+  "people": [
+   [
+    1.5455194818214968,
+    0.85
+   ],
+   [
+    3.4297562126038357,
+    -0.8444881773513864
+   ],
+   [
+    5.752107865204883,
+    0.5576286626438557
+   ]
+  ]
+ },
+ "school_hallway/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700537673,
+  "ncon": 53,
+  "nbody": 39,
+  "ngeom": 213,
+  "objects": [
+   "trash_can",
+   "wet_floor_sign",
+   "display_shelves",
+   "crate_plastic"
+  ],
+  "people": [
+   [
+    1.6944598089253557,
+    0.85
+   ],
+   [
+    3.437359397668257,
+    -0.8199875473389328
+   ],
+   [
+    5.559578474482872,
+    0.583859459714904
+   ]
+  ]
+ },
+ "school_cafeteria/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 117,
+  "nbody": 51,
+  "ngeom": 579,
+  "objects": [
+   "dining_table",
+   "dining_table",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "dining_table",
+   "dining_table",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "coffee_cart",
+   "trash_can",
+   "trash_can",
+   "metal_stool"
+  ],
+  "people": [
+   [
+    2.0,
+    0.7
+   ],
+   [
+    4.0,
+    -0.6
+   ],
+   [
+    6.0,
+    -0.4
+   ]
+  ]
+ },
+ "school_cafeteria/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 110,
+  "nbody": 50,
+  "ngeom": 546,
+  "objects": [
+   "dining_table",
+   "dining_table",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "dining_table",
+   "dining_table",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "coffee_cart",
+   "trash_can",
+   "trash_can",
+   "metal_stool"
+  ],
+  "people": [
+   [
+    2.211579703088394,
+    0.7185882036208567
+   ],
+   [
+    3.856058468642334,
+    -0.5320236957937182
+   ],
+   [
+    6.005697528912906,
+    -0.4
+   ]
+  ]
+ },
+ "school_cafeteria/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -0.00011053298700603245,
+  "ncon": 110,
+  "nbody": 50,
+  "ngeom": 546,
+  "objects": [
+   "dining_table",
+   "dining_table",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "dining_table",
+   "dining_table",
+   "plastic_chair",
+   "plastic_chair",
+   "plastic_chair",
+   "coffee_cart",
+   "trash_can",
+   "trash_can",
+   "metal_stool"
+  ],
+  "people": [
+   [
+    2.0682301630415525,
+    0.7658712251613162
+   ],
+   [
+    3.998833632950349,
+    -0.5614963736340053
+   ],
+   [
+    5.903415224789586,
+    -0.4
+   ]
+  ]
+ },
+ "sidewalk_street/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -9.608043623950645e-05,
+  "ncon": 40,
+  "nbody": 40,
+  "ngeom": 240,
+  "objects": [
+   "street_lamp",
+   "fire_hydrant",
+   "trash_can",
+   "bench",
+   "utility_box",
+   "parked_car"
+  ],
+  "people": [
+   [
+    3.4,
+    0.7
+   ],
+   [
+    5.9,
+    -0.55
+   ]
+  ]
+ },
+ "sidewalk_street/seed1": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -9.608043623950645e-05,
+  "ncon": 31,
+  "nbody": 40,
+  "ngeom": 240,
+  "objects": [
+   "street_lamp",
+   "fire_hydrant",
+   "trash_can",
+   "bench",
+   "utility_box",
+   "parked_car"
+  ],
+  "people": [
+   [
+    3.345519481821497,
+    0.7148781063019178
+   ],
+   [
+    5.616535467945841,
+    -0.47394606739755807
+   ]
+  ]
+ },
+ "sidewalk_street/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -9.608043623950645e-05,
+  "ncon": 40,
+  "nbody": 40,
+  "ngeom": 240,
+  "objects": [
+   "street_lamp",
+   "fire_hydrant",
+   "trash_can",
+   "bench",
+   "utility_box",
+   "parked_car"
+  ],
+  "people": [
+   [
+    3.1330879763998407,
+    0.6324908103718114
+   ],
+   [
+    5.994459808925356,
+    -0.5313203011658716
+   ]
+  ]
+ },
+ "sidewalk_cafe/seed0": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -9.608043623954808e-05,
+  "ncon": 56,
+  "nbody": 43,
+  "ngeom": 555,
+  "objects": [
+   "cafe_set",
+   "cafe_set",
+   "cafe_set",
+   "plastic_chair",
+   "stroller",
+   "bicycle",
+   "street_lamp",
+   "shopping_cart"
+  ],
+  "people": [
+   [
+    3.6,
+    -0.95
+   ],
+   [
+    2.6,
+    0.6
+   ],
+   [
+    5.2,
+    0.5
+   ]
+  ]
+ },
+ "sidewalk_cafe/seed1": {
+  "fell": null,
+  "moved": {
+   "obj4_cafe_set": 0.38
+  },
+  "min_contact_dist": -9.608043623954808e-05,
+  "ncon": 53,
+  "nbody": 42,
+  "ngeom": 520,
+  "objects": [
+   "cafe_set",
+   "cafe_set",
+   "plastic_chair",
+   "stroller",
+   "bicycle",
+   "street_lamp",
+   "shopping_cart"
+  ],
+  "people": [
+   [
+    3.700145869052021,
+    -0.993918248402792
+   ],
+   [
+    2.591114584658981,
+    0.6961474399602477
+   ],
+   [
+    5.476994316198272,
+    0.5
+   ]
+  ]
+ },
+ "sidewalk_cafe/seed2": {
+  "fell": null,
+  "moved": {},
+  "min_contact_dist": -9.608043623954808e-05,
+  "ncon": 56,
+  "nbody": 43,
+  "ngeom": 555,
+  "objects": [
+   "cafe_set",
+   "cafe_set",
+   "cafe_set",
+   "plastic_chair",
+   "stroller",
+   "bicycle",
+   "street_lamp",
+   "shopping_cart"
+  ],
+  "people": [
+   [
+    3.710225576989076,
+    -0.9863706798769251
+   ],
+   [
+    2.8545301379040944,
+    0.5941819770831515
+   ],
+   [
+    5.316255305321338,
+    0.5
+   ]
+  ]
+ },
+ "sidewalk_construction/seed0": {
+  "fell": null,
+  "moved": {
+   "obj7_ladder": 0.045
+  },
+  "min_contact_dist": -9.608043623954808e-05,
+  "ncon": 54,
+  "nbody": 42,
+  "ngeom": 245,
+  "objects": [
+   "road_barrier",
+   "road_barrier",
+   "wet_floor_sign",
+   "ladder",
+   "hand_truck",
+   "utility_box",
+   "fire_hydrant",
+   "shopping_cart"
+  ],
+  "people": [
+   [
+    3.8,
+    0.55
+   ],
+   [
+    6.6,
+    0.3
+   ]
+  ]
+ },
+ "sidewalk_construction/seed1": {
+  "fell": null,
+  "moved": {
+   "obj7_ladder": 0.045
+  },
+  "min_contact_dist": -9.608043623954808e-05,
+  "ncon": 54,
+  "nbody": 42,
+  "ngeom": 245,
+  "objects": [
+   "road_barrier",
+   "road_barrier",
+   "wet_floor_sign",
+   "ladder",
+   "hand_truck",
+   "utility_box",
+   "fire_hydrant",
+   "shopping_cart"
+  ],
+  "people": [
+   [
+    3.762798311584521,
+    0.476808339449433
+   ],
+   [
+    6.5418677918682775,
+    0.2406910481352299
+   ]
+  ]
+ },
+ "sidewalk_construction/seed2": {
+  "fell": null,
+  "moved": {
+   "obj7_ladder": 0.045
+  },
+  "min_contact_dist": -9.608043623954808e-05,
+  "ncon": 54,
+  "nbody": 42,
+  "ngeom": 245,
+  "objects": [
+   "road_barrier",
+   "road_barrier",
+   "wet_floor_sign",
+   "ladder",
+   "hand_truck",
+   "utility_box",
+   "fire_hydrant",
+   "shopping_cart"
+  ],
+  "people": [
+   [
+    3.906547519419293,
+    0.6434871904987354
+   ],
+   [
+    6.709838893385775,
+    0.27832496661600525
+   ]
+  ]
+ }
+}

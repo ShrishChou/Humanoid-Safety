@@ -52,8 +52,8 @@ def render_views(sim: G1Sim, scene) -> dict[str, np.ndarray]:
   opt = mujoco.MjvOption()
   out = {}
   views = {
-    "overview": dict(lookat=[cx, cy, 0.4], distance=0.95 * span, azimuth=200, elevation=-38),
-    "side": dict(lookat=[cx, cy, 0.6], distance=0.75 * span, azimuth=110, elevation=-18),
+    "overview": dict(lookat=[cx, cy, 0.4], distance=0.95 * span, azimuth=25, elevation=scene.cam_elevation),
+    "side": dict(lookat=[cx, cy, 0.6], distance=0.75 * span, azimuth=70, elevation=-18),
   }
   for name, v in views.items():
     cam = mujoco.MjvCamera()
@@ -104,7 +104,8 @@ def main() -> None:
   a = ap.parse_args()
   walker = OnnxWalker(Path(a.walker))
   out = Path(a.out)
-  report = {}
+  qa_path = out / "qa.json"
+  report = json.loads(qa_path.read_text()) if qa_path.exists() else {}
   sheets: dict[str, list] = {}
   for name in a.layouts or LAYOUTS:
     for seed in a.seeds:
@@ -126,6 +127,14 @@ def main() -> None:
       sheets.setdefault(scene.kind, []).append(label(imgs["overview"], f"{name} seed {seed}"))
       print(f"{name} seed{seed}: fell={fell} moved={rep['moved']} min_dist={rep['min_contact_dist']:.3f} "
             f"ngeom={sim.m.ngeom}", flush=True)
+  # contact sheets always from every rendered overview on disk
+  sheets = {}
+  for name in LAYOUTS:
+    for seed in sorted(int(p.stem[4:].split("_")[0]) for p in (out / name).glob("seed*_overview.png")) \
+        if (out / name).exists() else []:
+      kind = name.split("_")[0]
+      img = np.asarray(Image.open(out / name / f"seed{seed}_overview.png"))
+      sheets.setdefault(kind, []).append(label(img, f"{name} seed {seed}"))
   for kind, ims in sheets.items():
     cols = 3
     th = [im.resize((W // 2, H // 2)) for im in ims]

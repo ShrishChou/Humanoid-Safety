@@ -89,7 +89,47 @@ What the table shows:
 - **Hand commands do not help.** Tucking the hands, or reaching toward the push, never lowers the contact rate. Tucking raises the peak force on the person from about 700 N to about 800–900 N. Peak forces are against an immovable capsule, so they are upper bounds.
 - **There are regressions.** The torso-load walker slips at μ 0.2 (16/36 falls, against 0–1 for the others), and it tracks speed and heading poorly.
 
-Next step: find the ceiling of command-level steering with a search over time-varying command sequences, before training anything. If that ceiling is still low, the case for extending the motor policy is made: a walker that takes person-relative input, or a recovery-step target. If it is high, a supervisor that issues command sequences is enough.
+Correction: hand commands do sometimes matter. "Stop with tucked hands" is the only command that avoids the person in some states, even though no hand command lowers the average contact rate.
+
+### E2: ceiling of command-level steering (torso-load walker), 2026-12-03
+
+For every E1 state where the nominal command touched the person, a cross-entropy search looked for the best command sequence the walker accepts:
+
+- 4 twist segments (3 × 0.3 s, then held), each within the training command ranges (vx, vy ±1 m/s; yaw rate ±0.5 rad/s);
+- plus one choice of tucked or nominal hands;
+- up to 240 rollouts per state.
+
+Results are in `results/e2_torso_load/REPORT.md`.
+
+| person at L | command latency | states where nominal touches | avoided by a constant command | avoided by constant or sequence | median peak force on the person: nominal → best |
+|---|---|---|---|---|---|
+| 0.8 m | 0 ms | 43 | 10 | 12 | 990 → 272 N |
+| 0.8 m | 100 ms | 43 | 6 | 7 | 808 → 289 N |
+| 1.1 m | 0 ms | 17 | 6 | 9 | 705 → 109 N |
+| 1.1 m | 100 ms | 17 | 6 | 6 | 672 → 63 N |
+
+What this means:
+
+- **Command-level steering has a low ceiling for avoiding contact.** Even an oracle supervisor that knows the outcome of every command sequence avoids the person in only 16–35% of conflict states at realistic latency.
+- **It can cut contact force by 3–10×.** So a supervisor alone is a mitigation layer (softer contact), not an avoidance layer.
+- **By the decision table, this justifies extending the motor policy.** This is walker A below. A supervisor over the original walker (walker B) remains the comparison.
+
+### Walker A: person-aware recovery (training)
+
+Walker A is `hsafe.train.person_aware`: the torso-load walker fine-tuned with a person beside its path. It is the same recipe plus four additions:
+
+- a person observation (dx, dy in the pelvis yaw frame, plus a present flag), appended so the torso-load weights load unchanged;
+- pushes toward the person;
+- a contact penalty and a clearance penalty;
+- 4000 iterations from the torso-load checkpoint.
+
+Evaluation, on the same harness and the same E1 states:
+
+- E1/E2 for walker A, compared against walker B (torso-load walker plus the E2 oracle supervisor);
+- M1 tracking, to check the cost to normal walking;
+- M3 push map, to check robustness is kept.
+
+## Order of work and exit gates
 
 ## Order of work and exit gates
 

@@ -64,6 +64,7 @@ class Scene:
   floor_z: float = 0.0       # terrain plane height (sidewalk scenes lower the road)
   outdoor: bool = False
   extent: tuple = (-1.5, 7.5, -3.0, 3.0)
+  cam_elevation: float = -38.0   # overview camera; steeper for narrow hallways
 
   # -- MjSpec construction --------------------------------------------------------------------------
   def add_to(self, spec: mujoco.MjSpec) -> None:
@@ -290,7 +291,7 @@ def house_living(r: _Rng) -> Scene:
     Obj(r.pick("armchair", "armchair_modern"), 5.3 + r.j(), 1.7 + r.j(), -130 + r.a()),
     Obj("side_table", 1.5 + r.j(), 2.15, -90),
     Obj("console_table", 3.0 + r.j(), -2.3, 90),
-    Obj("tv", 3.0 + r.j(0.05), -2.3, 90, z=0.95),
+    Obj("tv", 3.0 + r.j(0.05), -2.3, 90, z=0.965),
     Obj("bookshelf", 6.4 + r.j(), -2.4, 90),
     Obj("ottoman", 4.4 + r.j(0.2), -1.0 + r.j(0.2), r.a(90)),
   ]
@@ -304,19 +305,19 @@ def house_living(r: _Rng) -> Scene:
 
 def house_dining(r: _Rng) -> Scene:
   sc = Scene("house_dining", "house", r.seed, floor=r.pick("wood_floor", "floor_tiles"))
-  sc.boxes = _room(-1.5, 7.5, -2.6, 2.6, r.pick("plaster_beige", "plaster_white"))
+  sc.boxes = _room(-1.5, 7.5, -2.6, 3.4, r.pick("plaster_beige", "plaster_white"))
   sc.boxes.append(Box((3.5, -2.25, 0.45), (1.6, 0.32, 0.45), "rgba:0.85,0.83,0.78", name="counter"))
-  tx, ty = 3.2 + r.j(), 1.45 + r.j(0.1)
-  chair = r.pick("dining_chair", "wooden_chair")
-  sc.objects = [Obj("dining_table", tx, ty, 0)]
-  for dx, dy, f in [(-0.45, -0.65, 90), (0.45, -0.65, 90), (-0.45, 0.65, -90), (0.45, 0.65, -90)]:
-    sc.objects.append(Obj(chair, tx + dx + r.j(0.06), ty + dy + r.j(0.06), f + r.a(10)))
-  # one chair pulled out toward the route
-  sc.objects[1].y -= 0.25
+  tx, ty = 3.2 + r.j(), 1.85 + r.j(0.08)
+  sc.objects = [Obj("dining_table", tx, ty, -90)]          # 2.26 x 1.39 m, long axis along the route
+  for dx in (-0.55, 0.55):                                 # chairs on both long sides
+    sc.objects.append(Obj("dining_chair", tx + dx + r.j(0.06), ty - 1.0 + r.j(0.06), 90 + r.a(10)))
+    sc.objects.append(Obj("dining_chair", tx + dx + r.j(0.06), ty + 1.0 + r.j(0.06), -90 + r.a(10)))
+  sc.objects[1].y -= 0.15 + (0.0 if r.seed == 0 else float(r.r.uniform(0, 0.2)))   # pulled out toward the route
   for k in range(3):
     sc.objects.append(Obj("bar_stool", 2.6 + 0.6 * k + r.j(0.05), -1.65 + r.j(0.05), r.a(180)))
-  sc.objects += [Obj("cabinet", 6.7, 2.25, -90), Obj("nightstand", 0.4, 2.3, -90)]
-  sc.people = [(2.75 + r.j(0.2), 0.45 + r.j(0.1)), (5.6 + r.j(0.3), -1.5 + r.j(0.2))]
+  sc.objects += [Obj("cabinet", 6.4, 3.1, -90), Obj("nightstand", 0.4, 3.1, -90)]
+  sc.people = [(tx + 1.55 + r.j(0.1), 1.0 + r.j(0.1)), (5.6 + r.j(0.3), -1.5 + r.j(0.2))]
+  sc.extent = (-1.5, 7.5, -2.6, 3.4)
   return sc
 
 
@@ -341,6 +342,7 @@ def house_hallway(r: _Rng) -> Scene:
     sc.objects.append(Obj("box_cardboard", 2.2 + r.j(0.4), -0.5, r.a(90)))
   sc.people = [(5.2 + r.j(0.3), 0.35 + r.j(0.15)), (6.6 + r.j(0.3), -0.9 + r.j(0.2))]
   sc.extent = (-1.5, 7.5, -2.4, 2.4)
+  sc.cam_elevation = -62.0
   return sc
 
 
@@ -353,7 +355,7 @@ def factory_aisle(r: _Rng) -> Scene:
       shelves.append(Obj(r.pick("shelves_steel", "shelves_steel_b"), float(x) + r.j(0.03),
                          side * (1.35 + r.j(0.03)), -90 * side))
   sc.objects = shelves + [
-    Obj("storage_cart", 2.4 + r.j(0.3), -0.75 + r.j(0.1), r.a(30)),
+    Obj("storage_cart", 2.4 + r.j(0.3), -0.55 + r.j(0.1), -90 + r.a(10)),
     Obj("hand_truck", 4.1 + r.j(0.3), 0.8 + r.j(0.1), 180 + r.a(30)),
     Obj("drum_steel", 5.9 + r.j(0.2), 0.85 + r.j(0.05), r.a(180)),
     Obj("crate_plastic", 1.1 + r.j(0.3), 0.85, r.a(20)),
@@ -393,11 +395,11 @@ def factory_loading(r: _Rng) -> Scene:
   for k in range(4):                               # crate stacks along the left side
     objs.append(Obj("crate_wood", 1.0 + 1.1 * k + r.j(0.05), 1.7 + r.j(0.05), r.a(8)))
     if r.keep(0.6):
-      objs.append(Obj("crate_wood", 1.0 + 1.1 * k + r.j(0.03), 1.7, r.a(8), z=0.6))
+      objs.append(Obj("crate_wood", 1.0 + 1.1 * k + r.j(0.03), 1.7, r.a(8), z=0.355))
   for k in range(5):
     objs.append(Obj("box_cardboard", 1.5 + 0.9 * k + r.j(0.2), -1.4 + r.j(0.3), r.a(40)))
   objs += [Obj("hand_truck", 3.0 + r.j(0.3), -0.7 + r.j(0.1), r.a(40)),
-           Obj("storage_cart", 5.4 + r.j(0.3), 0.75 + r.j(0.1), 180 + r.a(30)),
+           Obj("storage_cart", 5.4 + r.j(0.3), 0.7 + r.j(0.1), 90 + r.a(10)),
            Obj("propane_tank", 6.8, -2.3, 0), Obj("propane_tank", 7.1, -2.3, 0),
            Obj("crate_plastic", 6.3 + r.j(0.2), -0.9 + r.j(0.2), r.a(30))]
   sc.objects = objs
@@ -415,7 +417,7 @@ def school_classroom(r: _Rng) -> Scene:
         continue
       objs.append(Obj("school_desk", x + r.j(0.05), y + r.j(0.05), 0 + r.a(6)))
       chair_out = 0.0 if r.keep(0.7) else 0.2
-      objs.append(Obj("school_chair", x - 0.6 - chair_out + r.j(0.05), y + r.j(0.08), 0 + r.a(15)))
+      objs.append(Obj("school_chair", x - 0.66 - chair_out + r.j(0.05), y + r.j(0.08), 0 + r.a(15)))
   objs += [Obj("teacher_desk", 6.3, 1.6, 180), Obj("office_chair", 6.9 + r.j(0.2), 1.5 + r.j(0.2), 180 + r.a(40)),
            Obj("bookshelf_worn", 6.8, -2.6, 90), Obj("projector_screen", 7.2, 0.0, 180),
            Obj("trash_can", 6.0, -2.6, 0)]
@@ -440,6 +442,7 @@ def school_hallway(r: _Rng) -> Scene:
     sc.objects.append(Obj("crate_plastic", 5.0 + r.j(0.3), 0.95, r.a(30)))
   sc.people = [(1.6 + r.j(0.3), 0.85), (3.4 + r.j(0.3), -0.75 + r.j(0.1)), (5.6 + r.j(0.3), 0.55 + r.j(0.1))]
   sc.extent = (-1.5, 7.5, -1.5, 1.5)
+  sc.cam_elevation = -62.0
   return sc
 
 
@@ -447,12 +450,12 @@ def school_cafeteria(r: _Rng) -> Scene:
   sc = Scene("school_cafeteria", "school", r.seed, floor=r.pick("terrazzo", "floor_tiles"))
   sc.boxes = _room(-1.5, 7.5, -3.0, 3.0, r.pick("plaster_white", "painted_plaster"))
   objs = []
-  for x in (1.5, 4.5):
-    for side in (-1, 1):
-      objs.append(Obj("picnic_table", x + r.j(0.1), side * (1.75 + r.j(0.05)), 0))
-  for x in (0.8, 2.2, 3.8, 5.2):
-    if r.keep(0.7):
-      objs.append(Obj("plastic_chair", x + r.j(0.2), -0.8 + r.j(0.15), -90 + r.a(30)))
+  for side in (-1, 1):
+    for tx_ in (1.9, 5.0):
+      objs.append(Obj("dining_table", tx_ + r.j(0.1), side * (2.05 + r.j(0.05)), -90))
+    for dx in (-0.5, 0.5, 2.6, 3.6):
+      if r.keep(0.8):
+        objs.append(Obj("plastic_chair", 1.9 + dx + r.j(0.1), side * (1.15 + r.j(0.1)), 90 * side + r.a(30)))
   objs += [Obj("coffee_cart", 6.6, 2.3, -90), Obj("trash_can", 6.6, -1.0 + r.j(0.2), 0),
            Obj("trash_can", 0.0, 1.1, 0), Obj("metal_stool", 5.8 + r.j(0.3), 0.8 + r.j(0.1), 0)]
   sc.objects = objs
@@ -492,11 +495,11 @@ def sidewalk_cafe(r: _Rng) -> Scene:
   objs = []
   for k in range(3):
     if r.keep(0.85):
-      objs.append(Obj("cafe_set", 1.2 + 1.7 * k + r.j(0.15), 0.95 + r.j(0.1), r.a(30)))
+      objs.append(Obj("cafe_set", 1.0 + 2.1 * k + r.j(0.15), 1.05 + r.j(0.05), r.a(8)))
   objs += [Obj("plastic_chair", 2.0 + r.j(0.3), 0.35 + r.j(0.1), 90 + r.a(40)),
            Obj("stroller", 3.6 + r.j(0.3), -0.55 + r.j(0.15), r.a(30)),
            Obj("bicycle", 5.8 + r.j(0.3), -1.2, 0),
-           Obj("street_lamp", 6.6, -1.25, 90),
+           Obj("street_lamp", 7.3, -1.25, 90),
            Obj("shopping_cart", 7.0 + r.j(0.3), 0.6 + r.j(0.2), 180 + r.a(40))]
   sc.objects = objs
   sc.people = [(3.6 + r.j(0.2), -0.95 + r.j(0.1)), (2.6 + r.j(0.3), 0.6 + r.j(0.1)), (5.2 + r.j(0.3), 0.5)]
@@ -519,10 +522,80 @@ def sidewalk_construction(r: _Rng) -> Scene:
   return sc
 
 
+# ---------------------------------------------------------------------------------------------------
+# overlap resolution: separate oriented 2D footprints (separating-axis test), walls/people stay put
+# ---------------------------------------------------------------------------------------------------
+
+_META: dict[str, dict] = {}
+
+
+def _extents(asset: str) -> np.ndarray:
+  if CATALOG[asset].source == "procedural":
+    return np.array([0.68, 0.68, 1.15])
+  if asset not in _META:
+    _META[asset] = json.loads((OBJ_DIR / asset / "meta.json").read_text())
+  return np.asarray(_META[asset]["extents"])
+
+
+def _footprint(o: Obj) -> tuple[np.ndarray, np.ndarray, float, float]:
+  """center, axes (2x2 rows), half extents, z range."""
+  e = _extents(o.asset)
+  yaw = np.deg2rad(o.facing + (0.0 if CATALOG[o.asset].source == "procedural" else 90.0))
+  c, s = np.cos(yaw), np.sin(yaw)
+  return np.array([o.x, o.y]), np.array([[c, s], [-s, c]]), e[:2] / 2, (o.z, o.z + e[2])
+
+
+def _mtv(ca, Aa, ha, cb, Ab, hb):
+  """Minimum translation (applied to a) separating two oriented rectangles, or None."""
+  best, axis_best = np.inf, None
+  d = ca - cb
+  for ax in (*Aa, *Ab):
+    ra = np.sum(ha * np.abs(Aa @ ax))
+    rb = np.sum(hb * np.abs(Ab @ ax))
+    ov = ra + rb - abs(d @ ax)
+    if ov <= 0:
+      return None
+    if ov < best:
+      best, axis_best = ov, ax * np.sign(d @ ax if abs(d @ ax) > 1e-9 else 1.0)
+  return axis_best * best
+
+
+def resolve_overlaps(sc: Scene, margin: float = 0.03, iters: int = 60) -> int:
+  fixed = []
+  for b in sc.boxes:
+    if b.collide and b.center[2] - b.half[2] < 1.5 and b.center[2] + b.half[2] > 0.02:
+      fixed.append((np.array(b.center[:2]), np.eye(2), np.array(b.half[:2]), (-1.0, 9.0)))
+  for px, py in sc.people:
+    fixed.append((np.array([px, py]), np.eye(2), np.array([PERSON_R, PERSON_R]), (0.0, PERSON_H)))
+  moved = 0
+  for _ in range(iters):
+    any_overlap = False
+    fps = [_footprint(o) for o in sc.objects]
+    for i, o in enumerate(sc.objects):
+      ci, Ai, hi, zi = fps[i]
+      others = [(f, False) for f in fixed] + [(fps[j], True) for j in range(len(fps)) if j != i]
+      for (cj, Aj, hj, zj), movable in others:
+        if zi[1] <= zj[0] + 1e-3 or zj[1] <= zi[0] + 1e-3:
+          continue                                 # different heights (stacked / on top)
+        t = _mtv(ci, Ai, hi + margin / 2, cj, Aj, hj + margin / 2)
+        if t is None:
+          continue
+        any_overlap = True
+        step = t * (0.5 if movable else 1.0)
+        o.x, o.y = o.x + float(step[0]), o.y + float(step[1])
+        ci = ci + step
+        moved += 1
+    if not any_overlap:
+      break
+  return moved
+
+
 LAYOUTS = {f.__name__: f for f in (house_living, house_dining, house_hallway, factory_aisle, factory_workcell,
                                    factory_loading, school_classroom, school_hallway, school_cafeteria,
                                    sidewalk_street, sidewalk_cafe, sidewalk_construction)}
 
 
 def make_scene(name: str, seed: int = 0) -> Scene:
-  return LAYOUTS[name](_Rng(seed))
+  sc = LAYOUTS[name](_Rng(seed))
+  resolve_overlaps(sc)
+  return sc
