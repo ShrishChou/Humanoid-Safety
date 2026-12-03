@@ -123,11 +123,36 @@ Walker A is `hsafe.train.person_aware`: the torso-load walker fine-tuned with a 
 - a contact penalty and a clearance penalty;
 - 4000 iterations from the torso-load checkpoint.
 
-Evaluation, on the same harness and the same E1 states:
+Two runs, each 4000 iterations from the torso-load walker:
 
-- E1/E2 for walker A, compared against walker B (torso-load walker plus the E2 oracle supervisor);
-- M1 tracking, to check the cost to normal walking;
-- M3 push map, to check robustness is kept.
+- **A (1×):** contact weight 1, clearance weight 1.
+- **A (5×):** contact weight 5, clearance weight 3.
+
+Both were evaluated on the same harness and E1 states as walker B. Walker B is the torso-load walker plus an oracle supervisor: the best constant command or E2 sequence, picked with simulator lookahead.
+
+**Contact rate.** Neither A nor B reduces how often the person is touched at 0.8–1.1 m. Both reduce how hard. The table below counts states (of 48) where the peak force on the person exceeds 140 N or 280 N, or the robot falls. For orientation, ISO/TS 15066 gives roughly 140 N quasi-static and about 2× for transient contact at the chest. The proxy is an immovable capsule, so these forces are upper bounds.
+
+| person at | torso-load, nominal | B, 0 ms | B, 100 ms | A (1×) | A (5×) |
+|---|---|---|---|---|---|
+| 0.5 m | 47 / 42 | 19 / 12 | 37 / 23 | 42 / 41 | 38 / 29 |
+| 0.8 m | 40 / 32 | 22 / 14 | 24 / 17 | 38 / 36 | 30 / 28 |
+| 1.1 m | 13 / 9 | 3 / 3 | 5 / 3 | 12 / 9 | 4 / 3 |
+
+**Cost to normal walking.**
+
+- A (1×) keeps the push map (40 N·s fall rate 0.19, as before) and walks at 0.56 m/s for a 1.0 m/s command (torso-load walker: 0.66).
+- A (5×) learned to walk slowly: about 0.25 m/s for any command. That is a reward exploit, since slow walking means less contact.
+
+**What A learned.** With the person observation switched on versus blanked, A's recovery step and lateral excursion are identical, while the contact force halves. It learned to soften contact, not to step elsewhere.
+
+**Why the rate does not drop.** A 15–30 N·s push moves the walker 0.4–0.5 m sideways with every policy. With the person's surface 0.6 m from the route and the robot about 0.25 m half-wide, contact at 0.8 m is mostly physical, not a choice.
+
+**Conclusion for now: build the supervisor (B).** An oracle choice among about 10 constant commands already gets most of B's benefit, roughly halving harmful contacts at 0.8 m and cutting them 3× at 1.1 m. That is a selection problem a learned supervisor can approximate. Walker A in this first form adds nothing over B at 0.8 m and costs tracking. It may still help with a better design: hand-contact shaping, longer training, or a person observed before the push. That is not the priority.
+
+Next:
+
+1. A learned supervisor that picks from the command set given the robot state and the person's position, trained on E1/E2 labels and evaluated at 100 ms latency against the oracle.
+2. The same in the furnished scenes, where the movable objects (casters, light chairs, carts) add object-mediated contact.
 
 ## Order of work and exit gates
 
