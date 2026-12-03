@@ -31,7 +31,7 @@ def traj(sim: G1Sim, seconds: float) -> np.ndarray:
 class PassThrough:
   """Recovery controller that just runs the walker: used to test that mode switching is inert."""
   def __call__(self, sim: G1Sim) -> np.ndarray:
-    obs = sim.io.observe(sim.d, sim.last_action, sim.exec.twist)
+    obs = sim.io.observe(sim.d, sim.last_action, sim.exec.twist, sim.d.time, sim.exec.hands)
     a = sim.walker(obs)
     sim.last_action = a
     return sim.io.targets(a)

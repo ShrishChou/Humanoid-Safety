@@ -170,7 +170,7 @@ def replay_trial(row: dict, walker: OnnxWalker | None = None) -> G1Sim:
   if row["kind"] == "push":
     sim = G1Sim(walker)
     for k, snap, info, ref in _onsets(sim, float(row["speed"]), N_ONSET):
-      if k == int(row["onset_k"]):
+      if k == int(float(row["onset_k"])):
         break
     sim.restore(snap)
     imp = float(row["impulse"])

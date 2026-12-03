@@ -1,0 +1,61 @@
+{
+  "git": "e86c4ee+dirty",
+  "python": "3.12.1",
+  "host": "node3305",
+  "mujoco": "3.10.0",
+  "onnxruntime": "1.32.0",
+  "scene": "assets/g1_flat",
+  "scene_sha": "9eb4b449e81d4f87",
+  "sim_options": {
+    "timestep": 0.005,
+    "integrator": "implicitfast",
+    "impratio": 1.0,
+    "cone": "pyramidal",
+    "jacobian": "auto",
+    "solver": "newton",
+    "iterations": 10,
+    "tolerance": 1e-08,
+    "ls_iterations": 20,
+    "ls_tolerance": 0.01,
+    "ccd_iterations": 50,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "disableflags": [],
+    "enableflags": [],
+    "decimation": 4
+  },
+  "policy": "/home/shrishc/ext/sumo/g1_extensions/policy/g1_velocity_policy.onnx",
+  "policy_sha": "7235b35e0e085d0c",
+  "policy_run": "2025-10-15_17-29-02",
+  "speed": 0.6,
+  "impulses": [
+    15,
+    20,
+    25,
+    30
+  ],
+  "onsets": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "delays": [
+    0,
+    5
+  ],
+  "person_L": [
+    null,
+    0.5,
+    0.8,
+    1.1,
+    1.5,
+    2.0
+  ],
+  "ahead": 0.4
+}

@@ -70,7 +70,7 @@ class DebugBrace:
   def __call__(self, sim) -> np.ndarray:
     m, d = sim.m, sim.d
     if self.legs == "walker":
-      obs = sim.io.observe(d, sim.last_action, sim.exec.twist)
+      obs = sim.io.observe(d, sim.last_action, sim.exec.twist, d.time, sim.exec.hands)
       a = sim.walker(obs)
       sim.last_action = a
       base = sim.io.targets(a)

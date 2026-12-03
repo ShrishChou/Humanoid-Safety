@@ -17,8 +17,13 @@ import onnxruntime as ort
 ROOT = Path(__file__).resolve().parents[2]
 SUMO_POLICY = Path.home() / "ext/sumo/g1_extensions/policy/g1_velocity_policy.onnx"
 
-EXPECTED_OBS = ["base_lin_vel", "base_ang_vel", "projected_gravity", "joint_pos", "joint_vel",
-                "actions", "command"]
+# Observation terms the CPU harness can build, with their widths (nj = number of joints).
+# The ONNX metadata's `observation_names` fixes their order.
+OBS_DIMS = {"base_lin_vel": lambda nj: 3, "base_ang_vel": lambda nj: 3,
+            "projected_gravity": lambda nj: 3, "joint_pos": lambda nj: nj, "joint_vel": lambda nj: nj,
+            "actions": lambda nj: nj, "command": lambda nj: 3, "phase": lambda nj: 2,
+            "hand_pose_cmd_left": lambda nj: 3, "hand_pose_cmd_right": lambda nj: 3}
+GAIT_PERIOD = 0.6     # s, g1_base phase observation (G1-Force-Movement); unused by the SUMO walker
 
 
 def _floats(s: str) -> np.ndarray:
@@ -55,11 +60,14 @@ class OnnxWalker:
       obs_names=md["observation_names"].split(","),
       run_path=md.get("run_path", "?"),
     )
-    assert self.meta.obs_names == EXPECTED_OBS, f"unsupported obs layout {self.meta.obs_names}"
+    unknown = [n for n in self.meta.obs_names if n not in OBS_DIMS]
+    assert not unknown, f"harness cannot build observation terms {unknown}"
     self.nj = len(self.meta.joint_names)
     self.in_name = self.sess.get_inputs()[0].name
     self.obs_dim = self.sess.get_inputs()[0].shape[1]
-    assert self.obs_dim == 9 + 3 * self.nj + 3
+    assert self.obs_dim == sum(OBS_DIMS[n](self.nj) for n in self.meta.obs_names), \
+        f"obs dim {self.obs_dim} != sum of {self.meta.obs_names}"
+    self.uses_hands = "hand_pose_cmd_left" in self.meta.obs_names
 
   def __call__(self, obs: np.ndarray) -> np.ndarray:
     out = self.sess.run(None, {self.in_name: obs.astype(np.float32)[None]})[0][0]
@@ -106,11 +114,40 @@ class RobotIO:
     mujoco.mju_rotVecQuat(out, np.array([0.0, 0.0, -1.0]), qi)
     return out
 
-  def observe(self, d: mujoco.MjData, last_action: np.ndarray, command: np.ndarray) -> np.ndarray:
-    return np.concatenate([
-      d.sensordata[self.s_linvel], d.sensordata[self.s_angvel], self.projected_gravity(d),
-      d.qpos[self.qadr] - self.meta.default_pos, d.qvel[self.vadr], last_action, command,
-    ])
+  def observe(self, d: mujoco.MjData, last_action: np.ndarray, command: np.ndarray,
+              episode_t: float = 0.0, hand_cmd: np.ndarray | None = None) -> np.ndarray:
+    """Actor observation in the policy's term order.
+
+    episode_t: time since the policy's episode start (drives the open-loop gait clock 'phase').
+    hand_cmd:  [xL,yL,zL,xR,yR,zR] hand targets in the pelvis frame (hand-command policies only).
+    """
+    parts = []
+    for n in self.meta.obs_names:
+      if n == "base_lin_vel":
+        parts.append(d.sensordata[self.s_linvel])
+      elif n == "base_ang_vel":
+        parts.append(d.sensordata[self.s_angvel])
+      elif n == "projected_gravity":
+        parts.append(self.projected_gravity(d))
+      elif n == "joint_pos":
+        parts.append(d.qpos[self.qadr] - self.meta.default_pos)
+      elif n == "joint_vel":
+        parts.append(d.qvel[self.vadr])
+      elif n == "actions":
+        parts.append(last_action)
+      elif n == "command":
+        parts.append(command)
+      elif n == "phase":
+        if np.linalg.norm(command) < 0.1:
+          parts.append(np.zeros(2))
+        else:
+          ph = (episode_t % GAIT_PERIOD) / GAIT_PERIOD
+          parts.append(np.array([np.sin(2 * np.pi * ph), np.cos(2 * np.pi * ph)]))
+      elif n == "hand_pose_cmd_left":
+        parts.append(np.asarray(hand_cmd[:3]))
+      elif n == "hand_pose_cmd_right":
+        parts.append(np.asarray(hand_cmd[3:]))
+    return np.concatenate(parts)
 
   def targets(self, action: np.ndarray) -> np.ndarray:
     return self.meta.default_pos + self.meta.action_scale * action

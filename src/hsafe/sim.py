@@ -93,6 +93,9 @@ class Executor:
   gen: int = 0
   queue: list[TaskCommand] = field(default_factory=list)
   twist: np.ndarray = field(default_factory=lambda: np.zeros(3))
+  # hand targets [xL,yL,zL,xR,yR,zR], pelvis frame, for hand-command policies (G1-Force-Movement);
+  # default = centre of that policy's training workspace. Ignored by velocity-only walkers.
+  hands: np.ndarray = field(default_factory=lambda: np.array([0.275, 0.175, 0.2, 0.275, -0.175, 0.2]))
   rejected: int = 0
   events: list[tuple[float, str]] = field(default_factory=list)
 
@@ -230,7 +233,7 @@ class G1Sim:
     """One 50 Hz control tick."""
     self.exec.pop_due(self.t)
     if self.exec.mode is Mode.NOMINAL:
-      obs = self.io.observe(self.d, self.last_action, self.exec.twist)
+      obs = self.io.observe(self.d, self.last_action, self.exec.twist, self.d.time, self.exec.hands)
       a = self.walker(obs)
       self.last_action = a
       q_target = self.io.targets(a)
