@@ -18,6 +18,14 @@ dependencies = [
     "pyyaml",
 ]
 
+[project.optional-dependencies]
+scenes = [
+    "coacd>=1.0.14",
+    "fast-simplification>=0.2.0",
+    "objaverse>=0.1.7",
+    "trimesh>=5.2.2",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

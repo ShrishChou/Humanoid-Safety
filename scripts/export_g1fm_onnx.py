@@ -8,6 +8,9 @@ differ, it exports the training scene to assets/g1fm_flat/ so evaluations use th
 
 Run with the G1-Force-Movement venv:
     ~/G1-Force-Movement/.venv/bin/python scripts/export_g1fm_onnx.py <run_dir> [model_3999.pt]
+For walker A (person-aware) add --person-aware: observation order then comes from
+hsafe.train.person_aware (person_rel appended); physics is still compared on the base scene, since the
+training person is replaced in the harness by its own person proxies.
 """
 
 from __future__ import annotations
@@ -88,8 +91,10 @@ def compare(ref: mujoco.MjModel, m: mujoco.MjModel) -> list[str]:
 
 
 def main() -> None:
-  run = Path(sys.argv[1])
-  ckpt = sys.argv[2] if len(sys.argv) > 2 else max(run.glob("model_*.pt"),
+  person_aware = "--person-aware" in sys.argv
+  argv = [a for a in sys.argv if a != "--person-aware"]
+  run = Path(argv[1])
+  ckpt = argv[2] if len(argv) > 2 else max(run.glob("model_*.pt"),
                                                    key=lambda p: int(p.stem.split("_")[1])).name
   cfg = unitree_g1_bimanual_reach_flat_env_cfg(play=True)
   cfg.scene.num_envs = 1
@@ -133,7 +138,11 @@ def main() -> None:
   jid = [mujoco.mj_name2id(ref, mujoco.mjtObj.mjOBJ_JOINT, "robot/" + n) for n in jn]
   kp = [float(ref.actuator_gainprm[act_of[j], 0]) for j in jid]
   kd = [float(-ref.actuator_biasprm[act_of[j], 2]) for j in jid]
-  obs_names = list(cfg.observations["actor"].terms)
+  obs_cfg = cfg
+  if person_aware:
+    from hsafe.train.person_aware import person_aware_env_cfg
+    obs_cfg = person_aware_env_cfg(play=True)
+  obs_names = list(obs_cfg.observations["actor"].terms)
   offset = cfg.actions["joint_pos"].use_default_offset if hasattr(cfg.actions["joint_pos"],
                                                                    "use_default_offset") else True
   assert offset, "harness assumes target = default + scale * action"

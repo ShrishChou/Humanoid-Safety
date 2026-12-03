@@ -4,6 +4,8 @@
 #
 #   STAGE=1      Humanoid-Bimanual-Reach-Flat-Unitree-G1 from scratch, torso DR off  (4096 envs, 4000 it)
 #   STAGE=1p     same task resumed from a Stage-1 run, torso DR on                    (1024 envs, 10000 it)
+#   STAGE=pa     person-aware walker (walker A, hsafe.train.person_aware) resumed from a torso-load run
+#                                                                                      (1024 envs, 4000 it)
 #
 #   STAGE=1 RUN_NAME=g1fm-s1-seed0 sbatch slurm/g1fm_train.sbatch
 #   STAGE=1p LOAD_RUN=<stage1 run dir> LOAD_CKPT=model_3999.pt RUN_NAME=g1fm-s1p-seed0 sbatch slurm/g1fm_train.sbatch
@@ -32,7 +34,9 @@ case "$STAGE" in
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-4096}" --agent.max-iterations "${ITERS:-4000}") ;;
   1p) export CARRY_TORSO_DR=1
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-10000}") ;;
-  *)  echo "STAGE must be 1 or 1p"; exit 1 ;;
+  pa) export CARRY_TORSO_DR=1
+      ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-4000}") ;;
+  *)  echo "STAGE must be 1, 1p or pa"; exit 1 ;;
 esac
 if [[ -n "${LOAD_RUN:-}" ]]; then
   ARGS+=(--agent.resume True --agent.load-run "^${LOAD_RUN}\$" --agent.load-checkpoint "^${LOAD_CKPT:?}\$")
@@ -42,4 +46,8 @@ fi
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 python -c "import torch; print('torch', torch.__version__, 'cuda ok', torch.cuda.is_available())"
 echo "stage=$STAGE CARRY_TORSO_DR=$CARRY_TORSO_DR args=${ARGS[*]}"
-python train.py Humanoid-Bimanual-Reach-Flat-Unitree-G1 "${ARGS[@]}"
+if [[ "$STAGE" == "pa" ]]; then
+  python "$HOME/Humanoid-Safety/scripts/train_person_aware.py" Humanoid-PersonAware-Flat-Unitree-G1 "${ARGS[@]}"
+else
+  python train.py Humanoid-Bimanual-Reach-Flat-Unitree-G1 "${ARGS[@]}"
+fi

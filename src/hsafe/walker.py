@@ -22,7 +22,8 @@ SUMO_POLICY = Path.home() / "ext/sumo/g1_extensions/policy/g1_velocity_policy.on
 OBS_DIMS = {"base_lin_vel": lambda nj: 3, "base_ang_vel": lambda nj: 3,
             "projected_gravity": lambda nj: 3, "joint_pos": lambda nj: nj, "joint_vel": lambda nj: nj,
             "actions": lambda nj: nj, "command": lambda nj: 3, "phase": lambda nj: 2,
-            "hand_pose_cmd_left": lambda nj: 3, "hand_pose_cmd_right": lambda nj: 3}
+            "hand_pose_cmd_left": lambda nj: 3, "hand_pose_cmd_right": lambda nj: 3,
+            "person_rel": lambda nj: 3}     # walker A: nearest person (dx, dy) in pelvis yaw frame + flag
 GAIT_PERIOD = 0.6     # s, g1_base phase observation (G1-Force-Movement); unused by the SUMO walker
 
 
@@ -117,7 +118,8 @@ class RobotIO:
     return out
 
   def observe(self, d: mujoco.MjData, last_action: np.ndarray, command: np.ndarray,
-              episode_t: float = 0.0, hand_cmd: np.ndarray | None = None) -> np.ndarray:
+              episode_t: float = 0.0, hand_cmd: np.ndarray | None = None,
+              person_rel: np.ndarray | None = None) -> np.ndarray:
     """Actor observation in the policy's term order.
 
     episode_t: time since the policy's episode start (drives the open-loop gait clock 'phase').
@@ -149,6 +151,8 @@ class RobotIO:
         parts.append(np.asarray(hand_cmd[:3]))
       elif n == "hand_pose_cmd_right":
         parts.append(np.asarray(hand_cmd[3:]))
+      elif n == "person_rel":
+        parts.append(np.zeros(3) if person_rel is None else np.asarray(person_rel))
     return np.concatenate(parts)
 
   def targets(self, action: np.ndarray) -> np.ndarray:

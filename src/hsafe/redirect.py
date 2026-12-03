@@ -104,7 +104,9 @@ def _heading_frame(sim: G1Sim):
 
 
 def branch(sim: G1Sim, snap, push: Push, side: int, cmd, delay_ticks: int, person_xy,
-           horizon: float, frame) -> dict:
+           horizon: float, frame, schedule: list | None = None) -> dict:
+  """One pushed rollout. `cmd` is issued `delay_ticks` after onset; or pass `schedule`, a list of
+  (tick, cmd) pairs, to issue a command sequence instead (cmd/delay_ticks are then ignored)."""
   if not hasattr(sim, "_person_gid"):
     sim._person_gid = mujoco.mj_name2id(sim.m, mujoco.mjtObj.mjOBJ_GEOM, "person")
   sim.restore(snap)
@@ -113,13 +115,16 @@ def branch(sim: G1Sim, snap, push: Push, side: int, cmd, delay_ticks: int, perso
   _, R, p0 = frame
   fall, f_peak, t_contact = None, 0.0, None
   feet_xy = []
+  sched = dict(schedule) if schedule is not None else {delay_ticks: cmd}
+  yaw0 = frame[0]
   for k in range(int(round(horizon / sim.ctrl_dt))):
-    if k == delay_ticks:
-      if len(cmd) == 2:            # (twist, hand targets)
-        sim.command(cmd[0])
-        sim.exec.hands = np.asarray(cmd[1], float)
+    if k in sched:
+      c = sched[k]
+      if len(c) == 2:              # (twist, hand targets)
+        sim.command(c[0])
+        sim.exec.hands = np.asarray(c[1], float)
       else:
-        sim.command(cmd)
+        sim.command(c)
     rec = sim.step()
     f = person_contact(sim)
     if f > 1.0 and t_contact is None:
@@ -146,6 +151,7 @@ def branch(sim: G1Sim, snap, push: Push, side: int, cmd, delay_ticks: int, perso
     "step2_y": steps[1][1] if len(steps) > 1 else np.nan,
     "max_excursion": float((side * pel[:, 1]).max()),
     "final_lateral": float(pel[-1, 1]),
+    "final_dyaw_deg": float(np.degrees(np.angle(np.exp(1j * (_heading_frame(sim)[0] - yaw0))))),
   }
 
 

@@ -176,9 +176,30 @@ class G1Sim:
     self.robot_bodies = {b for b in range(m.nbody) if self._is_desc(b, robot_root)}
     self.floor_geoms = {g for g in range(m.ngeom) if m.geom_bodyid[g] not in self.robot_bodies
                         and (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g) or "")
-                        in ("terrain", "slip_patch")}
+                        .startswith(("terrain", "slip_patch"))}
     self.act_frc_lim = m.actuator_forcerange[:, 1].copy()
     self.patch_geom = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "slip_patch")
+    self._person_mocap = [m.body_mocapid[b] for b in range(m.nbody) if m.body_mocapid[b] >= 0
+                          and (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, b) or "").startswith("person")]
+    self._uses_person = "person_rel" in self.walker.meta.obs_names
+
+  PERSON_RANGE = 3.5   # m: farther people count as absent (training parks absent people 50 m away)
+
+  def person_rel(self) -> np.ndarray:
+    """Nearest person proxy in the pelvis yaw frame (dx, dy, present), as walker A observes it."""
+    p = self.d.qpos[self.io.root_q:self.io.root_q + 2]
+    q = self.d.qpos[self.io.root_q + 3:self.io.root_q + 7]
+    yaw = np.arctan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] ** 2 + q[3] ** 2))
+    best = None
+    for mid in self._person_mocap:
+      dxy = self.d.mocap_pos[mid, :2] - p
+      if best is None or np.linalg.norm(dxy) < np.linalg.norm(best):
+        best = dxy
+    if best is None or np.linalg.norm(best) > self.PERSON_RANGE:
+      return np.zeros(3)
+    c, s_ = np.cos(yaw), np.sin(yaw)
+    rel = np.clip([c * best[0] + s_ * best[1], -s_ * best[0] + c * best[1]], -3.0, 3.0)
+    return np.array([rel[0], rel[1], 1.0])
 
   def _is_desc(self, b: int, root: int) -> bool:
     while b > 0:
@@ -234,7 +255,8 @@ class G1Sim:
     """One 50 Hz control tick."""
     self.exec.pop_due(self.t)
     if self.exec.mode is Mode.NOMINAL:
-      obs = self.io.observe(self.d, self.last_action, self.exec.twist, self.d.time, self.exec.hands)
+      obs = self.io.observe(self.d, self.last_action, self.exec.twist, self.d.time, self.exec.hands,
+                            self.person_rel() if self._uses_person else None)
       a = self.walker(obs)
       self.last_action = a
       q_target = self.io.targets(a)
