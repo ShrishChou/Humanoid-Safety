@@ -30,6 +30,7 @@ Rewards added to the calm-r3 walker's (whose tracking terms reward getting back 
 
 from __future__ import annotations
 
+import inspect
 import math
 import os
 from dataclasses import dataclass
@@ -127,7 +128,7 @@ SPECS = {"wall": wall_spec, "desk": desk_spec, "box": box_spec, "chair": chair_s
 class ScenarioCommandCfg(CommandTermCfg):
   entity_name: str = "robot"
   p_present: float = 0.65
-  dist: tuple = (0.35, 0.9)
+  dist: tuple = (0.45, 0.9)
   impulse_Ns: tuple = (10.0, 45.0)
   sustained_N: tuple = (40.0, 140.0)
   p_sustained: float = 0.3
@@ -624,8 +625,11 @@ def support_env_cfg(play: bool = False):
                                          init_state=_E.InitialStateCfg(pos=(PARK + 3 * k, PARK, 0.002)))
   cfg.scene.entities["person"] = EntityCfg(spec_fn=person_spec,
                                            init_state=_E.InitialStateCfg(pos=(PARK + 20, PARK, 0.0)))
-  cfg.sim.njmax = max(int(cfg.sim.njmax or 0), 1200)
-  cfg.sim.nconmax = max(int(cfg.sim.nconmax or 0), 256)
+  from mjlab.envs.mdp.terminations import nan_detection
+  from mjlab.managers.termination_manager import TerminationTermCfg
+  cfg.terminations["nan"] = TerminationTermCfg(func=nan_detection, time_out=False)   # reset diverged envs
+  cfg.sim.njmax = max(int(cfg.sim.njmax or 0), 4000)      # Dex3 fingers + furniture: many contacts
+  cfg.sim.nconmax = max(int(cfg.sim.nconmax or 0), 800)
   phase3 = os.environ.get("SUPPORT_PHASE", "2") == "3"
   cfg.commands["scenario"] = ScenarioCommandCfg(
     resampling_time_range=(1e9, 1e9),
@@ -685,8 +689,23 @@ def support_env_cfg(play: bool = False):
   cfg.rewards["recovery_time"] = RewardTermCfg(func=recovery_time_penalty, weight=-w("RECOVERY_W", "0.5"))
   if phase3:
     cfg.rewards["yield"] = RewardTermCfg(func=yield_reward, weight=w("YIELD_W", "1.0"))
+  # containment: a diverged env must not crash training; nan_detection then resets it
+  for group in ("actor", "critic"):
+    for t in cfg.observations[group].terms.values():
+      if inspect.isfunction(t.func):
+        t.func = _finite(t.func, 100.0)
+  for t in cfg.rewards.values():
+    if inspect.isfunction(t.func):
+      t.func = _finite(t.func, 1e3)
   del unitree_g1_bimanual_reach_flat_env_cfg, maybe_use_dex3
   return cfg
+
+
+def _finite(fn, bound):
+  def wrapped(env, *args, **kwargs):
+    return torch.nan_to_num(fn(env, *args, **kwargs), nan=0.0, posinf=bound, neginf=-bound)
+  wrapped.__name__ = getattr(fn, "__name__", "term")
+  return wrapped
 
 
 def register() -> None:

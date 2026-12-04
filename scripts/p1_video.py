@@ -1,8 +1,9 @@
 """Phase 1 videos: true vs estimated external force on a walking G1, drawn as arrows.
 
-Green = true external force (at its application point), red = momentum observer (nominal noise,
-K=60, Kalman-smoothed) at the contact point it isolated, blue = learned estimator (total force, at the
-chest) with its predicted disturbance type. Five scripted episodes: chest impulse, sustained pelvis
+Green = true external force (at its application point), red = improved momentum observer (v2:
+noise-whitened isolation, footstep gating, persistence, Kalman; nominal noise) at the contact point it
+isolated, blue = learned estimator (total force, at the chest) with its predicted type. The banner
+shows when the fused detector fires (observer >= 35 N or learned P(disturbance) >= 0.999). Five scripted episodes: chest impulse, sustained pelvis
 push, hand load, walking into a desk, slip.
 
     MUJOCO_GL=egl python scripts/p1_video.py --walker <onnx> [--learned <dir>] --out <dir>/videos
@@ -23,7 +24,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from p1_dataset import TYPES, Noise, scene  # noqa: E402
 
-from hsafe.observer import CANDIDATES, KalmanForce, MomentumObserver  # noqa: E402
+from hsafe.observer import CANDIDATES, ObserverV2  # noqa: E402
 from hsafe.sim import G1Sim, ProfiledForce, Push  # noqa: E402
 from hsafe.walker import OnnxWalker  # noqa: E402
 
@@ -56,19 +57,19 @@ class Learned:
   def __call__(self, x):
     self.hist.append(x.astype(np.float32))
     if len(self.hist) < self.H:
-      return np.zeros(3), "none"
+      return np.zeros(3), "none", 0.0
     self.hist = self.hist[-self.H:]
     with self.torch.no_grad():
       f, t, _ = self.net(self.torch.as_tensor(np.stack(self.hist))[None])
-    return f[0].sum(0).numpy(), TYPES[int(t[0].argmax())]
+    pr = self.torch.softmax(t[0], 0)
+    return f[0].sum(0).numpy(), TYPES[int(pr.argmax())], float(1 - pr[0])
 
 
 def episode(walker, kind: str, learned_dir: Path | None, rng):
   sim = G1Sim(walker, scene_edit=scene)
   m, d = sim.m, sim.d
-  obs = MomentumObserver(m, 60.0)
+  obs = ObserverV2(m)
   noise = Noise(rng, m.nv, 1.0)
-  kf = KalmanForce(dt=0.01)
   learned = Learned(learned_dir) if learned_dir else None
   sim.run(1.0)
   speed = 0.5
@@ -95,7 +96,7 @@ def episode(walker, kind: str, learned_dir: Path | None, rng):
     m.geom_friction[gid, 0] = 0.06
     label = "slip patch mu 0.06"
   mujoco.mj_forward(m, d)
-  state = {"F_obs": np.zeros(3), "c": None, "F_l": np.zeros(3), "type": "none", "tick": 0}
+  state = {"F_obs": np.zeros(3), "c": None, "F_l": np.zeros(3), "type": "none", "p": 0.0, "tick": 0}
 
   def hook(s):
     state["tick"] += 1
@@ -104,7 +105,7 @@ def episode(walker, kind: str, learned_dir: Path | None, rng):
     if state["tick"] % 2:
       return
     c, f, _ = obs.isolate(obs.r)
-    state["F_obs"], state["c"] = kf.update(f), c
+    state["F_obs"], state["c"] = f, c
     if learned is not None:
       acc = noise.acc(s.d.sensor("robot/imu_lin_acc").data.copy())
       x = np.r_[meas.qpos[7:], meas.qvel[6:], meas.tau[6:], meas.qvel[3:6], acc, s.io.projected_gravity(s.d),
@@ -113,7 +114,7 @@ def episode(walker, kind: str, learned_dir: Path | None, rng):
         oh = np.zeros(7)
         oh[(list(CANDIDATES).index(c) if c else -1) + 1] = 1
         x = np.r_[x, obs.r, f, oh]
-      state["F_l"], state["type"] = learned(x)
+      state["F_l"], state["type"], state["p"] = learned(x)
   sim.substep_hooks.append(hook)
   r = mujoco.Renderer(m, H, W)
   cam = mujoco.MjvCamera()
@@ -141,11 +142,15 @@ def episode(walker, kind: str, learned_dir: Path | None, rng):
     im = Image.fromarray(r.render())
     dr = ImageDraw.Draw(im)
     Ft = sum((p.force_at(d.time) for p in sim.pushes if p.active(d.time)), np.zeros(3))
-    dr.rectangle([0, 0, W, 64], fill=(0, 0, 0))
+    fired = np.linalg.norm(state["F_obs"]) >= 35.0 or state["p"] >= 0.999
+    dr.rectangle([0, 0, W, 64], fill=(140, 0, 0) if fired else (0, 0, 0))
+    if fired:
+      dr.text((W - 160, 6), "DISTURBANCE DETECTED", fill=(255, 255, 0))
     dr.text((8, 6), f"{label}   t={d.time - t0:+.2f}s   true |F|={np.linalg.norm(Ft):5.0f} N (green)", fill=(120, 255, 140))
     dr.text((8, 24), f"observer: {np.linalg.norm(state['F_obs']):5.0f} N at {state['c'] or '-'} (red)", fill=(255, 140, 120))
     if learned is not None:
-      dr.text((8, 42), f"learned: {np.linalg.norm(state['F_l']):5.0f} N, type = {state['type']} (blue)", fill=(140, 170, 255))
+      dr.text((8, 42), f"learned: {np.linalg.norm(state['F_l']):5.0f} N, type = {state['type']} "
+                       f"(P={state['p']:.3f}) (blue)", fill=(140, 170, 255))
     frames.append(np.asarray(im))
   r.close()
   return frames

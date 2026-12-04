@@ -1,0 +1,1640 @@
+{
+ "episodes": 400,
+ "types": {
+  "none": 79,
+  "impulse": 125,
+  "sustained": 68,
+  "hand_load": 38,
+  "contact": 48,
+  "slip": 42
+ },
+ "falls": 88,
+ "estimators": {
+  "obs:clean_k60": {
+   "threshold": 120.0,
+   "false_alarms_per_min": 0.04273991338044225,
+   "latency_ms_median": {
+    "impulse": 9.999990463256836,
+    "hand_load": 840.0001525878906,
+    "sustained": 680.0000667572021,
+    "slip": 570.0000524520874,
+    "contact": 9.999990463256836
+   },
+   "detected_frac": {
+    "impulse": 0.776,
+    "hand_load": 0.13157894736842105,
+    "sustained": 0.4852941176470588,
+    "slip": 0.6666666666666666,
+    "contact": 0.9375
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     19.999980926513672,
+     0.6206896551724138
+    ],
+    "20-30": [
+     10.000109672546387,
+     0.9565217391304348
+    ],
+    "30-40": [
+     9.999990463256836,
+     1.0
+    ],
+    "5-10": [
+     29.999971389770508,
+     0.21052631578947367
+    ]
+   },
+   "force": {
+    "rmse_N": 127.67092679297394,
+    "mag_R2": -0.44703729741157394,
+    "group_acc": 0.6388616290480864,
+    "rmse_by_type": {
+     "impulse": 61.43753645186244,
+     "hand_load": 117.90187535889129,
+     "sustained": 126.3265696822025,
+     "contact": 137.28480600874042
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.07212811263419287,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.008,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.216,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.488,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.696,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:nom_k30": {
+   "threshold": 95.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 19.999980926513672,
+    "hand_load": 460.00003814697266,
+    "sustained": 579.9999237060547,
+    "slip": 759.9999904632568,
+    "contact": 9.999990463256836
+   },
+   "detected_frac": {
+    "impulse": 0.864,
+    "hand_load": 0.13157894736842105,
+    "sustained": 0.5294117647058824,
+    "slip": 0.6428571428571429,
+    "contact": 0.9375
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     30.00020980834961,
+     0.7931034482758621
+    ],
+    "20-30": [
+     19.999980926513672,
+     1.0
+    ],
+    "30-40": [
+     9.999990463256836,
+     1.0
+    ],
+    "5-10": [
+     44.99995708465576,
+     0.42105263157894735
+    ]
+   },
+   "force": {
+    "rmse_N": 117.16903512805018,
+    "mag_R2": -0.14614286538773635,
+    "group_acc": 0.5884373376435952,
+    "rmse_by_type": {
+     "impulse": 92.41950646908064,
+     "hand_load": 95.95336859089875,
+     "sustained": 106.78874807319175,
+     "contact": 134.00310861867064
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.11145799928701554,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.096,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.36,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.592,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:nom_k60": {
+   "threshold": 130.0,
+   "false_alarms_per_min": 0.04273991338044225,
+   "latency_ms_median": {
+    "impulse": 10.000228881835938,
+    "hand_load": 765.0001049041748,
+    "sustained": 674.9999523162842,
+    "slip": 570.0000524520874,
+    "contact": 9.999990463256836
+   },
+   "detected_frac": {
+    "impulse": 0.808,
+    "hand_load": 0.21052631578947367,
+    "sustained": 0.47058823529411764,
+    "slip": 0.6666666666666666,
+    "contact": 0.9375
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     19.999980926513672,
+     0.6206896551724138
+    ],
+    "20-30": [
+     19.999980926513672,
+     0.9782608695652174
+    ],
+    "30-40": [
+     9.999990463256836,
+     1.0
+    ],
+    "5-10": [
+     39.999961853027344,
+     0.3684210526315789
+    ]
+   },
+   "force": {
+    "rmse_N": 129.69379662819705,
+    "mag_R2": -0.477599128901643,
+    "group_acc": 0.5488656699186053,
+    "rmse_by_type": {
+     "impulse": 64.80240932603347,
+     "hand_load": 119.3155037444828,
+     "sustained": 129.07303065859108,
+     "contact": 139.00988233887563
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.10997252051484295,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.008,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.216,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.528,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.688,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:nom_k120": {
+   "threshold": 230.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 9.999990463256836,
+    "hand_load": 849.9999046325684,
+    "sustained": 815.000057220459,
+    "slip": 579.9999535083771,
+    "contact": 9.999990463256836
+   },
+   "detected_frac": {
+    "impulse": 0.544,
+    "hand_load": 0.05263157894736842,
+    "sustained": 0.20588235294117646,
+    "slip": 0.5238095238095238,
+    "contact": 0.7083333333333334
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     9.999990463256836,
+     0.20689655172413793
+    ],
+    "20-30": [
+     19.999980926513672,
+     0.6521739130434783
+    ],
+    "30-40": [
+     9.999990463256836,
+     1.0
+    ],
+    "5-10": [
+     19.999980926513672,
+     0.05263157894736842
+    ]
+   },
+   "force": {
+    "rmse_N": 146.88523881833498,
+    "mag_R2": -1.1221267301771403,
+    "group_acc": 0.4761011372164175,
+    "rmse_by_type": {
+     "impulse": 55.75999735717409,
+     "hand_load": 146.21970004130438,
+     "sustained": 159.24885846429714,
+     "contact": 143.7734972101376
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.08649021975598485,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.072,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.248,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.448,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.432,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:noise2_k60": {
+   "threshold": 185.0,
+   "false_alarms_per_min": 0.04273991338044225,
+   "latency_ms_median": {
+    "impulse": 19.999980926513672,
+    "hand_load": 865.0000095367432,
+    "sustained": 849.9999046325684,
+    "slip": 759.9999904632568,
+    "contact": 10.000109672546387
+   },
+   "detected_frac": {
+    "impulse": 0.616,
+    "hand_load": 0.05263157894736842,
+    "sustained": 0.27941176470588236,
+    "slip": 0.5952380952380952,
+    "contact": 0.6458333333333334
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     19.999980926513672,
+     0.3448275862068966
+    ],
+    "20-30": [
+     19.999980926513672,
+     0.7608695652173914
+    ],
+    "30-40": [
+     19.999980926513672,
+     1.0
+    ],
+    "5-10": [
+     29.999971389770508,
+     0.05263157894736842
+    ]
+   },
+   "force": {
+    "rmse_N": 133.88511246275445,
+    "mag_R2": -0.5560341251013339,
+    "group_acc": 0.44972002539975753,
+    "rmse_by_type": {
+     "impulse": 71.9841973550978,
+     "hand_load": 123.4958897952891,
+     "sustained": 133.84786731759414,
+     "contact": 142.71545649442083
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.11224842329481523,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.008,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.216,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.432,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.544,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:white_k60": {
+   "threshold": 350.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 39.999961853027344,
+    "hand_load": 959.9997997283936,
+    "sustained": 875.0,
+    "slip": 659.9999666213989,
+    "contact": 19.999980926513672
+   },
+   "detected_frac": {
+    "impulse": 0.328,
+    "hand_load": 0.02631578947368421,
+    "sustained": 0.08823529411764706,
+    "slip": 0.30952380952380953,
+    "contact": 0.1875
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     29.999971389770508,
+     0.10344827586206896
+    ],
+    "20-30": [
+     30.00020980834961,
+     0.2826086956521739
+    ],
+    "30-40": [
+     39.999961853027344,
+     0.8064516129032258
+    ],
+    "5-10": [
+     null,
+     0.0
+    ]
+   },
+   "force": {
+    "rmse_N": 156.53041853579992,
+    "mag_R2": -1.2244221378171054,
+    "group_acc": 0.345494429371356,
+    "rmse_by_type": {
+     "impulse": 103.93730035499372,
+     "hand_load": 145.25127437173708,
+     "sustained": 155.89530997757586,
+     "contact": 165.8291015874343
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.26130638919040666,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.04,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.168,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.248,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.216,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:mismatch_k60": {
+   "threshold": 135.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 9.999990463256836,
+    "hand_load": 860.0001335144043,
+    "sustained": 689.9998188018799,
+    "slip": 570.000022649765,
+    "contact": 9.999990463256836
+   },
+   "detected_frac": {
+    "impulse": 0.792,
+    "hand_load": 0.07894736842105263,
+    "sustained": 0.4852941176470588,
+    "slip": 0.6666666666666666,
+    "contact": 0.9375
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     19.999980926513672,
+     0.6206896551724138
+    ],
+    "20-30": [
+     10.000228881835938,
+     0.9782608695652174
+    ],
+    "30-40": [
+     9.999990463256836,
+     1.0
+    ],
+    "5-10": [
+     39.999961853027344,
+     0.2631578947368421
+    ]
+   },
+   "force": {
+    "rmse_N": 132.54763886771937,
+    "mag_R2": -0.5264855686089664,
+    "group_acc": 0.5487502164752064,
+    "rmse_by_type": {
+     "impulse": 62.428262878995035,
+     "hand_load": 120.81256390693302,
+     "sustained": 132.4721095313419,
+     "contact": 142.2743204458888
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.07547065966798845,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.008,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.232,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.504,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.688,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:acc_nom_20hz": {
+   "threshold": 320.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 39.999961853027344,
+    "hand_load": 810.0001811981201,
+    "sustained": 829.9999237060547,
+    "slip": 604.9999594688416,
+    "contact": 95.00002861022949
+   },
+   "detected_frac": {
+    "impulse": 0.384,
+    "hand_load": 0.10526315789473684,
+    "sustained": 0.16176470588235295,
+    "slip": 0.38095238095238093,
+    "contact": 0.20833333333333334
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     39.999961853027344,
+     0.13793103448275862
+    ],
+    "20-30": [
+     35.00008583068848,
+     0.43478260869565216
+    ],
+    "30-40": [
+     39.999961853027344,
+     0.7741935483870968
+    ],
+    "5-10": [
+     null,
+     0.0
+    ]
+   },
+   "force": {
+    "rmse_N": 140.28400576990978,
+    "mag_R2": -1.0179811054917733,
+    "group_acc": 0.5543497084800554,
+    "rmse_by_type": {
+     "impulse": 82.76984809437842,
+     "hand_load": 136.68393329194552,
+     "sustained": 156.26776076591295,
+     "contact": 133.62895653290929
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.11814759688705365,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.008,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.168,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.264,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.272,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:acc_nom_8hz": {
+   "threshold": 200.0,
+   "false_alarms_per_min": 0.04273991338044225,
+   "latency_ms_median": {
+    "impulse": 49.99995231628418,
+    "hand_load": 760.0002288818359,
+    "sustained": 750.0001192092896,
+    "slip": 609.9998950958252,
+    "contact": 19.999980926513672
+   },
+   "detected_frac": {
+    "impulse": 0.528,
+    "hand_load": 0.13157894736842105,
+    "sustained": 0.38235294117647056,
+    "slip": 0.2619047619047619,
+    "contact": 0.1875
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     49.99995231628418,
+     0.1724137931034483
+    ],
+    "20-30": [
+     59.999942779541016,
+     0.6521739130434783
+    ],
+    "30-40": [
+     39.999961853027344,
+     0.967741935483871
+    ],
+    "5-10": [
+     49.99995231628418,
+     0.05263157894736842
+    ]
+   },
+   "force": {
+    "rmse_N": 122.96050973506641,
+    "mag_R2": -0.49316150397811276,
+    "group_acc": 0.5357617040928245,
+    "rmse_by_type": {
+     "impulse": 127.3957156813471,
+     "hand_load": 109.76785743199139,
+     "sustained": 125.1681191443533,
+     "contact": 126.28268651998226
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.12190527451520748,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.048,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.256,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.416,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:acc_noise2_20hz": {
+   "threshold": 310.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 39.999961853027344,
+    "hand_load": 850.0001430511475,
+    "sustained": 829.9999237060547,
+    "slip": 619.999885559082,
+    "contact": 90.00003337860107
+   },
+   "detected_frac": {
+    "impulse": 0.408,
+    "hand_load": 0.10526315789473684,
+    "sustained": 0.19117647058823528,
+    "slip": 0.40476190476190477,
+    "contact": 0.20833333333333334
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     34.999966621398926,
+     0.13793103448275862
+    ],
+    "20-30": [
+     39.999961853027344,
+     0.45652173913043476
+    ],
+    "30-40": [
+     29.999971389770508,
+     0.8064516129032258
+    ],
+    "5-10": [
+     39.999961853027344,
+     0.05263157894736842
+    ]
+   },
+   "force": {
+    "rmse_N": 141.68137615465486,
+    "mag_R2": -1.0569146311028024,
+    "group_acc": 0.5261790682907118,
+    "rmse_by_type": {
+     "impulse": 83.78933333373713,
+     "hand_load": 136.35877599817604,
+     "sustained": 159.22668068410644,
+     "contact": 134.4718248907707
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.12679392090205535,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.016,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.176,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.28,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.296,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:v2_nom": {
+   "threshold": 45.0,
+   "false_alarms_per_min": 0.04273991338044225,
+   "latency_ms_median": {
+    "impulse": 39.999961853027344,
+    "hand_load": 320.00017166137695,
+    "sustained": 269.9999809265137,
+    "slip": 650.0000357627869,
+    "contact": 30.00009059906006
+   },
+   "detected_frac": {
+    "impulse": 0.904,
+    "hand_load": 0.2894736842105263,
+    "sustained": 0.7205882352941176,
+    "slip": 0.40476190476190477,
+    "contact": 0.875
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     65.00005722045898,
+     0.896551724137931
+    ],
+    "20-30": [
+     30.00009059906006,
+     1.0
+    ],
+    "30-40": [
+     29.999971389770508,
+     0.967741935483871
+    ],
+    "5-10": [
+     59.999942779541016,
+     0.5789473684210527
+    ]
+   },
+   "force": {
+    "rmse_N": 90.093900450444,
+    "mag_R2": -0.2411947394932774,
+    "group_acc": 0.5898805056860821,
+    "rmse_by_type": {
+     "impulse": 161.5698599336537,
+     "hand_load": 26.57892592618091,
+     "sustained": 62.92183981814757,
+     "contact": 112.610073769558
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.2821148024216681,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.0,
+     "hand_load": 0.02631578947368421,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.264,
+     "hand_load": 0.07894736842105263,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:v2_nom_nogate": {
+   "threshold": 60.0,
+   "false_alarms_per_min": 0.04273991338044225,
+   "latency_ms_median": {
+    "impulse": 39.999961853027344,
+    "hand_load": 289.99996185302734,
+    "sustained": 309.999942779541,
+    "slip": 634.9999308586121,
+    "contact": 30.000030994415283
+   },
+   "detected_frac": {
+    "impulse": 0.92,
+    "hand_load": 0.07894736842105263,
+    "sustained": 0.6911764705882353,
+    "slip": 0.38095238095238093,
+    "contact": 0.8541666666666666
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     50.00019073486328,
+     0.9655172413793104
+    ],
+    "20-30": [
+     35.00008583068848,
+     1.0
+    ],
+    "30-40": [
+     29.999971389770508,
+     1.0
+    ],
+    "5-10": [
+     59.999942779541016,
+     0.5263157894736842
+    ]
+   },
+   "force": {
+    "rmse_N": 96.62871699093311,
+    "mag_R2": -0.10140902284184872,
+    "group_acc": 0.5892166483865381,
+    "rmse_by_type": {
+     "impulse": 143.25430917060257,
+     "hand_load": 26.27481435173655,
+     "sustained": 74.27127664229222,
+     "contact": 121.92778777864649
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.14225243273923788,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.76,
+     "hand_load": 0.05263157894736842,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:v2_noise2": {
+   "threshold": 65.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 49.99995231628418,
+    "hand_load": null,
+    "sustained": 375.0,
+    "slip": 740.0000095367432,
+    "contact": 44.99998688697815
+   },
+   "detected_frac": {
+    "impulse": 0.752,
+    "hand_load": 0.0,
+    "sustained": 0.5294117647058824,
+    "slip": 0.2619047619047619,
+    "contact": 0.6666666666666666
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     60.00018119812012,
+     0.5862068965517241
+    ],
+    "20-30": [
+     40.000200271606445,
+     0.9565217391304348
+    ],
+    "30-40": [
+     39.999961853027344,
+     0.9032258064516129
+    ],
+    "5-10": [
+     59.999942779541016,
+     0.2631578947368421
+    ]
+   },
+   "force": {
+    "rmse_N": 91.37109218677853,
+    "mag_R2": -0.2663260783255772,
+    "group_acc": 0.5101310396582578,
+    "rmse_by_type": {
+     "impulse": 165.0695134477685,
+     "hand_load": 26.926284541606666,
+     "sustained": 66.25956659778463,
+     "contact": 112.99294323492663
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.2965858506258603,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.272,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "obs:v2_mismatch": {
+   "threshold": 45.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 39.999961853027344,
+    "hand_load": 329.9999237060547,
+    "sustained": 279.9999713897705,
+    "slip": 659.9999666213989,
+    "contact": 30.00009059906006
+   },
+   "detected_frac": {
+    "impulse": 0.944,
+    "hand_load": 0.2894736842105263,
+    "sustained": 0.7205882352941176,
+    "slip": 0.35714285714285715,
+    "contact": 0.8958333333333334
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     60.000061988830566,
+     0.9655172413793104
+    ],
+    "20-30": [
+     30.00009059906006,
+     1.0
+    ],
+    "30-40": [
+     29.999971389770508,
+     1.0
+    ],
+    "5-10": [
+     79.99992370605469,
+     0.6842105263157895
+    ]
+   },
+   "force": {
+    "rmse_N": 90.83523161550518,
+    "mag_R2": -0.2340352781699926,
+    "group_acc": 0.5847428274548289,
+    "rmse_by_type": {
+     "impulse": 159.14900583163745,
+     "hand_load": 26.46185604764665,
+     "sustained": 64.63325671332532,
+     "contact": 113.59665779418513
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.3245862691720897,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.0,
+     "hand_load": 0.02631578947368421,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.344,
+     "hand_load": 0.10526315789473684,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "kf:nom_k60": {
+   "threshold": 85.0,
+   "false_alarms_per_min": 0.04273991338044225,
+   "latency_ms_median": {
+    "impulse": 29.999971389770508,
+    "hand_load": 370.00012397766113,
+    "sustained": 309.999942779541,
+    "slip": 630.0000250339508,
+    "contact": 20.000100135803223
+   },
+   "detected_frac": {
+    "impulse": 0.912,
+    "hand_load": 0.13157894736842105,
+    "sustained": 0.45588235294117646,
+    "slip": 0.42857142857142855,
+    "contact": 0.9375
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     45.00007629394531,
+     0.896551724137931
+    ],
+    "20-30": [
+     29.999971389770508,
+     1.0
+    ],
+    "30-40": [
+     19.999980926513672,
+     1.0
+    ],
+    "5-10": [
+     50.00019073486328,
+     0.5789473684210527
+    ]
+   },
+   "force": {
+    "rmse_N": 114.76682757136496,
+    "mag_R2": -0.20368414677398694,
+    "group_acc": 0.5488656699186053,
+    "rmse_by_type": {
+     "impulse": 119.13198931622416,
+     "hand_load": 85.82046415469206,
+     "sustained": 96.31815399292678,
+     "contact": 136.07735494783248
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.08270336266361196,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.0,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "100ms": {
+     "impulse": 0.008,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "150ms": {
+     "impulse": 0.136,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    },
+    "300ms": {
+     "impulse": 0.488,
+     "hand_load": 0.0,
+     "sustained": 0.0,
+     "slip": 0.0,
+     "contact": 0.0
+    }
+   }
+  },
+  "learned_proprio": {
+   "threshold": 0.999999,
+   "false_alarms_per_min": 0.512878960565307,
+   "latency_ms_median": {
+    "impulse": 269.9999809265137,
+    "hand_load": 259.99999046325684,
+    "sustained": 535.0000858306885,
+    "slip": 735.0000143051147,
+    "contact": 394.9999809265137
+   },
+   "detected_frac": {
+    "impulse": 0.256,
+    "hand_load": 0.7894736842105263,
+    "sustained": 0.7941176470588235,
+    "slip": 0.23809523809523808,
+    "contact": 0.125
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     185.00006198883057,
+     0.13793103448275862
+    ],
+    "20-30": [
+     170.0000762939453,
+     0.391304347826087
+    ],
+    "30-40": [
+     409.9998474121094,
+     0.22580645161290322
+    ],
+    "5-10": [
+     730.0000190734863,
+     0.15789473684210525
+    ]
+   },
+   "force": {
+    "rmse_N": 72.48381805419922,
+    "mag_R2": 0.10418641567230225,
+    "group_acc": 0.7623968134849622,
+    "rmse_by_type": {
+     "impulse": 139.493896484375,
+     "hand_load": 21.859041213989258,
+     "sustained": 35.754364013671875,
+     "contact": 94.35107421875
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.40985381603240967,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.8,
+     "hand_load": 0.13157894736842105,
+     "sustained": 0.22058823529411764,
+     "slip": 1.0,
+     "contact": 0.2916666666666667
+    },
+    "100ms": {
+     "impulse": 0.776,
+     "hand_load": 0.23684210526315788,
+     "sustained": 0.20588235294117646,
+     "slip": 1.0,
+     "contact": 0.2916666666666667
+    },
+    "150ms": {
+     "impulse": 0.784,
+     "hand_load": 0.42105263157894735,
+     "sustained": 0.3088235294117647,
+     "slip": 1.0,
+     "contact": 0.25
+    },
+    "300ms": {
+     "impulse": 0.576,
+     "hand_load": 0.7368421052631579,
+     "sustained": 0.5441176470588235,
+     "slip": 1.0,
+     "contact": 0.2708333333333333
+    }
+   },
+   "fall": {
+    "auc": 0.8564476800256543,
+    "median_lead_s": 0.0,
+    "falls": 88
+   }
+  },
+  "learned_hybrid": {
+   "threshold": 0.99999,
+   "false_alarms_per_min": 0.04273991338044225,
+   "latency_ms_median": {
+    "impulse": 170.0000762939453,
+    "hand_load": 235.00001430511475,
+    "sustained": 360.0001335144043,
+    "slip": 779.9999713897705,
+    "contact": 409.9999666213989
+   },
+   "detected_frac": {
+    "impulse": 0.088,
+    "hand_load": 0.8421052631578947,
+    "sustained": 0.9411764705882353,
+    "slip": 0.35714285714285715,
+    "contact": 0.3541666666666667
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     220.0000286102295,
+     0.10344827586206896
+    ],
+    "20-30": [
+     160.00008583068848,
+     0.10869565217391304
+    ],
+    "30-40": [
+     414.99996185302734,
+     0.06451612903225806
+    ],
+    "5-10": [
+     160.00008583068848,
+     0.05263157894736842
+    ]
+   },
+   "force": {
+    "rmse_N": 67.12871551513672,
+    "mag_R2": 0.25913649797439575,
+    "group_acc": 0.8662471858223172,
+    "rmse_by_type": {
+     "impulse": 135.00889587402344,
+     "hand_load": 20.67654037475586,
+     "sustained": 31.364946365356445,
+     "contact": 86.94344329833984
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.35396134853363037,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.784,
+     "hand_load": 0.13157894736842105,
+     "sustained": 0.17647058823529413,
+     "slip": 0.9761904761904762,
+     "contact": 0.4166666666666667
+    },
+    "100ms": {
+     "impulse": 0.768,
+     "hand_load": 0.3684210526315789,
+     "sustained": 0.27941176470588236,
+     "slip": 0.9761904761904762,
+     "contact": 0.4166666666666667
+    },
+    "150ms": {
+     "impulse": 0.712,
+     "hand_load": 0.6578947368421053,
+     "sustained": 0.39705882352941174,
+     "slip": 1.0,
+     "contact": 0.375
+    },
+    "300ms": {
+     "impulse": 0.6,
+     "hand_load": 0.868421052631579,
+     "sustained": 0.8235294117647058,
+     "slip": 1.0,
+     "contact": 0.3125
+    }
+   },
+   "fall": {
+    "auc": 0.8220510071354645,
+    "median_lead_s": 0.0,
+    "falls": 88
+   }
+  },
+  "learned_multiwalker": {
+   "threshold": 0.999999,
+   "false_alarms_per_min": 1.7950763619785746,
+   "latency_ms_median": {
+    "impulse": 360.00001430511475,
+    "hand_load": 210.00003814697266,
+    "sustained": 430.00006675720215,
+    "slip": 800.000011920929,
+    "contact": null
+   },
+   "detected_frac": {
+    "impulse": 0.224,
+    "hand_load": 0.868421052631579,
+    "sustained": 0.8676470588235294,
+    "slip": 0.38095238095238093,
+    "contact": 0.0
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     205.00004291534424,
+     0.27586206896551724
+    ],
+    "20-30": [
+     424.9999523162842,
+     0.21739130434782608
+    ],
+    "30-40": [
+     205.00004291534424,
+     0.25806451612903225
+    ],
+    "5-10": [
+     834.9999189376831,
+     0.10526315789473684
+    ]
+   },
+   "force": {
+    "rmse_N": 68.97843933105469,
+    "mag_R2": 0.2728787660598755,
+    "group_acc": 0.8217976101137217,
+    "rmse_by_type": {
+     "impulse": 148.73143005371094,
+     "hand_load": 23.807634353637695,
+     "sustained": 40.8652229309082,
+     "contact": 84.70970153808594
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.3324410617351532,
+    "n": 125
+   },
+   "classification": {
+    "50ms": {
+     "impulse": 0.832,
+     "hand_load": 0.15789473684210525,
+     "sustained": 0.25,
+     "slip": 0.8333333333333334,
+     "contact": 0.7708333333333334
+    },
+    "100ms": {
+     "impulse": 0.768,
+     "hand_load": 0.4473684210526316,
+     "sustained": 0.25,
+     "slip": 0.8333333333333334,
+     "contact": 0.7708333333333334
+    },
+    "150ms": {
+     "impulse": 0.752,
+     "hand_load": 0.6578947368421053,
+     "sustained": 0.3382352941176471,
+     "slip": 0.8809523809523809,
+     "contact": 0.7291666666666666
+    },
+    "300ms": {
+     "impulse": 0.656,
+     "hand_load": 0.7631578947368421,
+     "sustained": 0.6470588235294118,
+     "slip": 0.9285714285714286,
+     "contact": 0.8541666666666666
+    }
+   },
+   "fall": {
+    "auc": 0.8940350541997153,
+    "median_lead_s": 0.0,
+    "falls": 88
+   }
+  },
+  "learned_proprio#force": {
+   "threshold": 260.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 19.999980926513672,
+    "hand_load": null,
+    "sustained": null,
+    "slip": null,
+    "contact": null
+   },
+   "detected_frac": {
+    "impulse": 0.216,
+    "hand_load": 0.0,
+    "sustained": 0.0,
+    "slip": 0.0,
+    "contact": 0.0
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     29.999971389770508,
+     0.034482758620689655
+    ],
+    "20-30": [
+     19.999980926513672,
+     0.2608695652173913
+    ],
+    "30-40": [
+     20.000100135803223,
+     0.45161290322580644
+    ],
+    "5-10": [
+     null,
+     0.0
+    ]
+   },
+   "force": {
+    "rmse_N": 72.48381805419922,
+    "mag_R2": 0.10418641567230225,
+    "group_acc": 0.7623968134849622,
+    "rmse_by_type": {
+     "impulse": 139.493896484375,
+     "hand_load": 21.859041213989258,
+     "sustained": 35.754364013671875,
+     "contact": 94.35107421875
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.40985381603240967,
+    "n": 125
+   }
+  },
+  "learned_hybrid#force": {
+   "threshold": 270.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 19.999980926513672,
+    "hand_load": 69.99993324279785,
+    "sustained": null,
+    "slip": null,
+    "contact": 439.9999976158142
+   },
+   "detected_frac": {
+    "impulse": 0.224,
+    "hand_load": 0.02631578947368421,
+    "sustained": 0.0,
+    "slip": 0.0,
+    "contact": 0.125
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     null,
+     0.0
+    ],
+    "20-30": [
+     19.999980926513672,
+     0.30434782608695654
+    ],
+    "30-40": [
+     19.999980926513672,
+     0.41935483870967744
+    ],
+    "5-10": [
+     29.999971389770508,
+     0.05263157894736842
+    ]
+   },
+   "force": {
+    "rmse_N": 67.12871551513672,
+    "mag_R2": 0.25913649797439575,
+    "group_acc": 0.8662471858223172,
+    "rmse_by_type": {
+     "impulse": 135.00889587402344,
+     "hand_load": 20.67654037475586,
+     "sustained": 31.364946365356445,
+     "contact": 86.94344329833984
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.35396134853363037,
+    "n": 125
+   }
+  },
+  "learned_multiwalker#force": {
+   "threshold": 245.0,
+   "false_alarms_per_min": 0.0854798267608845,
+   "latency_ms_median": {
+    "impulse": 29.999971389770508,
+    "hand_load": null,
+    "sustained": null,
+    "slip": null,
+    "contact": 294.99995708465576
+   },
+   "detected_frac": {
+    "impulse": 0.304,
+    "hand_load": 0.0,
+    "sustained": 0.0,
+    "slip": 0.0,
+    "contact": 0.3333333333333333
+   },
+   "impulse_latency_ms_by_Ns": {
+    "10-20": [
+     29.999971389770508,
+     0.06896551724137931
+    ],
+    "20-30": [
+     29.999971389770508,
+     0.32608695652173914
+    ],
+    "30-40": [
+     29.999971389770508,
+     0.6774193548387096
+    ],
+    "5-10": [
+     null,
+     0.0
+    ]
+   },
+   "force": {
+    "rmse_N": 68.97843933105469,
+    "mag_R2": 0.2728787660598755,
+    "group_acc": 0.8217976101137217,
+    "rmse_by_type": {
+     "impulse": 148.73143005371094,
+     "hand_load": 23.807634353637695,
+     "sustained": 40.8652229309082,
+     "contact": 84.70970153808594
+    }
+   },
+   "impulse_size": {
+    "median_rel_err": 0.3324410617351532,
+    "n": 125
+   }
+  }
+ }
+}

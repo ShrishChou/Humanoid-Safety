@@ -81,7 +81,7 @@ def scores(eps, name: str, preds=None, offsets=None):
       if name.endswith("#force"):
         s = np.linalg.norm(F, axis=1)
       else:
-        pd = 1.0 - np.nan_to_num(p["type"][sl][:, 0], nan=0.0)       # P(disturbance)
+        pd = 1.0 - np.nan_to_num(p["type"][sl][:, 0], nan=1.0)       # P(disturbance); no prediction yet -> 0
         s = np.minimum.reduce([pd, np.r_[0, pd[:-1]], np.r_[0, 0, pd[:-2]]])   # 3 consecutive samples
     out.append({"s": s, "F": F, "G": G})
   return out
