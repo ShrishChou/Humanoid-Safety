@@ -185,6 +185,8 @@ class G1Sim:
     self.recovery: RecoveryController | None = None
     self.last_action = np.zeros(self.walker.nj)
     self.action_filter = None          # optional: (q_target_raw, q_applied_prev) -> q_target, see ActionFilter
+    if getattr(self.walker, "filter_alpha", None) is not None:   # trained with the filter in the loop
+      self.action_filter = ActionFilter(self.walker.filter_alpha, observe_raw=True)
     self._q_applied = None
     self.tick = 0
     self.log: list[dict] = []

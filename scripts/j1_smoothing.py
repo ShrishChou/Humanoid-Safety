@@ -93,7 +93,8 @@ def main() -> None:
 
   # walk
   sim = G1Sim(walker, scene_edit=PersonProxy().add_to)
-  sim.action_filter = filt
+  if filt is not None:
+    sim.action_filter = filt
   sim.run(1.5)
   sim.command((SPEED, 0, 0))
   sim.run(2.0)
@@ -131,7 +132,8 @@ def main() -> None:
   for seed in (0, 1, 2):
     scene = make_scene("house_hallway", seed)
     s = G1Sim(walker, scene_edit=scene.add_to)
-    s.action_filter = filt
+    if filt is not None:
+      s.action_filter = filt
     w = Watch(s)
     s.run(1.5)
     snaps, tp = [], 0.0

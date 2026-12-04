@@ -8,7 +8,8 @@ differ, it exports the training scene to assets/g1fm_flat/ so evaluations use th
 
 Run with the G1-Force-Movement venv:
     ~/G1-Force-Movement/.venv/bin/python scripts/export_g1fm_onnx.py <run_dir> [model_3999.pt]
-For walker A (person-aware) add --person-aware: observation order then comes from
+For a calm walker trained with the in-loop low-pass add --filter-alpha=0.6 (stored in the metadata and
+applied by G1Sim automatically). For walker A (person-aware) add --person-aware: observation order then comes from
 hsafe.train.person_aware (person_rel appended); physics is still compared on the base scene, since the
 training person is replaced in the harness by its own person proxies.
 """
@@ -93,6 +94,8 @@ def compare(ref: mujoco.MjModel, m: mujoco.MjModel) -> list[str]:
 def main() -> None:
   person_aware = "--person-aware" in sys.argv
   argv = [a for a in sys.argv if a != "--person-aware"]
+  filt = next((a.split("=", 1)[1] for a in argv if a.startswith("--filter-alpha=")), None)
+  argv = [a for a in argv if not a.startswith("--filter-alpha=")]
   run = Path(argv[1])
   ckpt = argv[2] if len(argv) > 2 else max(run.glob("model_*.pt"),
                                                    key=lambda p: int(p.stem.split("_")[1])).name
@@ -161,6 +164,8 @@ def main() -> None:
     "observation_names": ",".join(obs_names), "command_names": ",".join(cfg.commands),
     "scene": scene_name,
   }
+  if filt is not None:                       # walker trained with hsafe.train.calm's in-loop low-pass
+    meta["action_filter"] = f"ema:{float(filt)}:raw"
   for k, v in meta.items():
     e = mo.metadata_props.add()
     e.key, e.value = k, v

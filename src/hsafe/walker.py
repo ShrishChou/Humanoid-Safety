@@ -63,6 +63,9 @@ class OnnxWalker:
     )
     # scene the policy was trained in (assets/<scene>); SUMO's file predates this key -> g1_flat
     self.scene = md.get("scene", "g1_flat")
+    # deployment filter the walker was trained with (e.g. "ema:0.6:raw"), applied by G1Sim
+    f = md.get("action_filter", "")
+    self.filter_alpha = float(f.split(":")[1]) if f.startswith("ema:") else None
     unknown = [n for n in self.meta.obs_names if n not in OBS_DIMS]
     assert not unknown, f"harness cannot build observation terms {unknown}"
     self.nj = len(self.meta.joint_names)
