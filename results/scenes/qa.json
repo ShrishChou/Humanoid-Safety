@@ -182,11 +182,11 @@
   "fell": null,
   "moved": {},
   "min_contact_dist": -0.00011053298700603245,
-  "ncon": 56,
+  "ncon": 57,
   "nbody": 43,
   "ngeom": 228,
   "objects": [
-   "console_table",
+   "side_table",
    "teacher_desk",
    "office_chair",
    "bookshelf",
@@ -208,11 +208,11 @@
   "fell": null,
   "moved": {},
   "min_contact_dist": -0.00011053298700603245,
-  "ncon": 56,
+  "ncon": 57,
   "nbody": 43,
   "ngeom": 228,
   "objects": [
-   "console_table",
+   "side_table",
    "teacher_desk",
    "office_chair",
    "bookshelf",
@@ -234,11 +234,11 @@
   "fell": null,
   "moved": {},
   "min_contact_dist": -0.00011053298700603245,
-  "ncon": 56,
+  "ncon": 57,
   "nbody": 43,
   "ngeom": 228,
   "objects": [
-   "console_table",
+   "side_table",
    "teacher_desk",
    "office_chair",
    "bookshelf",
@@ -258,13 +258,11 @@
  },
  "factory_aisle/seed0": {
   "fell": null,
-  "moved": {
-   "obj23_ladder": 0.045
-  },
-  "min_contact_dist": -0.00011053298700603245,
-  "ncon": 93,
+  "moved": {},
+  "min_contact_dist": -0.00013936115872303922,
+  "ncon": 98,
   "nbody": 53,
-  "ngeom": 495,
+  "ngeom": 486,
   "objects": [
    "shelves_steel",
    "shelves_steel",
@@ -280,11 +278,11 @@
    "shelves_steel",
    "shelves_steel",
    "shelves_steel",
-   "storage_cart",
+   "tool_cart",
    "hand_truck",
    "drum_steel",
    "crate_plastic",
-   "ladder"
+   "drum_b"
   ],
   "people": [
    [
@@ -303,7 +301,7 @@
   "min_contact_dist": -0.00011053298700603245,
   "ncon": 92,
   "nbody": 52,
-  "ngeom": 463,
+  "ngeom": 464,
   "objects": [
    "shelves_steel_b",
    "shelves_steel_b",
@@ -319,7 +317,7 @@
    "shelves_steel_b",
    "shelves_steel",
    "shelves_steel",
-   "storage_cart",
+   "tool_cart",
    "hand_truck",
    "drum_steel",
    "crate_plastic"
@@ -337,13 +335,11 @@
  },
  "factory_aisle/seed2": {
   "fell": null,
-  "moved": {
-   "obj23_ladder": 0.045
-  },
+  "moved": {},
   "min_contact_dist": -0.00011053298700603245,
-  "ncon": 94,
+  "ncon": 98,
   "nbody": 53,
-  "ngeom": 489,
+  "ngeom": 480,
   "objects": [
    "shelves_steel",
    "shelves_steel",
@@ -359,11 +355,11 @@
    "shelves_steel",
    "shelves_steel",
    "shelves_steel_b",
-   "storage_cart",
+   "tool_cart",
    "hand_truck",
    "drum_steel",
    "crate_plastic",
-   "ladder"
+   "drum_b"
   ],
   "people": [
    [
@@ -949,7 +945,7 @@
   "fell": null,
   "moved": {},
   "min_contact_dist": -9.608043623950645e-05,
-  "ncon": 31,
+  "ncon": 40,
   "nbody": 40,
   "ngeom": 240,
   "objects": [
@@ -1016,8 +1012,8 @@
   ],
   "people": [
    [
-    3.6,
-    -0.95
+    4.45,
+    -0.85
    ],
    [
     2.6,
@@ -1032,7 +1028,7 @@
  "sidewalk_cafe/seed1": {
   "fell": null,
   "moved": {
-   "obj4_cafe_set": 0.38
+   "obj4_cafe_set": 0.382
   },
   "min_contact_dist": -9.608043623954808e-05,
   "ncon": 53,
@@ -1049,8 +1045,8 @@
   ],
   "people": [
    [
-    3.700145869052021,
-    -0.993918248402792
+    4.500072934526011,
+    -0.871959124201396
    ],
    [
     2.591114584658981,
@@ -1081,8 +1077,8 @@
   ],
   "people": [
    [
-    3.710225576989076,
-    -0.9863706798769251
+    4.505112788494538,
+    -0.8681853399384626
    ],
    [
     2.8545301379040944,
@@ -1096,18 +1092,16 @@
  },
  "sidewalk_construction/seed0": {
   "fell": null,
-  "moved": {
-   "obj7_ladder": 0.045
-  },
+  "moved": {},
   "min_contact_dist": -9.608043623954808e-05,
-  "ncon": 54,
+  "ncon": 56,
   "nbody": 42,
-  "ngeom": 245,
+  "ngeom": 225,
   "objects": [
    "road_barrier",
    "road_barrier",
    "wet_floor_sign",
-   "ladder",
+   "drum_steel",
    "hand_truck",
    "utility_box",
    "fire_hydrant",
@@ -1126,18 +1120,16 @@
  },
  "sidewalk_construction/seed1": {
   "fell": null,
-  "moved": {
-   "obj7_ladder": 0.045
-  },
+  "moved": {},
   "min_contact_dist": -9.608043623954808e-05,
-  "ncon": 54,
+  "ncon": 56,
   "nbody": 42,
-  "ngeom": 245,
+  "ngeom": 225,
   "objects": [
    "road_barrier",
    "road_barrier",
    "wet_floor_sign",
-   "ladder",
+   "drum_steel",
    "hand_truck",
    "utility_box",
    "fire_hydrant",
@@ -1156,18 +1148,16 @@
  },
  "sidewalk_construction/seed2": {
   "fell": null,
-  "moved": {
-   "obj7_ladder": 0.045
-  },
+  "moved": {},
   "min_contact_dist": -9.608043623954808e-05,
-  "ncon": 54,
+  "ncon": 56,
   "nbody": 42,
-  "ngeom": 245,
+  "ngeom": 225,
   "objects": [
    "road_barrier",
    "road_barrier",
    "wet_floor_sign",
-   "ladder",
+   "drum_steel",
    "hand_truck",
    "utility_box",
    "fire_hydrant",

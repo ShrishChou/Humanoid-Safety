@@ -19,6 +19,10 @@ sim = G1Sim(walker, scene_edit=scene.add_to)
 
 Pictures and a physics check of every layout × seed are in `results/scenes/` (made by `scripts/scenes/render_scenes.py`).
 
+**Layout rules.** `make_scene` runs an overlap resolver on the objects' rotated footprints. Overlapping objects are pushed apart, while walls and people stay fixed. A 0.84 m walking corridor (|y| < 0.42 m) along the route is kept free of objects; people may stand at its edge.
+
+`scripts/scenes/check_layouts.py` verifies all 36 variants against spawn overlaps. With these rules, an unpushed walk down the route touches nothing in any variant (see S2 in the roadmap). Free-standing straight ladders were removed because they fall over by themselves.
+
 ## Assets
 
 - **Meshes.** Most come from [Poly Haven](https://polyhaven.com/models) (CC0, real-world scale, scanned or hand-modelled PBR assets). The stroller, city bicycle and shopping cart come from [Objaverse](https://objaverse.allenai.org/) (CC-BY 4.0 per object; attribution is in each `assets/scene_objects/<name>/meta.json`), scaled to real dimensions.

@@ -1,0 +1,227 @@
+{
+ "val": {
+  "states": 1600,
+  "nominal": {
+   "falls": 9,
+   ">140N_or_fall": 179,
+   ">280N_or_fall": 127,
+   "contact": 343
+  },
+  "supervisor": {
+   "falls": 7,
+   ">140N_or_fall": 114,
+   ">280N_or_fall": 85,
+   "contact": 256
+  },
+  "oracle": {
+   "falls": 3,
+   ">140N_or_fall": 73,
+   ">280N_or_fall": 43,
+   "contact": 157
+  },
+  "interventions": 210,
+  "needless_interventions": 8,
+  "harmful_interventions": 32,
+  "cost_gap_closed": 0.416602713015757
+ },
+ "heldout_m0_c0": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 0,
+   ">140N_or_fall": 37,
+   ">280N_or_fall": 31,
+   "contact": 60
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 974,
+  "needless_interventions": 848,
+  "harmful_interventions": 22,
+  "cost_gap_closed": 0.4543024663258575
+ },
+ "heldout_m0_c1": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 0,
+   ">140N_or_fall": 39,
+   ">280N_or_fall": 32,
+   "contact": 62
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 494,
+  "needless_interventions": 379,
+  "harmful_interventions": 18,
+  "cost_gap_closed": 0.4435741846686407
+ },
+ "heldout_m25_c0": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 1,
+   ">140N_or_fall": 39,
+   ">280N_or_fall": 34,
+   "contact": 82
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 107,
+  "needless_interventions": 12,
+  "harmful_interventions": 19,
+  "cost_gap_closed": 0.29968137321777694
+ },
+ "heldout_m25_c1": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 1,
+   ">140N_or_fall": 42,
+   ">280N_or_fall": 35,
+   "contact": 85
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 83,
+  "needless_interventions": 3,
+  "harmful_interventions": 15,
+  "cost_gap_closed": 0.28828624368677797
+ },
+ "heldout_m50_c0": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 1,
+   ">140N_or_fall": 42,
+   ">280N_or_fall": 35,
+   "contact": 95
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 84,
+  "needless_interventions": 7,
+  "harmful_interventions": 19,
+  "cost_gap_closed": 0.2388595994650427
+ },
+ "heldout_m50_c1": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 1,
+   ">140N_or_fall": 45,
+   ">280N_or_fall": 37,
+   "contact": 101
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 58,
+  "needless_interventions": 2,
+  "harmful_interventions": 10,
+  "cost_gap_closed": 0.21853059227862315
+ },
+ "heldout_m100_c0": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 1,
+   ">140N_or_fall": 47,
+   ">280N_or_fall": 36,
+   "contact": 112
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 52,
+  "needless_interventions": 3,
+  "harmful_interventions": 15,
+  "cost_gap_closed": 0.1359925320979379
+ },
+ "heldout_m100_c1": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 1,
+   ">140N_or_fall": 50,
+   ">280N_or_fall": 40,
+   "contact": 118
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 29,
+  "needless_interventions": 1,
+  "harmful_interventions": 6,
+  "cost_gap_closed": 0.08502328446710386
+ }
+}

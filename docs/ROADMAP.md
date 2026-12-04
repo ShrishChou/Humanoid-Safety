@@ -149,10 +149,55 @@ Both were evaluated on the same harness and E1 states as walker B. Walker B is t
 
 **Conclusion for now: build the supervisor (B).** An oracle choice among about 10 constant commands already gets most of B's benefit, roughly halving harmful contacts at 0.8 m and cutting them 3× at 1.1 m. That is a selection problem a learned supervisor can approximate. Walker A in this first form adds nothing over B at 0.8 m and costs tracking. It may still help with a better design: hand-contact shaping, longer training, or a person observed before the push. That is not the priority.
 
+### S1: learned supervisor (deployable walker B), 2026-12-03
+
+`hsafe.supervisor` runs 100 ms after a push. Its inputs are proprioception, the current command, and the nearest person relative to the pelvis; it does not know the push. For each of the 10 E1 commands, an ensemble of 5 MLPs predicts the probability of a fall, the probability of contact, and the peak force. The supervisor switches away from the nominal command only if the ensemble's predicted risk reduction, minus one standard deviation across members, exceeds 50 N.
+
+Training data (`scripts/s1_dataset.py`):
+
+- 8000 random pushed states: speeds 0–0.9 m/s, any gait phase, 10–35 N·s pushes in lateral-biased directions, the person absent or 0.4–2 m away;
+- plus 8000 conflict-focused states;
+- every command rolled out from each decision snapshot.
+
+Results:
+
+| | nominal | supervisor | oracle |
+|---|---|---|---|
+| Held-out random states (of 1000): > 140 N / > 280 N / falls | 55 / 42 / 1 | 45 / 37 / 1 | 29 / 21 / 0 |
+| E1 benchmark, 0.8 m: > 140 N / > 280 N | 40 / 32 | 29 / 21 | 24 / 21 |
+| E1 benchmark, 1.1 m: > 140 N / > 280 N | 13 / 9 | 11 / 6 | 5 / 5 |
+
+- **On the benchmark** the supervisor reaches the oracle at 0.8 m (above 280 N).
+- **On broad held-out states** it closes about a quarter of the gap.
+- **Lower switching margins** close up to 44% of the gap, but with many unnecessary interventions.
+
+### S2: pushes in the furnished scenes (`scripts/s2_scenes.py`), 2026-12-03
+
+All 36 scene variants. The walker follows the route at 0.6 m/s with a simple route-keeping controller, since the walker alone drifts about 30° in 8 s.
+
+- **Pushes:** from states every 1 s along the walk, ± lateral chest pushes of 20 or 30 N·s at 2 gait phases, plus unpushed branches. That makes 5040 branches.
+- **No-push baseline:** layouts keep a 0.84 m walking corridor clear, and the baseline has zero incidents (contact, moved objects, falls).
+
+Pushed branches (2016 per policy):
+
+| | fell | person > 140 N | person > 280 N | object presses on person (> 50 N) | command changed |
+|---|---|---|---|---|---|
+| nominal | 2.0% | 8.9% | 6.5% | 2.9% | – |
+| learned supervisor | 2.0% | 6.9% | 4.7% | 2.6% | 11% (0.6% when not pushed) |
+
+What this shows:
+
+- **The supervisor transfers to unseen furnished scenes.** It cuts direct harmful contact by 28% and is better in 9 of 12 layouts, for example sidewalk café 24 → 13 and classroom 14 → 9.
+- **What it cannot address is the environment.**
+  - Falls are almost all pushes toward the road on the sidewalks (the 0.15 m curb: 26 of 40 falls) or into hallway walls.
+  - Object-mediated contact comes from carts in the workcell and the stroller and café chairs on the sidewalk, which the robot shoves into people.
+  - The supervisor sees neither curbs nor movable objects. Its training data had neither.
+- **Bug found along the way.** The scene route-keeper sends small yaw-rate commands, which were never present in the supervisor's training data. The z-score of 135 made every prediction explode, so the supervisor silently stayed nominal. It now ignores the untrained command components and clips standardized inputs to ±6. Training data should cover the task commands the deployment uses.
+
 Next:
 
-1. A learned supervisor that picks from the command set given the robot state and the person's position, trained on E1/E2 labels and evaluated at 100 ms latency against the oracle.
-2. The same in the furnished scenes, where the movable objects (casters, light chairs, carts) add object-mediated contact.
+1. **Scene-aware supervisor.** Generate training data inside the furnished scenes: train on 8 layouts and hold out 4, with held-out seeds. Add environment features: distance to a drop edge or wall in the push direction, and the nearest movable object with its mobility class (rolling, sliding, fixed) and the distance from that object to a person. This is the proposal's core question: knowing that the stroller will roll into its parent, or that the curb is behind you.
+2. Re-evaluate on S2 with held-out layouts. Track falls at the curb and object-mediated contact separately.
 
 ## Order of work and exit gates
 
