@@ -160,6 +160,16 @@ class ScenarioCommand(CommandTerm):
     self.person_on = torch.zeros(n, dtype=torch.bool, device=dev)
     self.capacity = torch.zeros(n, len(OBJ), device=dev)
     self.metrics["force"] = torch.zeros(n, device=dev)
+    self.tilt0 = torch.zeros(n, device=dev)   # posture tilt just before the latest push
+    self.fixed = None        # evaluation: per-env fixed scenario (see set_fixed)
+
+  def set_fixed(self, obj: torch.Tensor, dist: torch.Tensor, toward: torch.Tensor, sustained: torch.Tensor,
+                magnitude: torch.Tensor, person: torch.Tensor, t_place: float = 1.0, delay: float = 0.6) -> None:
+    """Evaluation mode: env i gets object `obj[i]` (index into OBJ, -1 = none) at `dist[i]` m to the
+    robot's left, a push toward (1) or away (0) from it, impulse N s or sustained N `magnitude[i]`, and
+    a person behind it if `person[i]`. Placed once at t_place, pushed `delay` s later."""
+    self.fixed = {"obj": obj, "dist": dist, "toward": toward, "sustained": sustained, "mag": magnitude,
+                  "person": person, "t_place": t_place, "delay": delay}
 
   @property
   def command(self) -> torch.Tensor:
@@ -170,6 +180,8 @@ class ScenarioCommand(CommandTerm):
 
   # placement -----------------------------------------------------------------------------------------
   def _place(self, ids: torch.Tensor) -> None:
+    if self.fixed is not None:
+      return self._place_fixed(ids)
     n, dev = len(ids), self.device
     pos = self.robot.data.root_link_pos_w[ids]
     q = self.robot.data.root_link_quat_w[ids]
@@ -212,6 +224,38 @@ class ScenarioCommand(CommandTerm):
     self.person.write_mocap_pose_to_sim(pose, env_ids=ids)
     self._capacity(ids)
 
+  def _place_fixed(self, ids: torch.Tensor) -> None:
+    f, n, dev = self.fixed, len(ids), self.device
+    pos = self.robot.data.root_link_pos_w[ids]
+    q = self.robot.data.root_link_quat_w[ids]
+    w, x, y, z = q.unbind(-1)
+    yaw = torch.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
+    ang = yaw + math.pi / 2                                   # object to the robot's left
+    obj = f["obj"][ids]
+    self.present[ids] = False
+    for k, name in enumerate(OBJ):
+      on = obj == k
+      self.present[ids, k] = on
+      depth = HALF[name][0]
+      c = pos[:, :2] + torch.stack([torch.cos(ang), torch.sin(ang)], 1) * (f["dist"][ids] + depth)[:, None]
+      c = torch.where(on[:, None], c, pos[:, :2] + PARK + 3 * k)
+      oy = ang + math.pi
+      quat = torch.stack([torch.cos(oy / 2), torch.zeros_like(oy), torch.zeros_like(oy), torch.sin(oy / 2)], 1)
+      p3 = torch.cat([c, torch.full((n, 1), 0.002, device=dev)], 1)
+      if name == "wall":
+        self.ents[name].write_mocap_pose_to_sim(torch.cat([p3, quat], 1), env_ids=ids)
+      else:
+        st = torch.zeros(n, 13, device=dev)
+        st[:, :3], st[:, 3:7] = p3, quat
+        self.ents[name].write_root_state_to_sim(st, env_ids=ids)
+    self.person_on[ids] = f["person"][ids] & (obj >= 1)
+    far = pos[:, :2] + torch.stack([torch.cos(ang), torch.sin(ang)], 1) * (f["dist"][ids] + 2 * 0.33 + 0.45)[:, None]
+    pp = torch.where(self.person_on[ids][:, None], far, pos[:, :2] + PARK + 20)
+    pose = torch.zeros(n, 7, device=dev)
+    pose[:, :2], pose[:, 3] = pp, 1.0
+    self.person.write_mocap_pose_to_sim(pose, env_ids=ids)
+    self._capacity(ids)
+
   def _capacity(self, ids: torch.Tensor) -> None:
     model = self._env.sim.model
     for k, name in enumerate(OBJ):
@@ -229,6 +273,20 @@ class ScenarioCommand(CommandTerm):
 
   # disturbances --------------------------------------------------------------------------------------
   def _start_push(self, ids: torch.Tensor) -> None:
+    if self.fixed is not None:
+      f, n, dev = self.fixed, len(ids), self.device
+      q = self.robot.data.root_link_quat_w[ids]
+      w, x, y, z = q.unbind(-1)
+      yaw = torch.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
+      ang = yaw + math.pi / 2 + torch.where(f["toward"][ids], 0.0, math.pi)
+      sus = f["sustained"][ids]
+      mag = torch.where(sus, f["mag"][ids], f["mag"][ids] / 0.1)
+      self.force_w[ids] = torch.stack([torch.cos(ang), torch.sin(ang), torch.zeros_like(ang)], 1) * mag[:, None]
+      self.dur[ids] = torch.where(sus, torch.full((n,), 2.0, device=dev), torch.full((n,), 0.1, device=dev))
+      self.ramp[ids] = torch.where(sus, torch.full((n,), 0.25, device=dev), torch.full((n,), 0.01, device=dev))
+      self.t_onset[ids] = self.timer[ids]
+      self.tilt0[ids] = self.robot.data.projected_gravity_b[ids, :2].norm(dim=1)
+      return
     n, dev = len(ids), self.device
     pos = self.robot.data.root_link_pos_w[ids, :2]
     ang = torch.rand(n, device=dev) * 2 * math.pi
@@ -249,6 +307,7 @@ class ScenarioCommand(CommandTerm):
     self.dur[ids] = dur
     self.ramp[ids] = torch.where(sustained, torch.full((n,), 0.25, device=dev), torch.full((n,), 0.01, device=dev))
     self.t_onset[ids] = self.timer[ids]
+    self.tilt0[ids] = self.robot.data.projected_gravity_b[ids, :2].norm(dim=1)
 
   def _park(self, ids: torch.Tensor) -> None:
     """Episode start: no objects or person near the robot until the scenario places them."""
@@ -274,6 +333,8 @@ class ScenarioCommand(CommandTerm):
     self._park(env_ids)
     self.timer[env_ids] = 0.0
     self.t_place[env_ids] = torch.empty(len(env_ids), device=self.device).uniform_(0.3, 1.0)
+    if self.fixed is not None:
+      self.t_place[env_ids] = self.fixed["t_place"]
     self.t_push[env_ids] = 1e9
     self.t_onset[env_ids] = -1e9
     self.force_w[env_ids] = 0.0
@@ -283,8 +344,12 @@ class ScenarioCommand(CommandTerm):
     place = (self.timer >= self.t_place).nonzero(as_tuple=False).flatten()
     if len(place):
       self._place(place)
-      self.t_push[place] = self.timer[place] + torch.empty(len(place), device=self.device).uniform_(0.3, 0.8)
-      self.t_place[place] = self.timer[place] + torch.empty(len(place), device=self.device).uniform_(4.0, 6.0)
+      if self.fixed is not None:
+        self.t_push[place] = self.timer[place] + self.fixed["delay"]
+        self.t_place[place] = 1e9
+      else:
+        self.t_push[place] = self.timer[place] + torch.empty(len(place), device=self.device).uniform_(0.3, 0.8)
+        self.t_place[place] = self.timer[place] + torch.empty(len(place), device=self.device).uniform_(4.0, 6.0)
     push = (self.timer >= self.t_push).nonzero(as_tuple=False).flatten()
     if len(push):
       self._start_push(push)
@@ -329,7 +394,10 @@ class LimbStiffnessAction(ActionTerm):
 
   def process_actions(self, actions: torch.Tensor) -> None:
     self._raw[:] = actions
-    self.scale = torch.clamp(1.0 + 0.5 * actions, 0.3, 1.5)
+    if os.environ.get("SUPPORT_FIXED_STIFFNESS") == "1":     # ablation: nominal gains
+      self.scale = torch.ones_like(actions)
+    else:
+      self.scale = torch.clamp(1.0 + 0.5 * actions, 0.3, 1.5)
 
   def apply_actions(self) -> None:
     pass
@@ -402,9 +470,12 @@ def objects_obs(env) -> torch.Tensor:
     cap = torch.log10(1 + sc.capacity[:, k:k + 1]) / 3.0
     rolls = torch.full_like(cap, ROLLS[name])
     on = sc.present[:, k:k + 1].float()
+    if os.environ.get("SUPPORT_NO_CAPACITY") == "1":       # ablation: geometry only
+      cap, rolls = torch.zeros_like(cap), torch.zeros_like(rolls)
     feat = torch.cat([torch.clamp(rel, -3, 3), nrm, top, cap, rolls, on], 1) * on
     out.append(feat)
-  return torch.cat(out, 1)
+  o = torch.cat(out, 1)
+  return torch.zeros_like(o) if os.environ.get("SUPPORT_NO_OBJECTS") == "1" else o   # ablation: blind
 
 
 def disturbance_obs(env) -> torch.Tensor:
@@ -467,8 +538,16 @@ IMPACT_W = {"pelvis": 3.0, "torso_link": 5.0, "left_knee_link": 1.0, "right_knee
             "right_shoulder_roll_link": 2.0}
 
 
+IMPACT_SOURCES = ("ground",) + OBJ + ("person",)
+
+
+def impact_forces(env) -> torch.Tensor:
+  """B x n_bodies: contact force on each vulnerable body from the ground, objects or person."""
+  return sum(env.scene[f"impact_{k}"].data.force.norm(dim=-1) for k in IMPACT_SOURCES)
+
+
 def impact_penalty(env) -> torch.Tensor:
-  f = env.scene["impact"].data.force.norm(dim=-1)                 # B x n_bodies
+  f = impact_forces(env)
   w = torch.tensor(list(IMPACT_W.values()), device=env.device)
   return torch.clamp((torch.relu(f - 80.0) / 100.0 * w).sum(1), max=50.0)
 
@@ -482,7 +561,8 @@ def person_penalty(env) -> torch.Tensor:
 
 def recovery_time_penalty(env) -> torch.Tensor:
   r = env.scene["robot"]
-  tilt = r.data.projected_gravity_b[:, :2].norm(dim=1)
+  sc = env.command_manager.get_term("scenario")
+  tilt = (r.data.projected_gravity_b[:, :2].norm(dim=1) - sc.tilt0).abs()
   cmd = env.command_manager.get_command("twist")
   v = quat_apply_inverse(yaw_quat(r.data.root_link_quat_w), r.data.root_link_lin_vel_w)[:, :2]
   off = (tilt > 0.15) | ((v - cmd[:, :2]).norm(dim=1) > 0.4)
@@ -520,9 +600,13 @@ def support_env_cfg(play: bool = False):
         name=f"hand_{side}_{name}", primary=ContactMatch(mode="subtree", pattern=f"{side}_wrist_yaw_link", entity="robot"),
         secondary=ContactMatch(mode="subtree", pattern=name, entity=name), fields=("found", "force"),
         reduce="netforce", num_slots=1))
-  sensors.append(ContactSensorCfg(
-    name="impact", primary=ContactMatch(mode="body", pattern=tuple(IMPACT_W), entity="robot"),
-    fields=("found", "force"), reduce="netforce", num_slots=1))
+  for src in IMPACT_SOURCES:
+    sec = (ContactMatch(mode="body", pattern="terrain") if src == "ground" else
+           ContactMatch(mode="body", pattern="person", entity="person") if src == "person" else
+           ContactMatch(mode="subtree", pattern=src, entity=src))
+    sensors.append(ContactSensorCfg(
+      name=f"impact_{src}", primary=ContactMatch(mode="body", pattern=tuple(IMPACT_W), entity="robot"),
+      secondary=sec, fields=("found", "force"), reduce="netforce", num_slots=1))
   sensors.append(ContactSensorCfg(
     name="person_robot", primary=ContactMatch(mode="subtree", pattern="pelvis", entity="robot"),
     secondary=ContactMatch(mode="body", pattern="person", entity="person"), fields=("found", "force"),

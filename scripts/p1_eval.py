@@ -225,9 +225,15 @@ def evaluate(data: Path, learned: list[Path]) -> dict:
   grid_p = np.linspace(0.05, 0.995, 120)
   for nm in names + [str(p) for p in learned]:
     is_learned = not nm.startswith(("obs:", "kf:"))
-    preds = np.load(Path(nm) / f"pred_{data.name}.npz") if is_learned else None
-    if is_learned and preds is None:
-      continue
+    preds = None
+    if is_learned:
+      f = Path(nm) / f"pred_{data.name}.npz"
+      if not f.exists():
+        continue
+      preds = np.load(f)
+      if len(preds["F"]) != int(offsets[-1] + len(eps[-1]["t"])):
+        print(f"skip {nm}: predictions cover {len(preds['F'])} rows, data has a different count", flush=True)
+        continue
     sc = scores(eps, nm, preds, offsets)
     thr, fa = pick_threshold(eps, sc, grid_p if is_learned else grid_obs)
     lat, _ = detection(eps, sc, thr)

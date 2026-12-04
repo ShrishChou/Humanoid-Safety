@@ -9,10 +9,11 @@ import humanoid_carry_mjlab.registry  # noqa: E402,F401  (registry first: avoids
 import mjlab.tasks  # noqa: E402,F401
 from mjlab.scripts.train import main  # noqa: E402
 
-from hsafe.train import calm, person_aware  # noqa: E402
+from hsafe.train import calm, person_aware, support  # noqa: E402
 
 person_aware.register()
 calm.register()
+support.register()
 
 if __name__ == "__main__":
   main()
