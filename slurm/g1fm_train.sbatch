@@ -34,9 +34,11 @@ case "$STAGE" in
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-4096}" --agent.max-iterations "${ITERS:-4000}") ;;
   1p) export CARRY_TORSO_DR=1
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-10000}") ;;
+  calm) export CARRY_TORSO_DR=1
+      ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-4000}") ;;
   pa) export CARRY_TORSO_DR=1
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-4000}") ;;
-  *)  echo "STAGE must be 1, 1p or pa"; exit 1 ;;
+  *)  echo "STAGE must be 1, 1p, pa or calm"; exit 1 ;;
 esac
 if [[ -n "${LOAD_RUN:-}" ]]; then
   ARGS+=(--agent.resume True --agent.load-run "^${LOAD_RUN}\$" --agent.load-checkpoint "^${LOAD_CKPT:?}\$")
@@ -47,7 +49,10 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 python -c "import torch; print('torch', torch.__version__, 'cuda ok', torch.cuda.is_available())"
 echo "stage=$STAGE CARRY_TORSO_DR=$CARRY_TORSO_DR args=${ARGS[*]}"
 if [[ "$STAGE" == "pa" ]]; then
-  python "$HOME/Humanoid-Safety/scripts/train_person_aware.py" Humanoid-PersonAware-Flat-Unitree-G1 "${ARGS[@]}"
+  python "$HOME/Humanoid-Safety/scripts/train_hsafe.py" Humanoid-PersonAware-Flat-Unitree-G1 "${ARGS[@]}"
+elif [[ "$STAGE" == "calm" ]]; then
+  echo "CALM_SCALE=${CALM_SCALE:-10} CALM_ALPHA=${CALM_ALPHA:-1.0}"
+  python "$HOME/Humanoid-Safety/scripts/train_hsafe.py" Humanoid-Calm-Flat-Unitree-G1 "${ARGS[@]}"
 else
   python train.py Humanoid-Bimanual-Reach-Flat-Unitree-G1 "${ARGS[@]}"
 fi

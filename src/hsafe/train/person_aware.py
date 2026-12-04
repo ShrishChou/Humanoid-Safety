@@ -17,7 +17,7 @@ hand reach, torso wrench DR, random pushes); added:
                     person_clearance: -w_k relu(0.35 - pelvis surface distance) / 0.35
                     (w_c, w_k from PA_CONTACT_W / PA_CLEAR_W, default 1)
 
-Runs in the G1-Force-Movement venv via scripts/train_person_aware.py.
+Runs in the G1-Force-Movement venv via scripts/train_hsafe.py.
 """
 
 from __future__ import annotations

@@ -144,6 +144,29 @@ class Snapshot:
   rng_state: dict
   tick: int
   pushes: list[Push]
+  q_applied: np.ndarray | None = None      # action-filter memory (last applied joint targets)
+
+
+class ActionFilter:
+  """Inference-time smoothing of the walker's joint targets (not seen in training).
+
+  ema:   q = alpha * q_raw + (1 - alpha) * q_prev          (alpha 1 = off)
+  rate:  |q - q_prev| <= max_rate * dt per joint, rad/s   (None = off)
+  """
+
+  def __init__(self, alpha: float = 1.0, max_rate: float | None = None, dt: float = 0.02,
+               observe_raw: bool = False):
+    self.alpha, self.max_rate, self.dt = alpha, max_rate, dt
+    self.observe_raw = observe_raw      # True for walkers trained with this filter in the loop (mjlab: raw)
+
+  def __call__(self, q_raw: np.ndarray, q_prev: np.ndarray | None) -> np.ndarray:
+    if q_prev is None:
+      return q_raw
+    q = self.alpha * q_raw + (1 - self.alpha) * q_prev
+    if self.max_rate is not None:
+      step = self.max_rate * self.dt
+      q = q_prev + np.clip(q - q_prev, -step, step)
+    return q
 
 
 class G1Sim:
@@ -161,6 +184,8 @@ class G1Sim:
     self.pushes: list[Push] = []
     self.recovery: RecoveryController | None = None
     self.last_action = np.zeros(self.walker.nj)
+    self.action_filter = None          # optional: (q_target_raw, q_applied_prev) -> q_target, see ActionFilter
+    self._q_applied = None
     self.tick = 0
     self.log: list[dict] = []
     self._ids()
@@ -213,6 +238,7 @@ class G1Sim:
     self.io.set_default_pose(self.d, height)
     mujoco.mj_forward(self.m, self.d)
     self.last_action[:] = 0
+    self._q_applied = None
     self.exec = Executor()
     self.pushes = []
     self.tick = 0
@@ -224,7 +250,8 @@ class G1Sim:
     buf = np.empty(n)
     mujoco.mj_getState(self.m, self.d, buf, STATE_SPEC)
     return Snapshot(buf, self.last_action.copy(), copy.deepcopy(self.exec),
-                    copy.deepcopy(self.rng.bit_generator.state), self.tick, copy.deepcopy(self.pushes))
+                    copy.deepcopy(self.rng.bit_generator.state), self.tick, copy.deepcopy(self.pushes),
+                    None if self._q_applied is None else self._q_applied.copy())
 
   def restore(self, s: Snapshot) -> None:
     mujoco.mj_setState(self.m, self.d, s.physics, STATE_SPEC)
@@ -234,6 +261,7 @@ class G1Sim:
     self.rng.bit_generator.state = copy.deepcopy(s.rng_state)
     self.tick = s.tick
     self.pushes = copy.deepcopy(s.pushes)
+    self._q_applied = None if s.q_applied is None else s.q_applied.copy()
     self.log = []
 
   # -- stepping ------------------------------------------------------------------------------
@@ -258,8 +286,13 @@ class G1Sim:
       obs = self.io.observe(self.d, self.last_action, self.exec.twist, self.d.time, self.exec.hands,
                             self.person_rel() if self._uses_person else None)
       a = self.walker(obs)
-      self.last_action = a
       q_target = self.io.targets(a)
+      if self.action_filter is not None:
+        q_target = self.action_filter(q_target, self._q_applied)
+        if not getattr(self.action_filter, "observe_raw", False):
+          a = (q_target - self.io.meta.default_pos) / self.io.meta.action_scale   # policy sees what was applied
+      self._q_applied = q_target.copy()
+      self.last_action = a
     else:
       assert self.recovery is not None, "RECOVERY mode needs a recovery controller"
       q_target = self.recovery(self)

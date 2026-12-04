@@ -1,0 +1,43 @@
+{
+ "variant": "ema0.25",
+ "alpha": 0.25,
+ "max_rate": null,
+ "walk": {
+  "fell": false,
+  "target_rate_rms": 2.3232617978092986,
+  "target_rate_p99": 8.128666427435563,
+  "qvel_peak": 10.730674258117268,
+  "pelvis_w_peak": 2.492505057426768,
+  "foot_peak_z": 0.16779394143133214,
+  "person_peak_N": 0.0,
+  "vx": 0.5869066603441824
+ },
+ "push_noperson": {
+  "n": 48,
+  "falls": 40,
+  "person_gt280": 0,
+  "person_peak_median": 0.0,
+  "target_rate_rms": 5.326843080252027,
+  "target_rate_p99": 17.79328888972983,
+  "qvel_peak": 17.35529636132471,
+  "pelvis_w_peak": 5.258550253533361,
+  "foot_peak_z": 0.29737272643242957
+ },
+ "push_person0.8": {
+  "n": 48,
+  "falls": 30,
+  "person_gt280": 42.0,
+  "person_peak_median": 949.190686380539,
+  "target_rate_rms": 4.350689784713767,
+  "target_rate_p99": 14.426066570330526,
+  "qvel_peak": 16.37277114334283,
+  "pelvis_w_peak": 5.584094686054904,
+  "foot_peak_z": 0.2685792291406973
+ },
+ "hallway": {
+  "n": 168,
+  "falls": 112,
+  "touched_furniture": 83,
+  "supported_recovery": 37
+ }
+}

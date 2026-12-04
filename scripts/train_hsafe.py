@@ -1,4 +1,4 @@
-"""Train walker A (person-aware recovery) with the G1-Force-Movement stack. Run from ~/G1-Force-Movement
+"""Train Humanoid-Safety tasks (walker A person-aware, calm walker) with the G1-Force-Movement stack. Run from ~/G1-Force-Movement
 with its venv, e.g. via slurm/person_aware_train.sbatch. Arguments are passed to mjlab's train CLI."""
 import sys
 from pathlib import Path
@@ -9,9 +9,10 @@ import humanoid_carry_mjlab.registry  # noqa: E402,F401  (registry first: avoids
 import mjlab.tasks  # noqa: E402,F401
 from mjlab.scripts.train import main  # noqa: E402
 
-from hsafe.train.person_aware import register  # noqa: E402
+from hsafe.train import calm, person_aware  # noqa: E402
 
-register()
+person_aware.register()
+calm.register()
 
 if __name__ == "__main__":
   main()
