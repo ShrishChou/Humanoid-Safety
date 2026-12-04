@@ -42,6 +42,21 @@ class Push:
   def active(self, t: float) -> bool:
     return self.t0 <= t < self.t0 + self.duration
 
+  def force_at(self, t: float) -> np.ndarray:
+    return np.asarray(self.force, float)
+
+
+@dataclass
+class ProfiledForce(Push):
+  """Time-varying world-frame force: `force` scaled by a ramp-hold-ramp profile (ramp seconds each
+  side). Sustained loads, slow leans, hand loads."""
+  ramp: float = 0.3
+
+  def force_at(self, t: float) -> np.ndarray:
+    u = t - self.t0
+    s = min(1.0, u / self.ramp, (self.duration - u) / self.ramp) if self.ramp > 0 else 1.0
+    return np.asarray(self.force, float) * max(0.0, s)
+
 
 @dataclass
 class FrictionPatch:
@@ -184,6 +199,7 @@ class G1Sim:
     self.pushes: list[Push] = []
     self.recovery: RecoveryController | None = None
     self.last_action = np.zeros(self.walker.nj)
+    self.substep_hooks: list = []      # called after every physics step (e.g. disturbance observers)
     self.action_filter = None          # optional: (q_target_raw, q_applied_prev) -> q_target, see ActionFilter
     if getattr(self.walker, "filter_alpha", None) is not None:   # trained with the filter in the loop
       self.action_filter = ActionFilter(self.walker.filter_alpha, observe_raw=True)
@@ -276,7 +292,7 @@ class G1Sim:
     for p in self.pushes:
       if p.active(self.d.time):
         b = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, "robot/" + p.body)
-        f = np.asarray(p.force, float)
+        f = p.force_at(self.d.time)
         pt = self.d.xpos[b] + self.d.xmat[b].reshape(3, 3) @ np.asarray(p.offset, float)
         self.d.xfrc_applied[b, :3] += f
         self.d.xfrc_applied[b, 3:] += np.cross(pt - self.d.xipos[b], f)
@@ -302,6 +318,8 @@ class G1Sim:
     for _ in range(self.decimation):
       self._apply_pushes()
       mujoco.mj_step(self.m, self.d)
+      for hook in self.substep_hooks:
+        hook(self)
     self.tick += 1
     rec = self.record(q_target)
     self.log.append(rec)

@@ -131,6 +131,8 @@ def person_clearance(env, margin: float = 0.35) -> torch.Tensor:
 
 def person_aware_env_cfg(play: bool = False):
   cfg = unitree_g1_bimanual_reach_flat_env_cfg(play=play)
+  from hsafe.robots.g1_dex3 import maybe_use_dex3
+  maybe_use_dex3(cfg)
   cfg.scene.entities["person"] = EntityCfg(spec_fn=person_spec)
   cfg.scene.sensors = (cfg.scene.sensors or ()) + (ContactSensorCfg(
     name="person_contact",

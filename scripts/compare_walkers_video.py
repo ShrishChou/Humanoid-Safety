@@ -2,7 +2,7 @@
 
     MUJOCO_GL=egl uv run python scripts/compare_walkers_video.py --layout house_hallway --seed 0 \
         --t-walk 2 --side 1 --impulse 30 --onset 0 \
-        --walkers original=<onnx> calm-r=<onnx> calm-rf=<onnx> --out results/j1_smoothing/videos
+        --walkers original=<onnx> calm-r=<onnx> calm-rf=<onnx> --out results/4_smooth_motion/filters_and_calm_walkers/videos
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ def main() -> None:
   ap.add_argument("--onset", type=int, default=0)
   ap.add_argument("--seconds", type=float, default=3.0)
   ap.add_argument("--walkers", nargs="+", required=True, help="label=path.onnx")
-  ap.add_argument("--out", default="results/j1_smoothing/videos")
+  ap.add_argument("--out", default="results/4_smooth_motion/filters_and_calm_walkers/videos")
   a = ap.parse_args()
   labels, films = [], []
   for spec in a.walkers:

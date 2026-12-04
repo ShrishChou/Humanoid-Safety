@@ -1,9 +1,9 @@
 """Film S2 cases side by side (nominal | learned supervisor) from the same pushed state.
 
-Picks, from results/s2_scenes: the worst direct person contact per layout, every layout's worst
+Picks, from results/3_furnished_scenes/push_benchmark: the worst direct person contact per layout, every layout's worst
 object-mediated contact, and curb/wall falls (nominal), then replays both policies deterministically.
 
-    MUJOCO_GL=egl uv run python scripts/s2_render.py --walker <onnx> --model results/s1_model
+    MUJOCO_GL=egl uv run python scripts/s2_render.py --walker <onnx> --model results/2_person_avoidance/supervisor/model
 """
 
 from __future__ import annotations
@@ -97,9 +97,9 @@ def replay(walker, sup, case, cam_side: float):
 def main() -> None:
   ap = argparse.ArgumentParser()
   ap.add_argument("--walker", required=True)
-  ap.add_argument("--model", default="results/s1_model")
-  ap.add_argument("--res", default="results/s2_scenes")
-  ap.add_argument("--out", default="results/s2_scenes/videos")
+  ap.add_argument("--model", default="results/2_person_avoidance/supervisor/model")
+  ap.add_argument("--res", default="results/3_furnished_scenes/push_benchmark")
+  ap.add_argument("--out", default="results/3_furnished_scenes/push_benchmark/videos")
   a = ap.parse_args()
   walker = OnnxWalker(Path(a.walker))
   sup = Supervisor.load(Path(a.model))

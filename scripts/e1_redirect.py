@@ -5,7 +5,7 @@ state, branch every alternative command (issued `delay` after onset) x person pl
 (absent, or a standing proxy at lateral distance L on the push side, 0.4 m ahead of the onset
 position). Writes one CSV row per branch; scripts/e1_report.py classifies states.
 
-    uv run python scripts/e1_redirect.py --walker sumo --shard 0 --nshards 1 --out results/e1_sumo
+    uv run python scripts/e1_redirect.py --walker sumo --shard 0 --nshards 1 --out results/2_person_avoidance/e1_redirection/sumo
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def main() -> None:
   ap.add_argument("--walker", default="sumo", help="'sumo' or a path to an exported ONNX policy")
   ap.add_argument("--shard", type=int, default=0)
   ap.add_argument("--nshards", type=int, default=1)
-  ap.add_argument("--out", default="results/e1_sumo")
+  ap.add_argument("--out", default="results/2_person_avoidance/e1_redirection/sumo")
   ap.add_argument("--quick", action="store_true")
   a = ap.parse_args()
   walker = OnnxWalker(SUMO_POLICY if a.walker == "sumo" else Path(a.walker))

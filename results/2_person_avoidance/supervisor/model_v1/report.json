@@ -1,0 +1,52 @@
+{
+ "val": {
+  "states": 800,
+  "nominal": {
+   "falls": 3,
+   ">140N_or_fall": 52,
+   ">280N_or_fall": 36,
+   "contact": 88
+  },
+  "supervisor": {
+   "falls": 1,
+   ">140N_or_fall": 36,
+   ">280N_or_fall": 26,
+   "contact": 67
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 20,
+   ">280N_or_fall": 15,
+   "contact": 46
+  },
+  "interventions": 69,
+  "needless_interventions": 7,
+  "harmful_interventions": 15,
+  "cost_gap_closed": 0.3851083130908001
+ },
+ "heldout": {
+  "states": 1000,
+  "nominal": {
+   "falls": 1,
+   ">140N_or_fall": 55,
+   ">280N_or_fall": 42,
+   "contact": 126
+  },
+  "supervisor": {
+   "falls": 1,
+   ">140N_or_fall": 45,
+   ">280N_or_fall": 37,
+   "contact": 95
+  },
+  "oracle": {
+   "falls": 0,
+   ">140N_or_fall": 29,
+   ">280N_or_fall": 21,
+   "contact": 51
+  },
+  "interventions": 94,
+  "needless_interventions": 13,
+  "harmful_interventions": 18,
+  "cost_gap_closed": 0.2635363869183223
+ }
+}

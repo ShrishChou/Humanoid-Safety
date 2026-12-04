@@ -2,17 +2,17 @@
 __pycache__/
 *.egg-info/
 logs/
-results/**/raw/
-results/**/*.mp4
 wandb/
 MUJOCO_LOG.TXT
 assets/g1_flat/assets/
-results/m1/replays/
-results/**/videos/
 assets/g1fm_flat/assets/
 assets/scene_objects/
 assets/scene_textures/
-results/scenes/*/
-results/s1_data/
-results/s1_data_focus/
-results/s1_heldout/
+# results: large or regenerable artifacts stay local
+results/**/raw
+results/**/replays/
+results/**/videos/
+results/2_person_avoidance/supervisor/data*/
+results/3_furnished_scenes/gallery/*/
+results/5_safe_control_system/**/data/
+results/**/*.mp4

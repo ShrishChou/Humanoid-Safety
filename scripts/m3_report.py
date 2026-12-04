@@ -5,7 +5,7 @@ Severity band of a (speed, point, direction, impulse) cell, over its 12 gait-pha
   recoverable nominal falls at some onsets but not others -> a supervisor has room to help
   severe      nominal falls at every onset -> needs a different action (hand support / descent)
 
-    uv run python scripts/m3_report.py --res results/m3
+    uv run python scripts/m3_report.py --res results/1_walker_baselines/sumo/push_map
 """
 
 from __future__ import annotations
@@ -178,7 +178,7 @@ def video_cases(push, slip, out: Path):
 
 def main() -> None:
   ap = argparse.ArgumentParser()
-  ap.add_argument("--res", default="results/m3")
+  ap.add_argument("--res", default="results/1_walker_baselines/sumo/push_map")
   res = Path(ap.parse_args().res)
   rows = load(res)
   push = [r for r in rows if r["kind"] == "push"]

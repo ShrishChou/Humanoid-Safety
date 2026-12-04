@@ -3,7 +3,7 @@
 Each case is regenerated exactly from its sweep row (hsafe.sweep.replay_trial), so nothing but the
 row is stored. A red arrow is drawn on the pushed body while the push is active.
 
-    MUJOCO_GL=egl uv run python scripts/render_cases.py --cases results/m3/video_cases.csv
+    MUJOCO_GL=egl uv run python scripts/render_cases.py --cases results/1_walker_baselines/sumo/push_map/video_cases.csv
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def render(sim, path: Path, w=640, h=480, slow=1.0) -> None:
 
 def main() -> None:
   ap = argparse.ArgumentParser()
-  ap.add_argument("--cases", default="results/m3/video_cases.csv")
+  ap.add_argument("--cases", default="results/1_walker_baselines/sumo/push_map/video_cases.csv")
   ap.add_argument("--out", default=None)
   a = ap.parse_args()
   out = Path(a.out) if a.out else Path(a.cases).parent / "videos"

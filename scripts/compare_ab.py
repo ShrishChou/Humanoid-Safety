@@ -7,7 +7,7 @@ Same 48 pushed states (side x impulse x onset) and person placements as E1. For 
   A: nominal           walker A, command unchanged (it sees the person from push onset)
 Reports contact rate, falls, and median peak force over states with contact.
 
-    uv run python scripts/compare_ab.py results/e1_torso_load results/e2_torso_load results/e1_person_aware
+    uv run python scripts/compare_ab.py results/2_person_avoidance/e1_redirection/torso_load results/2_person_avoidance/e2_sequence_search/torso_load results/2_person_avoidance/e1_redirection/person_aware
 """
 
 from __future__ import annotations

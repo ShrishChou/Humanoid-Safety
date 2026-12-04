@@ -1,6 +1,6 @@
 #!/bin/bash
 # E2 command-sequence search (CPU). One shard per array task.
-#   WALKER=<onnx> E1=results/e1_torso_load OUT=results/e2_torso_load sbatch slurm/e2_seq.sbatch
+#   WALKER=<onnx> E1=results/2_person_avoidance/e1_redirection/torso_load OUT=results/2_person_avoidance/e2_sequence_search/torso_load sbatch slurm/e2_seq.sbatch
 #SBATCH -J hs-e2
 #SBATCH -p mit_normal
 #SBATCH -c 1

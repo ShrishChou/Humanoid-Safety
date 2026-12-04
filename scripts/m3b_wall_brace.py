@@ -70,7 +70,7 @@ def main() -> None:
   ap.add_argument("--speed", type=float, default=0.0)
   ap.add_argument("--wall", type=float, default=0.55, help="wall face y (m), robot at y=0")
   ap.add_argument("--legs", default="walker", choices=("walker", "hold"))
-  ap.add_argument("--out", default="results/m3b")
+  ap.add_argument("--out", default="results/1_walker_baselines/sumo/wall_contact")
   a = ap.parse_args()
   rows = []
   for imp in IMPULSES:

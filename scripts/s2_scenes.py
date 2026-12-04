@@ -10,8 +10,8 @@ Outcomes over 3 s:
   obj_disp_max     largest displacement of a movable object, m;  tipped: objects tilted > 45 deg
   fell             robot fall (ground contact of non-foot bodies, tilt, height)
 
-    uv run python scripts/s2_scenes.py --walker <onnx> --model results/s1_model/outcome_net.pt \
-        --layout factory_aisle --seed 0 --out results/s2_scenes
+    uv run python scripts/s2_scenes.py --walker <onnx> --model results/2_person_avoidance/supervisor/model/outcome_net.pt \
+        --layout factory_aisle --seed 0 --out results/3_furnished_scenes/push_benchmark
 """
 
 from __future__ import annotations
@@ -148,7 +148,7 @@ def main() -> None:
   ap.add_argument("--model", required=True)
   ap.add_argument("--layout", required=True)
   ap.add_argument("--seed", type=int, default=0)
-  ap.add_argument("--out", default="results/s2_scenes")
+  ap.add_argument("--out", default="results/3_furnished_scenes/push_benchmark")
   ap.add_argument("--quick", action="store_true")
   a = ap.parse_args()
   global WALK_TIMES, IMPULSES

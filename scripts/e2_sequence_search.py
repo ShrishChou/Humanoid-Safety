@@ -12,8 +12,8 @@ Cost (lower is better), lexicographic in practice:
 If the best sequence still touches the person in most states, a command-selecting supervisor cannot
 deliver person-aware recovery and the motor policy itself must change (the user's decision table).
 
-    uv run python scripts/e2_sequence_search.py --walker <onnx> --e1 results/e1_torso_load \\
-        --shard 0 --nshards 12 --out results/e2_torso_load
+    uv run python scripts/e2_sequence_search.py --walker <onnx> --e1 results/2_person_avoidance/e1_redirection/torso_load \\
+        --shard 0 --nshards 12 --out results/2_person_avoidance/e2_sequence_search/torso_load
 """
 
 from __future__ import annotations

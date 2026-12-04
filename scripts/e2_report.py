@@ -5,7 +5,7 @@ For every state where the nominal command touched the person (or fell):
   sequence  E2: the searched command sequence avoided contact without falling
   and, where contact stayed, how much the best sequence lowered the peak force vs. nominal.
 
-    uv run python scripts/e2_report.py results/e2_torso_load results/e1_torso_load
+    uv run python scripts/e2_report.py results/2_person_avoidance/e2_sequence_search/torso_load results/2_person_avoidance/e1_redirection/torso_load
 """
 
 from __future__ import annotations

@@ -4,8 +4,8 @@ Re-creates E1's 48 pushed states and person placements exactly, lets the supervi
 from decision-time features, simulates it, and compares with E1's nominal and oracle (best constant
 command, picked with hindsight) at the same latency.
 
-    uv run python scripts/s1_eval_e1.py --walker <onnx> --model results/s1_model/outcome_net.pt \
-        --e1 results/e1_torso_load --out results/s1_eval
+    uv run python scripts/s1_eval_e1.py --walker <onnx> --model results/2_person_avoidance/supervisor/model/outcome_net.pt \
+        --e1 results/2_person_avoidance/e1_redirection/torso_load --out results/2_person_avoidance/supervisor/eval
 """
 
 from __future__ import annotations

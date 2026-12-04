@@ -5,7 +5,7 @@ For each pushed state (side, impulse, onset) and command delay:
   * step authority: spread of the first footstep's lateral position across commands
   * per person distance L, the decision-table case (see `case`)
 
-    uv run python scripts/e1_report.py results/e1_sumo [results/e1_g1fm ...]
+    uv run python scripts/e1_report.py results/2_person_avoidance/e1_redirection/sumo [results/e1_g1fm ...]
 """
 
 from __future__ import annotations

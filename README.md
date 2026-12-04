@@ -44,7 +44,7 @@ results/        per-milestone outputs + manifest.json (versions, hashes, sim opt
 uv run python scripts/m1_walker_check.py              # ~10 s
 uv run python scripts/m2_branch_check.py              # prints ALL CHECKS PASSED
 sbatch slurm/m3_sweep.sbatch                          # 10 x 1 CPU, ~1 min each
-uv run python scripts/m3_report.py --res results/m3   # REPORT.md + figures + video_cases.csv
+uv run python scripts/m3_report.py --res results/1_walker_baselines/sumo/push_map   # REPORT.md + figures + video_cases.csv
 sbatch slurm/render.sbatch                            # matched fall/survive mp4s (GPU)
 uv run python scripts/m3b_wall_brace.py --wall 0.55   # passive vs braced wall contact
 ```
@@ -55,9 +55,9 @@ Rendering needs EGL, so it runs on a GPU node. The login node has neither EGL no
 
 | Milestone | Result |
 |---|---|
-| 1 walker | Stands and walks 0.3–1.0 m/s from 5 start phases with no falls; vx within 5%; no actuator saturation; stride 0.48 s. `results/m1/` |
+| 1 walker | Stands and walks 0.3–1.0 m/s from 5 start phases with no falls; vx within 5%; no actuator saturation; stride 0.48 s. `results/1_walker_baselines/sumo/walker_check/` |
 | 2 executor / branching | Bitwise-identical replay and cross-instance restore; a no-op intervention is inert; stale commands are rejected. |
-| 3 baseline | 3,456 pushes + 216 slips: `results/m3/REPORT.md`. Walking outcomes depend strongly on gait phase; standing outcomes do not. |
+| 3 baseline | 3,456 pushes + 216 slips: `results/1_walker_baselines/sumo/push_map/REPORT.md`. Walking outcomes depend strongly on gait phase; standing outcomes do not. |
 | 3b wall | Passive wall contact already saves the unmodified walker. Scripted arm bracing on top of the walker destabilizes it. See the roadmap. |
 
 Throughput: ~1,800 control ticks/s per CPU core (36x real time).

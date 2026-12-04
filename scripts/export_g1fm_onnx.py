@@ -100,6 +100,8 @@ def main() -> None:
   ckpt = argv[2] if len(argv) > 2 else max(run.glob("model_*.pt"),
                                                    key=lambda p: int(p.stem.split("_")[1])).name
   cfg = unitree_g1_bimanual_reach_flat_env_cfg(play=True)
+  from hsafe.robots.g1_dex3 import MENAGERIE, maybe_use_dex3
+  maybe_use_dex3(cfg)                          # HSAFE_ROBOT=g1_dex3 -> Dex3 hands
   cfg.scene.num_envs = 1
   scene = Scene(cfg.scene, device="cpu")
   ref = scene.compile()
@@ -108,14 +110,14 @@ def main() -> None:
   diffs = compare(ref, build_model())
   scene_name = "g1_flat"
   if diffs:
-    scene_name = "g1fm_flat"
+    scene_name = "g1dex3_flat" if __import__("os").environ.get("HSAFE_ROBOT") == "g1_dex3" else "g1fm_flat"
     out = ASSET_DIR / scene_name
     out.mkdir(parents=True, exist_ok=True)
     export_spec(scene.spec, out)
     for el in ET.parse(out / "scene.xml").getroot().iter():
       f = el.get("file")
       if f and not (out / "assets" / f).exists():
-        cands = list((G1FM / "assets").rglob(Path(f).name))
+        cands = list((G1FM / "assets").rglob(Path(f).name)) or list((MENAGERIE / "assets").glob(Path(f).name))
         assert cands, f"mesh {f} not found"
         (out / "assets" / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(cands[0], out / "assets" / f)

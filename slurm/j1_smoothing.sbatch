@@ -10,7 +10,7 @@ cd "$SLURM_SUBMIT_DIR"
 export OMP_NUM_THREADS=1
 if [[ -n "${NAME:-}" ]]; then   # custom: NAME=calm-rf ALPHA=0.6 OBSERVE_RAW=1
   .venv/bin/python scripts/j1_smoothing.py --walker "$WALKER" --name "$NAME" --alpha "${ALPHA:-1.0}" \
-    ${OBSERVE_RAW:+--observe-raw} --out "${OUT:-results/j1_smoothing}"
+    ${OBSERVE_RAW:+--observe-raw} --out "${OUT:-results/4_smooth_motion/filters_and_calm_walkers}"
 else
-  .venv/bin/python scripts/j1_smoothing.py --walker "$WALKER" --variant "$SLURM_ARRAY_TASK_ID" --out "${OUT:-results/j1_smoothing}"
+  .venv/bin/python scripts/j1_smoothing.py --walker "$WALKER" --variant "$SLURM_ARRAY_TASK_ID" --out "${OUT:-results/4_smooth_motion/filters_and_calm_walkers}"
 fi

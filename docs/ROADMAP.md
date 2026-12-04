@@ -99,7 +99,7 @@ For every E1 state where the nominal command touched the person, a cross-entropy
 - plus one choice of tucked or nominal hands;
 - up to 240 rollouts per state.
 
-Results are in `results/e2_torso_load/REPORT.md`.
+Results are in `results/2_person_avoidance/e2_sequence_search/torso_load/REPORT.md`.
 
 | person at L | command latency | states where nominal touches | avoided by a constant command | avoided by constant or sequence | median peak force on the person: nominal → best |
 |---|---|---|---|---|---|
@@ -205,7 +205,7 @@ Next:
 
 | Step | Work | Exit gate (advance only when true) | Compute |
 |---|---|---|---|
-| **A** ✅ | M1 walker reproduction, M2 executor + exact branching, M3 open-floor baseline (3,456 pushes + 216 slips). | Done: see `results/m1`, `results/m3/REPORT.md`. | ~5 CPU-min |
+| **A** ✅ | M1 walker reproduction, M2 executor + exact branching, M3 open-floor baseline (3,456 pushes + 216 slips). | Done: see `results/1_walker_baselines/sumo/walker_check`, `results/1_walker_baselines/sumo/push_map/REPORT.md`. | ~5 CPU-min |
 | **B1** | *Passive-contact sweep.* Nominal walker, no supervisor: wall at 0.4–1.0 m, both sides, standing and walking, the m3 push grid. Then replace the wall with a free box, a 4-leg chair and a wheeled chair, with a person proxy behind them. Measure fall, object displacement, proxy contact. | A table of where passive contact saves the walker, where it fails, and how often a displaced object reaches the proxy. If object-mediated contact never occurs, re-scope geometry before training anything. | < 1 CPU-h |
 | **B2** | *Disturbance detector + delay sweep.* IMU/proprioceptive detector (angular-momentum or tilt-rate residual vs undisturbed prediction); false alarms on clean walking and turns; latency per severity band. Re-run the m3b fixture with the interrupt delayed 0–200 ms. | Detection latency distribution and false-alarm rate on the m3 set; the latest useful intervention time per band. | < 1 CPU-h |
 | **C** | *M4 recovery policy (GPU, mjlab).* Port push/slip/wall fixtures into an mjlab env; reset from disturbed walking states exported from the CPU harness; one PPO actor with command ∈ {feet-only, brace(hand, point, normal)}; export ONNX and evaluate in the CPU harness with paired branches against the nominal walker *and* passive contact. Pilot on one L40S (6 h cap), measure throughput, then budget. | In matched rollouts there is a region where commanded brace beats both feet-only and passive contact, and feet-only beats brace elsewhere. Check reward exploits (leaning forever, tapping, knee lock). | 1–3 GPU-days |

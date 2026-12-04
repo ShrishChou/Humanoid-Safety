@@ -11,7 +11,7 @@ Slip trials: a low-friction floor patch ahead of the walker, swept over friction
 Every trial is regenerable bit-for-bit from its row (see hsafe.sweep.replay_trial), so raw
 trajectories are not stored.
 
-    uv run python scripts/m3_push_sweep.py --shard 0 --nshards 1 --out results/m3
+    uv run python scripts/m3_push_sweep.py --shard 0 --nshards 1 --out results/1_walker_baselines/sumo/push_map
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ def main() -> None:
   ap = argparse.ArgumentParser()
   ap.add_argument("--shard", type=int, default=0)
   ap.add_argument("--nshards", type=int, default=1)
-  ap.add_argument("--out", default="results/m3")
+  ap.add_argument("--out", default="results/1_walker_baselines/sumo/push_map")
   ap.add_argument("--walker", default="sumo", help="'sumo' or a path to an exported ONNX policy")
   ap.add_argument("--quick", action="store_true", help="tiny grid for a smoke test")
   a = ap.parse_args()

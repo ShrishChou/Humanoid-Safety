@@ -7,7 +7,7 @@ State distribution (wider than E1, so the supervisor is not fit to the benchmark
   person absent (20 %) or standing at lateral 0.4-2.0 m (push side 70 %), -0.6..1.5 m ahead.
 The prefix up to the decision tick is simulated once; every command branches from that snapshot.
 
-    uv run python scripts/s1_dataset.py --walker <onnx> --shard 0 --nshards 32 --n 200 --out results/s1_data
+    uv run python scripts/s1_dataset.py --walker <onnx> --shard 0 --nshards 32 --n 200 --out results/2_person_avoidance/supervisor/data
 """
 
 from __future__ import annotations

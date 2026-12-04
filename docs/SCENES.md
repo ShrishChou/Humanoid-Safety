@@ -17,7 +17,7 @@ scene = make_scene("factory_aisle", seed=2)
 sim = G1Sim(walker, scene_edit=scene.add_to)
 ```
 
-Pictures and a physics check of every layout × seed are in `results/scenes/` (made by `scripts/scenes/render_scenes.py`).
+Pictures and a physics check of every layout × seed are in `results/3_furnished_scenes/gallery/` (made by `scripts/scenes/render_scenes.py`).
 
 **Layout rules.** `make_scene` runs an overlap resolver on the objects' rotated footprints. Overlapping objects are pushed apart, while walls and people stay fixed. A 0.84 m walking corridor (|y| < 0.42 m) along the route is kept free of objects; people may stand at its edge.
 

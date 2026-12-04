@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export OMP_NUM_THREADS=8
-.venv/bin/python scripts/s1_train.py --data results/s1_data ${EXTRA_DATA:-} --heldout results/s1_heldout --out results/s1_model
+.venv/bin/python scripts/s1_train.py --data results/2_person_avoidance/supervisor/data ${EXTRA_DATA:-} --heldout results/2_person_avoidance/supervisor/data_heldout --out results/2_person_avoidance/supervisor/model
 export OMP_NUM_THREADS=1
-.venv/bin/python scripts/s1_eval_e1.py --walker "$WALKER" --model results/s1_model \
-  --e1 results/e1_torso_load --out results/s1_eval
+.venv/bin/python scripts/s1_eval_e1.py --walker "$WALKER" --model results/2_person_avoidance/supervisor/model \
+  --e1 results/2_person_avoidance/e1_redirection/torso_load --out results/2_person_avoidance/supervisor/eval

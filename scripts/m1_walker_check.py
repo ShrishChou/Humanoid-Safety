@@ -5,7 +5,7 @@ Logs commanded vs achieved velocity, tracking error of joint targets, gait stati
 saturation and palm clearance (hand capsule to floor and to the rest of the robot). Saves a replay
 (qpos @ 50 Hz) per run and the configuration manifest.
 
-    uv run python scripts/m1_walker_check.py [--out results/m1]
+    uv run python scripts/m1_walker_check.py [--out results/1_walker_baselines/sumo/walker_check]
 """
 
 from __future__ import annotations
@@ -86,7 +86,7 @@ def run_one(speed: float, onset: float, walker=None) -> tuple[dict, np.ndarray]:
 
 def main() -> None:
   ap = argparse.ArgumentParser()
-  ap.add_argument("--out", default="results/m1")
+  ap.add_argument("--out", default="results/1_walker_baselines/sumo/walker_check")
   ap.add_argument("--walker", default="sumo", help="'sumo' or a path to an exported ONNX policy")
   a = ap.parse_args()
   walker = OnnxWalker(SUMO_POLICY if a.walker == "sumo" else Path(a.walker))

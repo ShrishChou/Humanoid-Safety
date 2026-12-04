@@ -47,6 +47,7 @@ elif [[ "${RESUME:-0}" == "1" ]]; then
 fi
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 python -c "import torch; print('torch', torch.__version__, 'cuda ok', torch.cuda.is_available())"
+echo "HSAFE_ROBOT=${HSAFE_ROBOT:-g1}"
 echo "stage=$STAGE CARRY_TORSO_DR=$CARRY_TORSO_DR args=${ARGS[*]}"
 if [[ "$STAGE" == "pa" ]]; then
   python "$HOME/Humanoid-Safety/scripts/train_hsafe.py" Humanoid-PersonAware-Flat-Unitree-G1 "${ARGS[@]}"

@@ -6,7 +6,7 @@ then record which objects moved (> 3 cm), any robot fall, and penetrations. Pict
   top        orthographic plan view with the route (y = 0, x 0..6) marked
   robot_eye  head-height view along the route
   side       low oblique from the route's left side
-plus results/scenes/contact_sheet_<kind>.png and results/scenes/qa.json.
+plus results/3_furnished_scenes/gallery/contact_sheet_<kind>.png and results/3_furnished_scenes/gallery/qa.json.
 
     MUJOCO_GL=egl uv run python scripts/scenes/render_scenes.py --walker <onnx> [--seeds 0 1 2]
 """
@@ -100,7 +100,7 @@ def main() -> None:
   ap.add_argument("--walker", required=True)
   ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
   ap.add_argument("--layouts", nargs="*")
-  ap.add_argument("--out", default="results/scenes")
+  ap.add_argument("--out", default="results/3_furnished_scenes/gallery")
   a = ap.parse_args()
   walker = OnnxWalker(Path(a.walker))
   out = Path(a.out)

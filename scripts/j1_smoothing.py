@@ -11,7 +11,7 @@ Variants filter the torso-load walker's joint targets (hsafe.sim.ActionFilter): 
 Smoothness: RMS joint-target rate (rad/s), peak joint speed (rad/s), peak pelvis angular velocity
 (rad/s), peak foot height (m, leg flinging).
 
-    uv run python scripts/j1_smoothing.py --walker <onnx> --variant 0 --out results/j1_smoothing
+    uv run python scripts/j1_smoothing.py --walker <onnx> --variant 0 --out results/4_smooth_motion/filters_and_calm_walkers
 """
 
 from __future__ import annotations
@@ -83,7 +83,7 @@ def main() -> None:
   ap.add_argument("--alpha", type=float, default=1.0)
   ap.add_argument("--rate", type=float, default=None)
   ap.add_argument("--observe-raw", action="store_true")
-  ap.add_argument("--out", default="results/j1_smoothing")
+  ap.add_argument("--out", default="results/4_smooth_motion/filters_and_calm_walkers")
   a = ap.parse_args()
   name, alpha, rate = VARIANTS[a.variant] if a.variant is not None else (a.name, a.alpha, a.rate)
   walker = OnnxWalker(Path(a.walker))

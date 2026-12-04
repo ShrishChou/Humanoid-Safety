@@ -1,6 +1,6 @@
 #!/bin/bash
 # S2 scene benchmark: one (layout, seed) per array task, 12 layouts x 3 seeds = 36 tasks.
-#   WALKER=<onnx> MODEL=results/s1_model/outcome_net.pt OUT=results/s2_scenes sbatch -a 0-35 slurm/s2_scenes.sbatch
+#   WALKER=<onnx> MODEL=results/2_person_avoidance/supervisor/model/outcome_net.pt OUT=results/3_furnished_scenes/push_benchmark sbatch -a 0-35 slurm/s2_scenes.sbatch
 #SBATCH -J hs-s2
 #SBATCH -c 1
 #SBATCH --mem=4G

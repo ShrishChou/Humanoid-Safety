@@ -1,6 +1,6 @@
 #!/bin/bash
 # Render matched sweep cases to mp4 (EGL needs a GPU node).
-#   CASES=results/m3/video_cases.csv sbatch slurm/render.sbatch
+#   CASES=results/1_walker_baselines/sumo/push_map/video_cases.csv sbatch slurm/render.sbatch
 #SBATCH -J hs-render
 #SBATCH -p mit_normal_gpu
 #SBATCH -G l40s:1
@@ -11,4 +11,4 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export MUJOCO_GL=egl
-.venv/bin/python scripts/render_cases.py --cases "${CASES:-results/m3/video_cases.csv}"
+.venv/bin/python scripts/render_cases.py --cases "${CASES:-results/1_walker_baselines/sumo/push_map/video_cases.csv}"

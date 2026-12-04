@@ -60,6 +60,8 @@ class FilteredJointPositionAction(JointPositionAction):
 
 def calm_env_cfg(play: bool = False):
   cfg = unitree_g1_bimanual_reach_flat_env_cfg(play=play)
+  from hsafe.robots.g1_dex3 import maybe_use_dex3
+  maybe_use_dex3(cfg)
   s = float(os.environ.get("CALM_SCALE", "10"))
   cfg.rewards["action_rate_l2"].weight *= s
   for k in ("joint_acc_l2", "body_ang_vel", "angular_momentum"):

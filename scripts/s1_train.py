@@ -1,6 +1,6 @@
-"""Train the supervisor's outcome predictor on results/s1_data and report held-out decision quality.
+"""Train the supervisor's outcome predictor on results/2_person_avoidance/supervisor/data and report held-out decision quality.
 
-    uv run python scripts/s1_train.py --data results/s1_data --heldout results/s1_heldout --out results/s1_model
+    uv run python scripts/s1_train.py --data results/2_person_avoidance/supervisor/data --heldout results/2_person_avoidance/supervisor/data_heldout --out results/2_person_avoidance/supervisor/model
 """
 
 from __future__ import annotations
@@ -70,9 +70,9 @@ def decision_report(sup: Supervisor, F, Y, label: str) -> dict:
 
 def main() -> None:
   ap = argparse.ArgumentParser()
-  ap.add_argument("--data", nargs="+", default=["results/s1_data"])
-  ap.add_argument("--heldout", default="results/s1_heldout")
-  ap.add_argument("--out", default="results/s1_model")
+  ap.add_argument("--data", nargs="+", default=["results/2_person_avoidance/supervisor/data"])
+  ap.add_argument("--heldout", default="results/2_person_avoidance/supervisor/data_heldout")
+  ap.add_argument("--out", default="results/2_person_avoidance/supervisor/model")
   ap.add_argument("--epochs", type=int, default=80)
   ap.add_argument("--ensemble", type=int, default=5)
   a = ap.parse_args()

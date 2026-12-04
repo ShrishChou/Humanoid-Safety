@@ -1,6 +1,6 @@
 """Summarize S2 (pushes in furnished scenes) per setting and policy.
 
-    uv run python scripts/s2_report.py results/s2_scenes_v1
+    uv run python scripts/s2_report.py results/3_furnished_scenes/push_benchmark_v1_supervisor_bug
 """
 
 from __future__ import annotations
