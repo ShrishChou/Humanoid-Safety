@@ -383,11 +383,20 @@ def alive(env):
 
 
 def offset_tracking(env):
-  """Actual offset from the task path follows the admittance reference."""
+  """Actual offset from the task path follows the admittance reference.
+
+  Two kernels: a narrow Gaussian (0.15 m) rewards accurate tracking; a broad exponential
+  (OFFSET_BROAD, 0.6 m) keeps a gradient when the robot is far off. With the narrow kernel alone
+  (C1), a typical 1 m error earned nothing, so overshooting by 0.7 m after a 20 N s shove
+  cost no more than 0.3 m did."""
   c = env.command_manager.get_term("compliance")
   err = (c.x_act - c.x_ref).norm(dim=1)
   active = ((c.timer - c.t_onset) >= 0) & ((c.timer - c.t_onset) < c.dur + 2.0)
-  return torch.exp(-(err / 0.15) ** 2) * active.float()
+  broad = float(os.environ.get("OFFSET_BROAD", "0.6"))
+  r = torch.exp(-(err / 0.15) ** 2)
+  if broad > 0:
+    r = 0.5 * r + 0.5 * torch.exp(-err / broad)
+  return r * active.float()
 
 
 def damage(env):

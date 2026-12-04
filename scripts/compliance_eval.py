@@ -12,7 +12,7 @@ Metrics (people > robot > task):
   impact_peak       vulnerability-weighted peak contact force on non-foot bodies
   offset_err_m      RMS of (actual offset from the task path - admittance reference) while disturbed
   peak_ref_m, peak_act_m   how far the reference / the robot gave way
-  action_rate       RMS joint-target change while disturbed (smoothness)
+  action_rate       RMS joint-target change while disturbed (smoothness); rate_legs / rate_waist / rate_arms split it
   supported, settle_speed, object_moved_m, overload_N   (stage >= 2)
 
     HSAFE_ROBOT=g1_dex3 CALM_SCALE=3 COMPLIANCE_STAGE=1 python scripts/compliance_eval.py --ckpt <model.pt> --name c1
@@ -97,7 +97,9 @@ def main() -> None:
   alive = torch.ones(n, dtype=torch.bool, device=dev)
   z = lambda: torch.zeros(n, device=dev)
   M = {k: z() for k in ("damage", "down", "impact", "err_sq", "err_n", "peak_ref", "peak_act", "rate_sq", "rate_n",
-                        "supported", "settle_v", "settle_n", "person", "overload")}
+                        "supported", "settle_v", "settle_n", "person", "overload",
+                        "rate_legs", "rate_waist", "rate_arms")}
+  GROUPS = {"rate_legs": slice(0, 12), "rate_waist": slice(12, 15), "rate_arms": slice(15, 29)}  # G1 joint order
   obj_p0 = {}
   prev = None
   w_imp = torch.tensor(list(IMPACT_W.values()), device=dev)
@@ -121,6 +123,8 @@ def main() -> None:
       if prev is not None:
         M["rate_sq"] += torch.where(win, ((act[:, :29] - prev[:, :29]) ** 2).mean(1), 0.0)
         M["rate_n"] += win.float()
+        for g, sl in GROUPS.items():
+          M[g] += torch.where(win, ((act[:, sl] - prev[:, sl]) ** 2).mean(1), 0.0)
       prev = act
       if stage >= 2:
         M["supported"] = torch.maximum(M["supported"], c.supported.float() * alive)
@@ -150,6 +154,7 @@ def main() -> None:
                  "offset_err_m": float((M["err_sq"][i] / M["err_n"][i].clamp(min=1)) ** 0.5),
                  "peak_ref_m": float(M["peak_ref"][i]), "peak_act_m": float(M["peak_act"][i]),
                  "action_rate": float((M["rate_sq"][i] / M["rate_n"][i].clamp(min=1)) ** 0.5),
+                 **{g: float((M[g][i] / M["rate_n"][i].clamp(min=1)) ** 0.5) for g in GROUPS},
                  "supported": bool(M["supported"][i] > 0),
                  "settle_speed": float(M["settle_v"][i] / M["settle_n"][i]) if M["settle_n"][i] > 0 else None,
                  "object_moved_m": moved if moved < 10 else None, "overload_N": float(M["overload"][i]),

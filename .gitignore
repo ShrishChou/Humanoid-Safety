@@ -17,3 +17,4 @@ results/3_furnished_scenes/gallery/*/
 results/5_safe_control_system/**/data/
 results/**/*.mp4
 results/5_safe_control_system/phase1_force_estimation/learned_*/pred_*.npz
+core.*
