@@ -28,7 +28,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from hsafe.observer import CANDIDATES, AccelInverseDynamics, Measurement, MomentumObserver
+from hsafe.observer import CANDIDATES, AccelInverseDynamics, Measurement, MomentumObserver, ObserverV2
 from hsafe.sim import G1Sim, ProfiledForce, Push
 from hsafe.walker import OnnxWalker
 
@@ -37,7 +37,8 @@ TYPE_P = (0.2, 0.3, 0.2, 0.1, 0.1, 0.1)
 GROUPS = ("pelvis", "torso", "left_arm", "right_arm", "legs")
 CAND = tuple(CANDIDATES)
 OBSERVERS = ("clean_k60", "nom_k30", "nom_k60", "nom_k120", "noise2_k60", "white_k60", "mismatch_k60",
-             "acc_nom_20hz", "acc_nom_8hz", "acc_noise2_20hz")
+             "acc_nom_20hz", "acc_nom_8hz", "acc_noise2_20hz", "v2_nom", "v2_nom_nogate", "v2_noise2",
+             "v2_mismatch")
 
 
 def group_of(name: str) -> str | None:
@@ -203,7 +204,11 @@ def main() -> None:
            "mismatch_k60": (MomentumObserver(m_mis, 60.0), Noise(rng, m.nv, 1.0)),
            "acc_nom_20hz": (AccelInverseDynamics(m_obs, cutoff_hz=20.0), Noise(rng, m.nv, 1.0)),
            "acc_nom_8hz": (AccelInverseDynamics(m_obs, cutoff_hz=8.0), Noise(rng, m.nv, 1.0)),
-           "acc_noise2_20hz": (AccelInverseDynamics(m_obs, cutoff_hz=20.0), Noise(rng, m.nv, 2.0))}
+           "acc_noise2_20hz": (AccelInverseDynamics(m_obs, cutoff_hz=20.0), Noise(rng, m.nv, 2.0)),
+           "v2_nom": (ObserverV2(m_obs), Noise(rng, m.nv, 1.0)),
+           "v2_nom_nogate": (ObserverV2(m_obs, gate=False), Noise(rng, m.nv, 1.0)),
+           "v2_noise2": (ObserverV2(m_obs), Noise(rng, m.nv, 2.0)),
+           "v2_mismatch": (ObserverV2(m_mis), Noise(rng, m.nv, 1.0))}
     rows = {k: [] for k in out if k not in ("fall_t", "meta")}
     nom_noise = obs["nom_k60"][1]
     maneuver_t = t0 + float(rng.uniform(0.5, 1.5))

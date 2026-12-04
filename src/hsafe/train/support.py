@@ -133,6 +133,9 @@ class ScenarioCommandCfg(CommandTermCfg):
   p_sustained: float = 0.3
   p_toward_object: float = 0.75
   p_person: float = 0.4
+  sustained_hold: tuple = (1.0, 2.5)
+  p_hand_pull: float = 0.0              # Phase 3: share of disturbances applied as a pull on one hand
+  spin_max: float = 0.0                 # Phase 3: max rotation rate (rad/s) of a sustained force direction
 
   def build(self, env):
     return ScenarioCommand(self, env)
@@ -161,15 +164,20 @@ class ScenarioCommand(CommandTerm):
     self.capacity = torch.zeros(n, len(OBJ), device=dev)
     self.metrics["force"] = torch.zeros(n, device=dev)
     self.tilt0 = torch.zeros(n, device=dev)   # posture tilt just before the latest push
+    self.hand_pull = torch.zeros(n, dtype=torch.bool, device=dev)
+    self.spin = torch.zeros(n, device=dev)    # rad/s rotation of a sustained force's direction
+    self.hand = int(self.robot.find_bodies(("right_wrist_yaw_link",), preserve_order=True)[0][0])
     self.fixed = None        # evaluation: per-env fixed scenario (see set_fixed)
 
   def set_fixed(self, obj: torch.Tensor, dist: torch.Tensor, toward: torch.Tensor, sustained: torch.Tensor,
-                magnitude: torch.Tensor, person: torch.Tensor, t_place: float = 1.0, delay: float = 0.6) -> None:
+                magnitude: torch.Tensor, person: torch.Tensor, t_place: float = 1.0, delay: float = 0.6,
+                hand: torch.Tensor | None = None, hold: float = 2.0) -> None:
     """Evaluation mode: env i gets object `obj[i]` (index into OBJ, -1 = none) at `dist[i]` m to the
     robot's left, a push toward (1) or away (0) from it, impulse N s or sustained N `magnitude[i]`, and
     a person behind it if `person[i]`. Placed once at t_place, pushed `delay` s later."""
     self.fixed = {"obj": obj, "dist": dist, "toward": toward, "sustained": sustained, "mag": magnitude,
-                  "person": person, "t_place": t_place, "delay": delay}
+                  "person": person, "t_place": t_place, "delay": delay, "hold": hold,
+                  "hand": hand if hand is not None else torch.zeros_like(person)}
 
   @property
   def command(self) -> torch.Tensor:
@@ -282,7 +290,9 @@ class ScenarioCommand(CommandTerm):
       sus = f["sustained"][ids]
       mag = torch.where(sus, f["mag"][ids], f["mag"][ids] / 0.1)
       self.force_w[ids] = torch.stack([torch.cos(ang), torch.sin(ang), torch.zeros_like(ang)], 1) * mag[:, None]
-      self.dur[ids] = torch.where(sus, torch.full((n,), 2.0, device=dev), torch.full((n,), 0.1, device=dev))
+      self.dur[ids] = torch.where(sus, torch.full((n,), float(f["hold"]), device=dev), torch.full((n,), 0.1, device=dev))
+      self.hand_pull[ids] = f["hand"][ids]
+      self.spin[ids] = 0.0
       self.ramp[ids] = torch.where(sus, torch.full((n,), 0.25, device=dev), torch.full((n,), 0.01, device=dev))
       self.t_onset[ids] = self.timer[ids]
       self.tilt0[ids] = self.robot.data.projected_gravity_b[ids, :2].norm(dim=1)
@@ -301,9 +311,13 @@ class ScenarioCommand(CommandTerm):
     sustained = torch.rand(n, device=dev) < self.cfg.p_sustained
     J = torch.empty(n, device=dev).uniform_(*self.cfg.impulse_Ns)
     Fs = torch.empty(n, device=dev).uniform_(*self.cfg.sustained_N)
-    dur = torch.where(sustained, torch.empty(n, device=dev).uniform_(1.0, 2.5), torch.full((n,), 0.1, device=dev))
+    dur = torch.where(sustained, torch.empty(n, device=dev).uniform_(*self.cfg.sustained_hold),
+                      torch.full((n,), 0.1, device=dev))
     mag = torch.where(sustained, Fs, J / 0.1)
     self.force_w[ids] = torch.stack([torch.cos(ang), torch.sin(ang), torch.zeros_like(ang)], 1) * mag[:, None]
+    self.hand_pull[ids] = sustained & (torch.rand(n, device=dev) < self.cfg.p_hand_pull)
+    self.spin[ids] = torch.where(sustained, (torch.rand(n, device=dev) * 2 - 1) * self.cfg.spin_max,
+                                 torch.zeros(n, device=dev))
     self.dur[ids] = dur
     self.ramp[ids] = torch.where(sustained, torch.full((n,), 0.25, device=dev), torch.full((n,), 0.01, device=dev))
     self.t_onset[ids] = self.timer[ids]
@@ -357,9 +371,16 @@ class ScenarioCommand(CommandTerm):
     u = self.timer - self.t_onset
     s = torch.clamp(torch.minimum(u / self.ramp, (self.dur - u) / self.ramp), 0.0, 1.0)
     s = torch.where((u >= 0) & (u < self.dur), s, torch.zeros_like(s))
+    # slowly rotating direction for sustained forces (a person steering / leaning)
+    rot = self.spin * self._env.step_dt * (s > 0).float()
+    c, sn = torch.cos(rot), torch.sin(rot)
+    fx, fy = self.force_w[:, 0].clone(), self.force_w[:, 1].clone()
+    self.force_w[:, 0], self.force_w[:, 1] = c * fx - sn * fy, sn * fx + c * fy
     self.applied_w = self.force_w * s[:, None]
-    self.robot.write_external_wrench_to_sim(self.applied_w[:, None], torch.zeros_like(self.applied_w)[:, None],
-                                            body_ids=[self.torso])
+    on_torso = (~self.hand_pull)[:, None].float()
+    zero = torch.zeros_like(self.applied_w)
+    self.robot.write_external_wrench_to_sim(torch.stack([self.applied_w * on_torso, self.applied_w * (1 - on_torso)], 1),
+                                            torch.stack([zero, zero], 1), body_ids=[self.torso, self.hand])
     self.metrics["force"] = self.applied_w.norm(dim=1)
 
   def _update_metrics(self) -> None:
@@ -569,6 +590,26 @@ def recovery_time_penalty(env) -> torch.Tensor:
   return (off & _disturbed(env)).float()
 
 
+ADMITTANCE_B = 150.0      # N s / m: yield velocity = F / B under sustained force
+YIELD_VMAX = 0.5
+
+
+def yield_reward(env) -> torch.Tensor:
+  """Phase 3: under a sustained force, move with it like a damper (v = v_task + F/B, capped) instead of
+  fighting it; zero when no sustained force acts."""
+  sc = env.command_manager.get_term("scenario")
+  r = env.scene["robot"]
+  sustained = (sc.dur > 0.5) & (sc.applied_w.norm(dim=1) > 10.0)
+  qy = yaw_quat(r.data.root_link_quat_w)
+  f_y = quat_apply_inverse(qy, sc.applied_w)[:, :2]
+  v_yield = f_y / ADMITTANCE_B
+  v_yield = v_yield * torch.clamp(YIELD_VMAX / v_yield.norm(dim=1, keepdim=True).clamp(min=1e-6), max=1.0)
+  cmd = env.command_manager.get_command("twist")[:, :2]
+  v = quat_apply_inverse(qy, r.data.root_link_lin_vel_w)[:, :2]
+  err = (v - cmd - v_yield).norm(dim=1)
+  return torch.exp(-(err / 0.25) ** 2) * sustained.float()
+
+
 # ------------------------------------------------------------------------------------------ env cfg
 
 def support_env_cfg(play: bool = False):
@@ -585,8 +626,13 @@ def support_env_cfg(play: bool = False):
                                            init_state=_E.InitialStateCfg(pos=(PARK + 20, PARK, 0.0)))
   cfg.sim.njmax = max(int(cfg.sim.njmax or 0), 1200)
   cfg.sim.nconmax = max(int(cfg.sim.nconmax or 0), 256)
-  cfg.commands["scenario"] = ScenarioCommandCfg(resampling_time_range=(1e9, 1e9),
-                                                p_sustained=float(os.environ.get("SUPPORT_P_SUSTAINED", "0.3")))
+  phase3 = os.environ.get("SUPPORT_PHASE", "2") == "3"
+  cfg.commands["scenario"] = ScenarioCommandCfg(
+    resampling_time_range=(1e9, 1e9),
+    p_sustained=float(os.environ.get("SUPPORT_P_SUSTAINED", "0.7" if phase3 else "0.3")),
+    sustained_N=(20.0, 150.0) if phase3 else (40.0, 140.0),
+    sustained_hold=(2.0, 5.0) if phase3 else (1.0, 2.5),
+    p_hand_pull=0.3 if phase3 else 0.0, spin_max=0.3 if phase3 else 0.0)
   # randomized object physics (mass+inertia via pseudo-inertia; friction of the box)
   for name, rng in (("desk", (-0.35, 0.55)), ("box", (-0.7, 0.35)), ("chair", (-0.2, 0.2))):
     cfg.events[f"mass_{name}"] = EventTermCfg(
@@ -637,6 +683,8 @@ def support_env_cfg(play: bool = False):
   cfg.rewards["impact"] = RewardTermCfg(func=impact_penalty, weight=-w("IMPACT_W", "1.0"))
   cfg.rewards["person"] = RewardTermCfg(func=person_penalty, weight=-w("PERSON_W", "2.0"))
   cfg.rewards["recovery_time"] = RewardTermCfg(func=recovery_time_penalty, weight=-w("RECOVERY_W", "0.5"))
+  if phase3:
+    cfg.rewards["yield"] = RewardTermCfg(func=yield_reward, weight=w("YIELD_W", "1.0"))
   del unitree_g1_bimanual_reach_flat_env_cfg, maybe_use_dex3
   return cfg
 

@@ -30,7 +30,7 @@ import torch  # noqa: E402
 from mjlab.envs import ManagerBasedRlEnv  # noqa: E402
 from torch import nn  # noqa: E402
 
-from hsafe.train.support import IMPACT_W, OBJ, impact_forces, support_env_cfg  # noqa: E402
+from hsafe.train.support import IMPACT_W, OBJ, impact_forces, support_env_cfg, yield_reward  # noqa: E402
 
 HANDS_NOMINAL = [0.275, 0.175, 0.2, 0.275, -0.175, 0.2]
 OBJ_NAMES = ("none",) + OBJ
@@ -51,6 +51,19 @@ class Actor(nn.Module):
 
   def forward(self, x):
     return self.mlp((x - self.mean) / (self.std + 1e-2))
+
+
+def scenarios_phase3():
+  """Sustained pushes 40-150 N for 3 s (and a 60 N pull on the right hand), none / wall / desk."""
+  out = []
+  for obj, (pname, mag, hand), toward, speed in itertools.product(
+      (-1, 0, 1), (("sus40", 40.0, False), ("sus80", 80.0, False), ("sus120", 120.0, False), ("sus150", 150.0, False),
+                   ("handpull60", 60.0, True)), (True, False), (0.0, 0.4)):
+    if obj == -1 and not toward:
+      continue
+    out.append({"obj": obj, "dist": 0.7, "toward": toward, "push": pname, "sustained": True, "mag": mag,
+                "person": False, "speed": speed, "hand": hand})
+  return out
 
 
 def scenarios():
@@ -84,9 +97,10 @@ def main() -> None:
   ap.add_argument("--videos", type=int, default=8, help="number of scenarios to film")
   ap.add_argument("--seconds", type=float, default=6.0)
   ap.add_argument("--limit", type=int, default=0, help="first N scenarios only (smoke test)")
+  ap.add_argument("--suite", choices=("s3", "phase3"), default="s3")
   a = ap.parse_args()
   dev = "cuda" if torch.cuda.is_available() else "cpu"
-  sc_list = scenarios()
+  sc_list = scenarios() if a.suite == "s3" else scenarios_phase3()
   if a.limit:
     sc_list = [s for s in sc_list if s["obj"] >= 1 and s["toward"]][:a.limit]
   n = len(sc_list)
@@ -97,7 +111,8 @@ def main() -> None:
   sc = env.command_manager.get_term("scenario")
   T = lambda k, dt=torch.float32: torch.tensor([s[k] for s in sc_list], device=dev, dtype=dt)
   sc.set_fixed(obj=T("obj", torch.long), dist=T("dist"), toward=T("toward", torch.bool),
-               sustained=T("sustained", torch.bool), magnitude=T("mag"), person=T("person", torch.bool))
+               sustained=T("sustained", torch.bool), magnitude=T("mag"), person=T("person", torch.bool),
+               hand=T("hand", torch.bool) if "hand" in sc_list[0] else None, hold=3.0 if a.suite == "phase3" else 2.0)
   sd = torch.load(a.ckpt, map_location=dev, weights_only=False)["actor_state_dict"]
   actor = Actor({k: v.to(dev) for k, v in sd.items()}).to(dev).eval()
   obs, _ = env.reset()
@@ -106,8 +121,12 @@ def main() -> None:
   speed = T("speed")
   stiff = env.action_manager.get_term("stiffness")
   # film a spread of scenarios: toward each object at 0.7 m, impulse 35 and sustained, walking, with person
-  vid_ids = [i for i, s in enumerate(sc_list) if s["toward"] and s["dist"] == 0.7 and s["speed"] == 0.4
-             and s["person"] == (s["obj"] >= 1) and s["push"] in ("impulse35", "sustained80")][:a.videos]
+  if a.suite == "s3":
+    vid_ids = [i for i, s in enumerate(sc_list) if s["toward"] and s["dist"] == 0.7 and s["speed"] == 0.4
+               and s["person"] == (s["obj"] >= 1) and s["push"] in ("impulse35", "sustained80")][:a.videos]
+  else:
+    vid_ids = [i for i, s in enumerate(sc_list) if s["toward"] and s["speed"] == 0.4
+               and s["push"] in ("sus80", "sus150", "handpull60")][:a.videos]
   model = env.sim.mj_model
   model.vis.global_.offwidth, model.vis.global_.offheight = 640, 480
   renderer = mujoco.Renderer(model, 480, 640) if vid_ids else None
@@ -118,6 +137,8 @@ def main() -> None:
   fell = torch.zeros(n, dtype=torch.bool, device=dev)
   M = {k: torch.zeros(n, device=dev) for k in ("impact", "support", "overload", "person_N", "rate_sq", "rate_n")}
   M["stiff"] = torch.zeros(n, 5, device=dev)
+  M["yield_sum"] = torch.zeros(n, device=dev)
+  M["yield_n"] = torch.zeros(n, device=dev)
   M["stiff_n"] = torch.zeros(n, device=dev)
   resume_t = torch.full((n,), float("nan"), device=dev)
   ok_run = torch.zeros(n, device=dev)
@@ -162,6 +183,9 @@ def main() -> None:
         M["rate_n"] += (post & (since < 2.0)).float()
       prev_a = act
       M["stiff"] += torch.where((post & (since < 2.0))[:, None], stiff.scale, 0.0)
+      sus_on = post & (sc.applied_w.norm(dim=1) > 10.0) & (sc.dur > 0.5)
+      M["yield_sum"] += torch.where(sus_on, yield_reward(env), 0.0)
+      M["yield_n"] += sus_on.float()
       M["stiff_n"] += (post & (since < 2.0)).float()
       r = env.scene["robot"]
       tilt = (r.data.projected_gravity_b[:, :2].norm(dim=1) - sc.tilt0).abs()
@@ -183,10 +207,11 @@ def main() -> None:
                  "supported": bool(M["support"][i] > 0), "overload_N": float(M["overload"][i]),
                  "object_disp_m": disp, "person_peak_N": float(M["person_N"][i]),
                  "resume_s": float(resume_t[i]), "action_rate_rms": float((M["rate_sq"][i] / M["rate_n"][i].clamp(min=1)) ** 0.5),
-                 "stiffness": (M["stiff"][i] / M["stiff_n"][i].clamp(min=1)).tolist()})
+                 "stiffness": (M["stiff"][i] / M["stiff_n"][i].clamp(min=1)).tolist(),
+                 "yield_score": float(M["yield_sum"][i] / M["yield_n"][i].clamp(min=1)) if M["yield_n"][i] > 0 else None})
   out = Path(a.out) / a.name
   out.mkdir(parents=True, exist_ok=True)
-  (out / "s3_rows.json").write_text(json.dumps(rows))
+  (out / f"{a.suite}_rows.json").write_text(json.dumps(rows))
   if vid_ids:
     import imageio.v2 as imageio
     from PIL import Image, ImageDraw

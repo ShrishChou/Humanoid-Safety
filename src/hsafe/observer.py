@@ -222,3 +222,61 @@ class AccelInverseDynamics:
 
   def isolate(self, r: np.ndarray, min_gain: float = 0.0):
     return self.obs.isolate(r, min_gain)
+
+
+class ObserverV2:
+  """Momentum observer with the three fixes for walking:
+  1. noise-whitened isolation: least-squares rows weighted by 1/sigma, sigma calibrated per row on a
+     standing robot with the G1 noise model (observer_row_noise.npy); base-force rows are ~50x
+     noisier than joint-torque rows (velocity-estimate noise), so they must not dominate the fit;
+  2. footstep gating: while a foot is landing or lifting (sole below 6 cm and |vertical speed|
+     above 0.15 m/s) the estimate is held, because impact transients are not external forces;
+  3. contact-point persistence: a newly isolated point is accepted only if it wins 2 of the last 3
+     samples; then a constant-velocity Kalman smoother on the force.
+  """
+
+  def __init__(self, m: mujoco.MjModel, gain: float = 60.0, gate: bool = True, kalman: bool = True):
+    from pathlib import Path
+    sd = np.load(Path(__file__).with_name("observer_row_noise.npy"))
+    self.obs = MomentumObserver(m, gain, row_weights=1.0 / np.maximum(sd, 1e-3))
+    self.gate, self.kalman = gate, kalman
+    self.kf = KalmanForce(dt=m.opt.timestep)
+    self.hist: list = []
+    self.cand, self.F = None, np.zeros(3)
+    self.r = self.obs.r
+    self.feet = self.obs.feet
+
+  def update(self, meas: Measurement) -> np.ndarray:
+    self.r = self.obs.update(meas)
+    return self.r
+
+  def _transition(self) -> bool:
+    d = self.obs.d
+    v = np.zeros(6)
+    for b in self.feet:
+      mujoco.mj_objectVelocity(self.obs.m, d, mujoco.mjtObj.mjOBJ_BODY, b, v, 0)
+      if d.xpos[b][2] < 0.06 and abs(v[5]) > 0.15:
+        return True
+    return False
+
+  def isolate(self, r: np.ndarray, min_gain: float = 0.0):
+    if self.gate and self._transition():
+      return self.cand, self.F.copy(), {"gated": True}
+    c, f, diag = self.obs.isolate(r, min_gain)
+    self.hist = (self.hist + [c])[-3:]
+    if c != self.cand and self.hist.count(c) < 2:
+      c = self.cand                                      # not yet persistent: keep the previous point
+      if c is not None:
+        x, *_ = np.linalg.lstsq(*self._design(r, c), rcond=None)
+        f = x[12:15]
+      else:
+        f = np.zeros(3)
+    self.cand = c
+    self.F = self.kf.update(f) if self.kalman else f
+    return c, self.F.copy(), diag
+
+  def _design(self, r, c):
+    A_feet, A_c = self.obs.jacobians()
+    A = np.hstack([A_feet, A_c[c]])
+    W = self.obs.w
+    return A * W[:, None], r * W

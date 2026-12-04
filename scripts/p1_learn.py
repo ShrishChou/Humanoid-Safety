@@ -92,9 +92,28 @@ def batch(X, idx, dev):
   return torch.as_tensor(X[idx[:, None] + off[None]], device=dev)
 
 
+def predict(net, a, dev, out) -> None:
+  """Predictions on each held-out set, saved for p1_eval.py."""
+  net.eval()
+  for vdir in a.val:
+    Xv, _, _, Ev, _ = load(Path(vdir), a.inputs)
+    idxv = windows(Ev)
+    preds = {"F": np.full((len(Xv), 5, 3), np.nan, np.float32), "type": np.full((len(Xv), 6), np.nan, np.float32),
+             "fall": np.full((len(Xv), 2), np.nan, np.float32)}
+    with torch.no_grad():
+      for b in range(0, len(idxv), 4096):
+        j = idxv[b:b + 4096]
+        pf, pt, pl = net(batch(Xv, j, dev))
+        preds["F"][j] = pf.cpu().numpy()
+        preds["type"][j] = torch.softmax(pt, 1).cpu().numpy()
+        preds["fall"][j] = torch.cat([torch.sigmoid(pl[:, :1]), pl[:, 1:]], 1).cpu().numpy()
+    np.savez_compressed(out / f"pred_{Path(vdir).name}.npz", **preds)
+
+
 def main() -> None:
   ap = argparse.ArgumentParser()
-  ap.add_argument("--data", required=True)
+  ap.add_argument("--data", nargs="+", required=True, help="one or more training sets (e.g. several walkers)")
+  ap.add_argument("--predict-only", action="store_true", help="load <out>/estimator.pt and only predict --val")
   ap.add_argument("--val", nargs="+", required=True, help="held-out sets to predict (first one is reported)")
   ap.add_argument("--inputs", choices=("proprio", "hybrid"), default="proprio")
   ap.add_argument("--out", required=True)
@@ -102,7 +121,16 @@ def main() -> None:
   a = ap.parse_args()
   dev = "cuda" if torch.cuda.is_available() else "cpu"
   torch.manual_seed(0)
-  X, F, T, E, TTF = load(Path(a.data), a.inputs)
+  out = Path(a.out)
+  if a.predict_only:
+    cfg = __import__("json").loads((out / "config.json").read_text())
+    sd = torch.load(out / "estimator.pt", map_location=dev)
+    net = Estimator(cfg["n_in"], sd["mu"].cpu().numpy(), sd["sd"].cpu().numpy()).to(dev)
+    net.load_state_dict(sd)
+    return predict(net, a, dev, out)
+  parts = [load(Path(d), a.inputs) for d in a.data]
+  X, F, T, TTF = (np.concatenate([p[i] for p in parts]) for i in (0, 1, 2, 4))
+  E = np.concatenate([p[3] + 1_000_000 * k for k, p in enumerate(parts)])
   idx = windows(E)
   mu, sd = X.mean(0), X.std(0) + 1e-3
   net = Estimator(X.shape[1], mu, sd).to(dev)
@@ -135,25 +163,10 @@ def main() -> None:
       opt.step()
       sched.step()
     print(f"epoch {ep} loss {float(loss):.3f} ({time.time() - t0:.0f}s)", flush=True)
-  out = Path(a.out)
   out.mkdir(parents=True, exist_ok=True)
   torch.save(net.state_dict(), out / "estimator.pt")
   (out / "config.json").write_text(json.dumps({"inputs": a.inputs, "n_in": int(X.shape[1]), "H": H}))
-  # predictions on each held-out set, saved for p1_eval.py
-  net.eval()
-  for vdir in a.val:
-    Xv, _, _, Ev, _ = load(Path(vdir), a.inputs)
-    idxv = windows(Ev)
-    preds = {"F": np.full((len(Xv), 5, 3), np.nan, np.float32), "type": np.full((len(Xv), 6), np.nan, np.float32),
-             "fall": np.full((len(Xv), 2), np.nan, np.float32)}
-    with torch.no_grad():
-      for b in range(0, len(idxv), 4096):
-        j = idxv[b:b + 4096]
-        pf, pt, pl = net(batch(Xv, j, dev))
-        preds["F"][j] = pf.cpu().numpy()
-        preds["type"][j] = torch.softmax(pt, 1).cpu().numpy()
-        preds["fall"][j] = torch.cat([torch.sigmoid(pl[:, :1]), pl[:, 1:]], 1).cpu().numpy()
-    np.savez_compressed(out / f"pred_{Path(vdir).name}.npz", **preds)
+  predict(net, a, dev, out)
   print("saved", out)
 
 
