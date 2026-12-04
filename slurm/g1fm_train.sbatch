@@ -35,13 +35,15 @@ case "$STAGE" in
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-4096}" --agent.max-iterations "${ITERS:-4000}") ;;
   1p) export CARRY_TORSO_DR=1
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-10000}") ;;
+  compliance) export CARRY_TORSO_DR=1
+      ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-3000}") ;;
   support) export CARRY_TORSO_DR=1
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-4000}") ;;
   calm) export CARRY_TORSO_DR=1
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-4000}") ;;
   pa) export CARRY_TORSO_DR=1
       ARGS+=(--env.scene.num-envs "${NUM_ENVS:-1024}" --agent.max-iterations "${ITERS:-4000}") ;;
-  *)  echo "STAGE must be 1, 1p, pa, calm or support"; exit 1 ;;
+  *)  echo "STAGE must be 1, 1p, pa, calm, support or compliance"; exit 1 ;;
 esac
 if [[ "${VIDEO:-0}" == "1" ]]; then   # periodic training videos -> <run dir>/videos/train
   ARGS+=(--video True --video-interval "${VIDEO_INTERVAL:-20000}" --video-length "${VIDEO_LENGTH:-400}")
@@ -57,6 +59,9 @@ echo "HSAFE_ROBOT=${HSAFE_ROBOT:-g1}"
 echo "stage=$STAGE CARRY_TORSO_DR=$CARRY_TORSO_DR args=${ARGS[*]}"
 if [[ "$STAGE" == "pa" ]]; then
   python "$HOME/Humanoid-Safety/scripts/train_hsafe.py" Humanoid-PersonAware-Flat-Unitree-G1 "${ARGS[@]}"
+elif [[ "$STAGE" == "compliance" ]]; then
+  echo "compliance: COMPLIANCE_STAGE=${COMPLIANCE_STAGE:-1} COMPLIANCE_FORCE=${COMPLIANCE_FORCE:-true}"
+  python "$HOME/Humanoid-Safety/scripts/train_hsafe.py" Humanoid-Compliance-Flat-Unitree-G1 "${ARGS[@]}"
 elif [[ "$STAGE" == "support" ]]; then
   echo "support-recovery: CALM_SCALE=${CALM_SCALE:-10} SUPPORT_P_SUSTAINED=${SUPPORT_P_SUSTAINED:-0.3}"
   python "$HOME/Humanoid-Safety/scripts/train_hsafe.py" Humanoid-SupportRecovery-Flat-Unitree-G1 "${ARGS[@]}"

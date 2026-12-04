@@ -29,6 +29,8 @@ def layout(task: str):
     from hsafe.train.calm import calm_env_cfg as f
   elif task == "support":
     from hsafe.train.support import support_env_cfg as f
+  elif task == "compliance":
+    from hsafe.train.compliance import compliance_env_cfg as f
   else:
     raise ValueError(task)
   cfg = f()

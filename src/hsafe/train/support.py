@@ -468,8 +468,8 @@ def _chest(env):
   return r.data.root_link_pos_w + torch.tensor([0.0, 0.0, 0.3], device=env.device)
 
 
-def objects_obs(env) -> torch.Tensor:
-  sc = env.command_manager.get_term("scenario")
+def objects_obs(env, term: str = "scenario") -> torch.Tensor:
+  sc = env.command_manager.get_term(term)
   r = env.scene["robot"]
   qy = yaw_quat(r.data.root_link_quat_w)
   chest = _chest(env)
