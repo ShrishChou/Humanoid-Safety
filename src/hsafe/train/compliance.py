@@ -189,6 +189,7 @@ class ComplianceCommand(CommandTerm):
     self.where[ids] = torch.where(hand, 1 + (torch.rand(n, device=dev) < 0.5).long(), torch.zeros(n, dtype=torch.long, device=dev))
     self.t_onset[ids] = self.timer[ids]
     self.supported[ids] = False
+    self.x_ref[ids], self.v_ref[ids], self.x_act[ids] = 0.0, 0.0, 0.0     # offsets measured from this onset
     if self.ents:
       self._place_in_path(ids, ang)
 
@@ -206,6 +207,7 @@ class ComplianceCommand(CommandTerm):
     self.t_onset[ids] = self.timer[ids]
     self.t_next[ids] = 1e9
     self.supported[ids] = False
+    self.x_ref[ids], self.v_ref[ids], self.x_act[ids] = 0.0, 0.0, 0.0
     if self.ents and f["obj"] is not None:
       self._park(ids)
       pos = self.robot.data.root_link_pos_w[ids, :2]

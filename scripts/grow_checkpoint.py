@@ -25,6 +25,10 @@ from mjlab.envs import ManagerBasedRlEnv  # noqa: E402
 
 
 def layout(task: str):
+  import os
+  if task.startswith("compliance:"):                  # e.g. compliance:2 -> COMPLIANCE_STAGE=2
+    os.environ["COMPLIANCE_STAGE"] = task.split(":")[1]
+    task = "compliance"
   if task == "calm":
     from hsafe.train.calm import calm_env_cfg as f
   elif task == "support":
