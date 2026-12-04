@@ -77,14 +77,14 @@ class Estimator(nn.Module):
     self.register_buffer("mu", torch.as_tensor(mu))
     self.register_buffer("sd", torch.as_tensor(sd))
     self.t_force, self.t_type, self.t_fall = Trunk(n_in), Trunk(n_in), Trunk(n_in)
-    self.force = nn.Linear(256, 15)
-    self.type = nn.Linear(256, 6)
-    self.fall = nn.Linear(256, 2)
+    self.head_force = nn.Linear(256, 15)
+    self.head_type = nn.Linear(256, 6)
+    self.head_fall = nn.Linear(256, 2)
 
   def forward(self, x):
     x = (x - self.mu) / self.sd
-    return (self.force(self.t_force(x)).view(-1, 5, 3) * 50.0, self.type(self.t_type(x)),
-            self.fall(self.t_fall(x)))
+    return (self.head_force(self.t_force(x)).view(-1, 5, 3) * 50.0, self.head_type(self.t_type(x)),
+            self.head_fall(self.t_fall(x)))
 
 
 def batch(X, idx, dev):

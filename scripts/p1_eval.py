@@ -78,7 +78,11 @@ def scores(eps, name: str, preds=None, offsets=None):
       sl = slice(offsets[i], offsets[i] + n)
       G = np.nan_to_num(p["F"][sl])
       F = G.sum(1)
-      s = 1.0 - np.nan_to_num(p["type"][sl][:, 0], nan=1.0)        # P(disturbance)
+      if name.endswith("#force"):
+        s = np.linalg.norm(F, axis=1)
+      else:
+        pd = 1.0 - np.nan_to_num(p["type"][sl][:, 0], nan=0.0)       # P(disturbance)
+        s = np.minimum.reduce([pd, np.r_[0, pd[:-1]], np.r_[0, 0, pd[:-2]]])   # 3 consecutive samples
     out.append({"s": s, "F": F, "G": G})
   return out
 
@@ -140,6 +144,26 @@ def force_metrics(eps, sc):
           "rmse_by_type": {k: float(np.sqrt((np.concatenate(v) ** 2).mean())) for k, v in by_type.items()}}
 
 
+def impulse_size(eps, sc):
+  """Median relative error of the estimated impulse (N s) for impulse events."""
+  err = []
+  for ep, so in zip(eps, sc):
+    if ep["meta"]["type"] != 1:
+      continue
+    ev = episode_event(ep)
+    if ev is None:
+      continue
+    _, t_on, _ = ev
+    t = ep["t"]
+    w = (t >= t_on - 0.02) & (t <= t_on + ep["meta"]["dur"] + 0.15)
+    base = (t >= t_on - 0.3) & (t < t_on - 0.05)
+    f = np.linalg.norm(so["F"], axis=1)
+    b = np.median(f[base]) if base.any() else 0.0
+    J_hat = np.clip(f[w] - b, 0, None).sum() * DT
+    err.append(abs(J_hat - ep["meta"]["impulse"]) / ep["meta"]["impulse"])
+  return {"median_rel_err": float(np.median(err)) if err else None, "n": len(err)}
+
+
 def classify_learned(eps, preds, offsets, delays=(0.05, 0.1, 0.15, 0.3)):
   res = {d: {} for d in delays}
   for i, ep in enumerate(eps):
@@ -147,14 +171,16 @@ def classify_learned(eps, preds, offsets, delays=(0.05, 0.1, 0.15, 0.3)):
     if ev is None:
       continue
     typ, t_on, _ = ev
+    k0 = int(np.searchsorted(ep["t"], t_on))
     for dl in delays:
       k = int(np.searchsorted(ep["t"], t_on + dl))
       if k >= len(ep["t"]):
         continue
-      p = preds["type"][offsets[i] + k]
-      if np.isnan(p).any():
+      P = preds["type"][offsets[i] + k0:offsets[i] + k + 1]
+      if np.isnan(P).any() or not len(P):
         continue
-      res[dl].setdefault(TYPES[typ], []).append(int(np.argmax(p)) == typ)
+      acc = P[:, 1:].sum(0)                    # belief accumulated since onset, over disturbance types
+      res[dl].setdefault(TYPES[typ], []).append(int(np.argmax(acc)) + 1 == typ)
   return {f"{int(d * 1000)}ms": {k: float(np.mean(v)) for k, v in r.items()} for d, r in res.items()}
 
 
@@ -221,13 +247,13 @@ def evaluate(data: Path, learned: list[Path]) -> dict:
   names = [f"obs:{o}" for o in eps[0]["obs_names"]] + ["kf:nom_k60"]
   report = {"episodes": len(eps), "types": {t: sum(e["meta"]["type"] == i for e in eps) for i, t in enumerate(TYPES)},
             "falls": int(sum(not np.isnan(e["fall_t"]) for e in eps)), "estimators": {}}
-  grid_obs = np.arange(10, 400, 5.0)
-  grid_p = np.linspace(0.05, 0.995, 120)
-  for nm in names + [str(p) for p in learned]:
+  grid_obs = np.r_[np.arange(10, 400, 5.0), np.arange(400, 1500, 25.0)]
+  grid_p = np.r_[np.linspace(0.05, 0.99, 60), 1 - np.logspace(-2.1, -6, 40)]
+  for nm in names + [str(p) for p in learned] + [str(p) + "#force" for p in learned]:
     is_learned = not nm.startswith(("obs:", "kf:"))
     preds = None
     if is_learned:
-      f = Path(nm) / f"pred_{data.name}.npz"
+      f = Path(nm.split("#")[0]) / f"pred_{data.name}.npz"
       if not f.exists():
         continue
       preds = np.load(f)
@@ -235,7 +261,7 @@ def evaluate(data: Path, learned: list[Path]) -> dict:
         print(f"skip {nm}: predictions cover {len(preds['F'])} rows, data has a different count", flush=True)
         continue
     sc = scores(eps, nm, preds, offsets)
-    thr, fa = pick_threshold(eps, sc, grid_p if is_learned else grid_obs)
+    thr, fa = pick_threshold(eps, sc, grid_p if (is_learned and not nm.endswith("#force")) else grid_obs)
     lat, _ = detection(eps, sc, thr)
     imp_bins = {}
     for ep, so in zip(eps, sc):
@@ -250,11 +276,11 @@ def evaluate(data: Path, learned: list[Path]) -> dict:
            "detected_frac": {TYPES[k]: float(np.mean(np.isfinite(v))) for k, v in lat.items()},
            "impulse_latency_ms_by_Ns": {k: (float(np.nanmedian(v) * 1000) if np.isfinite(v).any() else None,
                                             float(np.mean(np.isfinite(v)))) for k, v in sorted(imp_bins.items())},
-           "force": force_metrics(eps, sc)}
-    if is_learned:
+           "force": force_metrics(eps, sc), "impulse_size": impulse_size(eps, sc)}
+    if is_learned and not nm.endswith("#force"):
       rep["classification"] = classify_learned(eps, preds, offsets)
       rep["fall"] = fall_metrics(eps, preds, offsets)
-    else:
+    elif not is_learned:
       rep["classification"] = classify_rule(eps, sc, thr)
     report["estimators"][nm.split("/")[-1]] = rep
     print(nm, json.dumps({k: rep[k] for k in ("threshold", "false_alarms_per_min", "latency_ms_median")}), flush=True)

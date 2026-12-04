@@ -24,6 +24,7 @@ G1FM=${G1FM:-$HOME/G1-Force-Movement}
 cd "$G1FM"
 source .venv/bin/activate
 export MUJOCO_GL=egl
+export WARP_CACHE_PATH=${TMPDIR:-/tmp}/warp_cache_${SLURM_JOB_ID:-local}   # per-job kernel cache (shared cache races between jobs)
 
 STAGE=${STAGE:-1}
 SEED=${SEED:-0}
