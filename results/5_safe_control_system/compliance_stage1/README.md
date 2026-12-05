@@ -1,5 +1,7 @@
 # Compliance stage 1 (C1): yield to forces on open floor like a commanded spring–damper
 
+> **Correction (2026-12-05).** The compliance-trained walkers (C1, C2b, C3) do not walk. Every one pins all five limb stiffness scales at the 0.3 floor and stays roughly in place under a 0.4 m/s command (−0.14 to +0.13 m/s, checked in mjlab and in the CPU harness). So the gains reported below (fewer falls, fewer person hits) came from a soft robot standing roughly in place, not from compliant walking. The benchmark here did not detect this. The "offset error" metric mixes falling behind the task path with yielding to the push. See `results/6_safety_layer/s0/README.md`: from identical states the soft response is still the largest safety lever, but it has to be bounded in time.
+
 **Question.** When pushed, does the robot move with the force the way a commanded mass–spring–damper would (stiffness K = 0, 100, 300 N/m), without falling (robot safety) and without erratic motion (people safety)?
 
 **Setup.**

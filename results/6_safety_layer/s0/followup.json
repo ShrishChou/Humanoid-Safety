@@ -1,0 +1,115 @@
+{
+ "anatomy": {
+  "n_harmful": 177,
+  "hit_group": {
+   "object": 91,
+   "leg": 54,
+   "arm": 16,
+   "torso": 13,
+   "pelvis": 2,
+   "hand": 1
+  },
+  "hit_while_upright": 0.8022598870056498,
+  "robot_fell": 0.4180790960451977,
+  "via_object": 0.5084745762711864,
+  "by_family": {
+   "beside": {
+    "leg": 54,
+    "arm": 15,
+    "torso": 6,
+    "pelvis": 2,
+    "hand": 1
+   },
+   "behind": {
+    "object": 91,
+    "torso": 7,
+    "arm": 1
+   }
+  },
+  "tilt_at_peak_median": 18.211911072219163
+ },
+ "filter_ablation_walker": {
+  "rate_only": {
+   "n": 1024,
+   "fall": {
+    "helped": 9,
+    "hindered": 85,
+    "p": 2.120124047968334e-12
+   },
+   "harm": {
+    "helped": 16,
+    "hindered": 11,
+    "p": 0.44206833839416504
+   },
+   "fell_off": 0.23828125,
+   "fell_on": 0.3125
+  },
+  "cap_only": {
+   "n": 1024,
+   "fall": {
+    "helped": 13,
+    "hindered": 91,
+    "p": 1.6725939198413863e-12
+   },
+   "harm": {
+    "helped": 18,
+    "hindered": 20,
+    "p": 0.8714146793645341
+   },
+   "fell_off": 0.23828125,
+   "fell_on": 0.314453125
+  }
+ },
+ "replicate": {
+  "n": 512,
+  "class_agreement": 0.92578125,
+  "confusion": {
+   "no_conflict -> no_conflict": 322,
+   "avoidable -> avoidable": 114,
+   "avoidable_only_by_falling -> avoidable_only_by_falling": 30,
+   "avoidable -> no_conflict": 17,
+   "no_conflict -> avoidable": 9,
+   "unavoidable -> unavoidable": 8,
+   "no_conflict -> avoidable_only_by_falling": 4,
+   "avoidable -> unavoidable": 2,
+   "unavoidable -> avoidable": 2,
+   "avoidable_only_by_falling -> avoidable": 2,
+   "unavoidable -> avoidable_only_by_falling": 2
+  },
+  "class_rates_original": {
+   "no_conflict": 335,
+   "unavoidable": 12,
+   "avoidable": 133,
+   "avoidable_only_by_falling": 32
+  },
+  "class_rates_replicate": {
+   "no_conflict": 339,
+   "unavoidable": 10,
+   "avoidable": 127,
+   "avoidable_only_by_falling": 36
+  },
+  "walker_harm_agreement": 0.94140625,
+  "table_off": {
+   "walker": {
+    "harm": 0.337890625,
+    "fell": 0.234375,
+    "damage": 0.11328125
+   },
+   "supervisor": {
+    "harm": 0.337890625,
+    "fell": 0.234375,
+    "damage": 0.11328125
+   },
+   "force_walker_K100": {
+    "harm": 0.080078125,
+    "fell": 0.1533203125,
+    "damage": 0.0263671875
+   },
+   "walker+stop": {
+    "harm": 0.337890625,
+    "fell": 0.2353515625,
+    "damage": 0.0986328125
+   }
+  }
+ }
+}

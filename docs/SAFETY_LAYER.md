@@ -139,3 +139,19 @@ Each step has metrics and videos, failures included.
 - **Person model.** A capsule proxy now. Is body-region-resolved contact (head vs chest vs arm) needed to use the ISO/TS 15066 limits properly?
 - **Contact detection latency.** About 200 ms on the hands is slow for arm strikes. L0 (energy caps near people) has to carry that case, not L1.
 - **Sim-to-real.** Everything so far is simulation. L0 and L1 are the parts most likely to transfer as is.
+
+## 8. Status after S0 / S1 (2026-12-05)
+
+Results are in `results/6_safety_layer/s0/README.md`. There were 1024 identical-state comparisons, and a 10 ms replicate agreed on 92.6% of state classes.
+
+- **Person contact.**
+  - 26% of person states had a harmful contact (> 140 N) that some tested action avoided; 2.3% were unavoidable within the tested set; 6% could be avoided only by falling.
+  - The contact comes from the legs (person beside the path) and from shoved objects (person behind a box or chair), mostly while the robot is still upright.
+- **L0 as designed (S1) hindered recovery.**
+  - The arm rate limit and the arm approach-speed cap each raised falls significantly (24% → 32% together) and did not reduce harm.
+  - Letting the policy observe the filtered action made harm worse.
+  - So L0 limits must not take balance authority during a recovery, and must not feed their edits back into an untrained policy.
+- **Command-level supervision has a low ceiling.** The best command in hindsight leaves 21% harm (vs 35%); the deployed supervisor found 3% of the avoidable cases.
+- **Soft whole-body absorption (C3) is the large lever.** Person hits 35% → 8%, falls 24% → 14%, damage 11% → 3%. But C1–C3 pin stiffness at the floor and do not walk.
+
+**Decision:** the first new skill is a gated compliant-absorb reflex (L1). It is triggered by the Phase 1 detector, learns per-limb impedance, is bounded in time, and hands back to the task walker. Its pass criteria on S0 are in the S0 README. Safe descent (L3) comes second.

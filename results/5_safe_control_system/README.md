@@ -22,3 +22,5 @@ The plan is in `docs/SAFE_CONTROL_SYSTEM.md`. Phases 2 and 3 framed the problem 
 | C3/C4 | `compliance_stage3/` | With movable objects (box, caster chair) and a person behind them: leans only on what can carry the load and never pushes into the person. C4 does the same with the Phase 1 force estimate in place of the true force. |
 
 Every phase has a `videos/` folder.
+
+> **Correction (2026-12-05).** The compliance-trained walkers (C1, C2b, C3) do not walk. Every one pins all five limb stiffness scales at the 0.3 floor and stays roughly in place under a 0.4 m/s command (−0.14 to +0.13 m/s, checked in mjlab and in the CPU harness). So the gains reported below (fewer falls, fewer person hits) came from a soft robot standing roughly in place, not from compliant walking. The benchmark here did not detect this. The "offset error" metric mixes falling behind the task path with yielding to the push. See `results/6_safety_layer/s0/README.md`: from identical states the soft response is still the largest safety lever, but it has to be bounded in time.

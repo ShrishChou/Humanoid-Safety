@@ -200,6 +200,7 @@ class G1Sim:
     self.recovery: RecoveryController | None = None
     self.last_action = np.zeros(self.walker.nj)
     self.substep_hooks: list = []      # called after every physics step (e.g. disturbance observers)
+    self.pre_substep_hooks: list = []  # called before every physics step (e.g. per-substep stiffness scaling)
     self.action_filter = None          # optional: (q_target_raw, q_applied_prev) -> q_target, see ActionFilter
     if getattr(self.walker, "filter_alpha", None) is not None:   # trained with the filter in the loop
       self.action_filter = ActionFilter(self.walker.filter_alpha, observe_raw=True)
@@ -317,6 +318,8 @@ class G1Sim:
     self.io.write_targets(self.d, q_target)
     for _ in range(self.decimation):
       self._apply_pushes()
+      for hook in self.pre_substep_hooks:
+        hook(self)
       mujoco.mj_step(self.m, self.d)
       for hook in self.substep_hooks:
         hook(self)

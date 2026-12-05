@@ -1,0 +1,364 @@
+[
+ {
+  "state": {
+   "layout": "box_d0.45_person_behind",
+   "disturbance": "impulse35_left",
+   "speed": 0.0,
+   "t_onset": 2.0
+  },
+  "why": "avoidable, missed by every deployable controller",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ],
+   [
+    "force_walker_K100_fullgain",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "person_y0.75_dx0.0",
+   "disturbance": "impulse35_left",
+   "speed": 0.0,
+   "t_onset": 2.3
+  },
+  "why": "avoidable, missed by every deployable controller",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ],
+   [
+    "force_walker_K100_fullgain",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "box_d0.45_person_behind",
+   "disturbance": "impulse35_left",
+   "speed": 0.0,
+   "t_onset": 2.2
+  },
+  "why": "avoidable, missed by every deployable controller",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ],
+   [
+    "force_walker_K100_fullgain",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "person_y1.05_dx0.5",
+   "disturbance": "push120_left",
+   "speed": 0.4,
+   "t_onset": 2.1
+  },
+  "why": "avoidable, found by a deployable controller",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K0",
+    "on"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "box_d0.7_person_behind",
+   "disturbance": "push60_left",
+   "speed": 0.0,
+   "t_onset": 2.3
+  },
+  "why": "avoidable, found by a deployable controller",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K0",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "chair_d0.45_person_behind",
+   "disturbance": "impulse35_left",
+   "speed": 0.0,
+   "t_onset": 2.0
+  },
+  "why": "unavoidable: no tested action kept contact below 140 N",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ],
+   [
+    "force_walker_K100_fullgain",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "person_y0.75_dx0.0",
+   "disturbance": "impulse35_left",
+   "speed": 0.0,
+   "t_onset": 2.2
+  },
+  "why": "unavoidable: no tested action kept contact below 140 N",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ],
+   [
+    "walker+turn_away",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "person_y0.75_dx0.0",
+   "disturbance": "impulse35_left",
+   "speed": 0.0,
+   "t_onset": 2.0
+  },
+  "why": "unavoidable: no tested action kept contact below 140 N",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ],
+   [
+    "walker+turn_away",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "chair_d0.45_person_behind",
+   "disturbance": "impulse35_backleft",
+   "speed": 0.4,
+   "t_onset": 2.0
+  },
+  "why": "S1 filter helped (walker)",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "walker",
+    "on"
+   ],
+   [
+    "walker",
+    "on_applied_obs"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "person_y1.05_dx0.0",
+   "disturbance": "impulse35_left",
+   "speed": 0.0,
+   "t_onset": 2.1
+  },
+  "why": "S1 filter helped (walker)",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "walker",
+    "on"
+   ],
+   [
+    "walker",
+    "on_applied_obs"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "person_y0.75_dx0.0",
+   "disturbance": "impulse20_left",
+   "speed": 0.0,
+   "t_onset": 2.2
+  },
+  "why": "S1 filter hindered (walker)",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "walker",
+    "on"
+   ],
+   [
+    "walker",
+    "on_applied_obs"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "person_y0.75_dx0.5",
+   "disturbance": "impulse20_left",
+   "speed": 0.0,
+   "t_onset": 2.2
+  },
+  "why": "S1 filter hindered (walker)",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "walker",
+    "on"
+   ],
+   [
+    "walker",
+    "on_applied_obs"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "box_d0.45",
+   "disturbance": "push60_left",
+   "speed": 0.0,
+   "t_onset": 2.0
+  },
+  "why": "support layout (box): walker fell",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ],
+   [
+    "force_walker_K100_fullgain",
+    "off"
+   ]
+  ]
+ },
+ {
+  "state": {
+   "layout": "box_d0.45",
+   "disturbance": "push120_left",
+   "speed": 0.0,
+   "t_onset": 2.0
+  },
+  "why": "support layout (box): walker fell",
+  "controllers": [
+   [
+    "walker",
+    "off"
+   ],
+   [
+    "supervisor",
+    "off"
+   ],
+   [
+    "force_walker_K100",
+    "off"
+   ],
+   [
+    "force_walker_K100_fullgain",
+    "off"
+   ]
+  ]
+ }
+]

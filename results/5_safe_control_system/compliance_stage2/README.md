@@ -1,5 +1,7 @@
 # Compliance stage 2 (C2): a wall or desk in the yield path
 
+> **Correction (2026-12-05).** The compliance-trained walkers (C1, C2b, C3) do not walk. Every one pins all five limb stiffness scales at the 0.3 floor and stays roughly in place under a 0.4 m/s command (−0.14 to +0.13 m/s, checked in mjlab and in the CPU harness). So the gains reported below (fewer falls, fewer person hits) came from a soft robot standing roughly in place, not from compliant walking. The benchmark here did not detect this. The "offset error" metric mixes falling behind the task path with yielding to the push. See `results/6_safety_layer/s0/README.md`: from identical states the soft response is still the largest safety lever, but it has to be bounded in time.
+
 **Question.** When the robot is pushed toward a wall or a desk, does it lean into it softly with its hands or forearms and settle, instead of stepping wildly, falling, or shoving the desk?
 
 **Setup.**
