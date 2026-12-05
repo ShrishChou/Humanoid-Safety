@@ -39,7 +39,7 @@ from mjlab.managers.termination_manager import TerminationTermCfg
 from mjlab.sensor import ContactMatch, ContactSensorCfg
 from mjlab.utils.lab_api.math import quat_apply_inverse, yaw_quat
 
-from hsafe.train.person_aware import person_spec
+from hsafe.train.person_aware import person_spec as _rigid_person_spec
 from hsafe.train.support import (HALF, IMPACT_W, MU, OBJ, PARK, SPECS, TOP, LimbStiffnessActionCfg,
                                  StiffJointPositionActionCfg, _finite)
 
@@ -311,18 +311,23 @@ class ComplianceCommand(CommandTerm):
     self.v_ref = torch.where(self.supported[:, None], torch.zeros_like(self.v_ref), self.v_ref + acc * dt)
     self.v_ref = torch.clamp(self.v_ref, -0.8, 0.8)
     self.x_ref = self.x_ref + self.v_ref * dt
-    # actual offset from the task path
+    # braced on a support while the force lasts (+1 s): the task pauses (hold the brace, do not keep
+    # walking into the object); it resumes once the force has gone. Without this (C2b) the walker was
+    # commanded, and rewarded, to keep walking at v_task while leaning on a desk, and dragged/tipped it.
+    self.hold = self.supported & (u >= 0) & (u < self.dur + 1.0)
+    v_task = torch.where(self.hold, torch.zeros_like(self.v_task), self.v_task)
+    # actual offset from the (paused-while-braced) task path
     qy = yaw_quat(self.robot.data.root_link_quat_w)
     v_w = self.robot.data.root_link_lin_vel_w[:, :2]
     yaw = _yaw(self.robot.data.root_link_quat_w)
-    v_task_w = torch.stack([torch.cos(yaw), torch.sin(yaw)], 1) * self.v_task[:, None]
+    v_task_w = torch.stack([torch.cos(yaw), torch.sin(yaw)], 1) * v_task[:, None]
     self.x_act = self.x_act + (v_w - v_task_w) * dt
     if self.ents:
       self.supported = self.supported | (_object_contact(self._env) & (u >= 0) & (u < self.dur + 1.0))
     # compliant command for the walker (robot yaw frame)
     v_ref_b = quat_apply_inverse(qy, torch.cat([self.v_ref, torch.zeros_like(self.v_ref[:, :1])], 1))[:, :2]
     tw = self._env.command_manager.get_term("twist")
-    tw.vel_command_b[:, 0] = self.v_task + v_ref_b[:, 0]
+    tw.vel_command_b[:, 0] = v_task + v_ref_b[:, 0]
     tw.vel_command_b[:, 1] = v_ref_b[:, 1]
     tw.vel_command_b[:, 2] = 0.0
     h = self.robot.data.root_link_pos_w[:, 2]
@@ -454,6 +459,18 @@ def term_damage(env):
 
 def term_down_long(env):
   return env.command_manager.get_term("compliance").down_time > 1.5
+
+
+def person_spec():
+  """The person proxy (a mocap capsule) with soft contact. A person is not rigid, and a box or
+  caster chair squeezed between the robot and an infinitely stiff, immovable body drives the
+  solver to NaN (C3 first attempt: NaN was the main episode end in stage 3, absent in stage 2).
+  solref time constant 0.04 s = 8 sim steps (default 0.02 s)."""
+  s = _rigid_person_spec()
+  g = s.geom("person")
+  g.solref = [float(os.environ.get("PERSON_SOLREF", "0.04")), 1.0]
+  g.priority = 3                                     # its solref wins over the other geom's
+  return s
 
 
 # ----------------------------------------------------------------------------------------- env cfg
