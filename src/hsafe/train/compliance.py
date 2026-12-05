@@ -149,9 +149,17 @@ class ComplianceCommand(CommandTerm):
       self.K[env_ids], self.D[env_ids], self.v_task[env_ids] = f["K"][env_ids], f["D"][env_ids], f["v_task"][env_ids]
       self.t_next[env_ids] = f["onset"]
 
+  def _robot_xy(self, ids):
+    """Robot xy, with a non-finite pose (blown-up step) replaced by the env origin."""
+    pos = self.robot.data.root_link_pos_w[ids, :2]
+    return torch.where(torch.isfinite(pos), pos, self._env.scene.env_origins[ids, :2])
+
   def _park(self, ids):
     n, dev = len(ids), self.device
-    base = self.robot.data.root_link_pos_w[ids, :2] + PARK
+    # relative to the env origin, never the robot: at reset the robot pose can still be the NaN of a
+    # blown-up step, which used to write NaN poses into every object and the person and re-poison
+    # the env on every reset (C3: a few envs stuck in 1-step NaN episodes, mean length ~150)
+    base = self._env.scene.env_origins[ids, :2] + PARK
     for k, name in enumerate(OBJ):
       p3 = torch.cat([base + 3 * k, torch.full((n, 1), 0.002, device=dev)], 1)
       quat = torch.zeros(n, 4, device=dev)
@@ -210,12 +218,12 @@ class ComplianceCommand(CommandTerm):
     self.x_ref[ids], self.v_ref[ids], self.x_act[ids] = 0.0, 0.0, 0.0
     if self.ents and f["obj"] is not None:
       self._park(ids)
-      pos = self.robot.data.root_link_pos_w[ids, :2]
+      pos = self._robot_xy(ids)
       for k, name in enumerate(OBJ):
         use = f["obj"][ids] == k
         self.present[ids, k] = use
         c = pos + torch.stack([torch.cos(ang), torch.sin(ang)], 1) * (f["dist"][ids] + HALF[name][0])[:, None]
-        c = torch.where(use[:, None], c, pos + PARK + 3 * k)
+        c = torch.where(use[:, None], c, self._env.scene.env_origins[ids, :2] + PARK + 3 * k)
         oy = ang + math.pi
         quat = torch.stack([torch.cos(oy / 2), torch.zeros_like(oy), torch.zeros_like(oy), torch.sin(oy / 2)], 1)
         p3 = torch.cat([c, torch.full((n, 1), 0.002, device=dev)], 1)
@@ -229,7 +237,7 @@ class ComplianceCommand(CommandTerm):
       if self.person is not None and f["person"] is not None:
         self.person_on[ids] = f["person"][ids] & (f["obj"][ids] >= 2)
         behind = pos + torch.stack([torch.cos(ang), torch.sin(ang)], 1) * (f["dist"][ids] + 2 * 0.33 + 0.45)[:, None]
-        pp = torch.where(self.person_on[ids][:, None], behind, pos + PARK + 20)
+        pp = torch.where(self.person_on[ids][:, None], behind, self._env.scene.env_origins[ids, :2] + PARK + 20)
         pose = torch.zeros(n, 7, device=dev)
         pose[:, :2], pose[:, 3] = pp, 1.0
         self.person.write_mocap_pose_to_sim(pose, env_ids=ids)
@@ -241,13 +249,13 @@ class ComplianceCommand(CommandTerm):
     on = torch.rand(n, device=dev) < self.cfg.p_object
     choices = [0, 1] if self.cfg.stage == 2 else [0, 1, 2, 3]
     pick = torch.tensor(choices, device=dev)[torch.randint(len(choices), (n,), device=dev)]
-    pos = self.robot.data.root_link_pos_w[ids, :2]
+    pos = self._robot_xy(ids)
     d = torch.empty(n, device=dev).uniform_(0.35, 1.0)
     for k, name in enumerate(OBJ):
       use = on & (pick == k)
       self.present[ids, k] = use
       c = pos + torch.stack([torch.cos(ang), torch.sin(ang)], 1) * (d + HALF[name][0])[:, None]
-      c = torch.where(use[:, None], c, pos + PARK + 3 * k)
+      c = torch.where(use[:, None], c, self._env.scene.env_origins[ids, :2] + PARK + 3 * k)
       oy = ang + math.pi
       quat = torch.stack([torch.cos(oy / 2), torch.zeros_like(oy), torch.zeros_like(oy), torch.sin(oy / 2)], 1)
       p3 = torch.cat([c, torch.full((n, 1), 0.002, device=dev)], 1)
@@ -262,7 +270,7 @@ class ComplianceCommand(CommandTerm):
       movable = self.present[ids, 2] | self.present[ids, 3]
       self.person_on[ids] = movable & (torch.rand(n, device=dev) < self.cfg.p_person / 0.5)
       behind = pos + torch.stack([torch.cos(ang), torch.sin(ang)], 1) * (d + 2 * 0.33 + 0.45)[:, None]
-      pp = torch.where(self.person_on[ids][:, None], behind, pos + PARK + 20)
+      pp = torch.where(self.person_on[ids][:, None], behind, self._env.scene.env_origins[ids, :2] + PARK + 20)
       pose = torch.zeros(n, 7, device=dev)
       pose[:, :2], pose[:, 3] = pp, 1.0
       self.person.write_mocap_pose_to_sim(pose, env_ids=ids)
