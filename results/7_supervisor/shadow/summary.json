@@ -1,0 +1,3182 @@
+{
+ "sigma_source": "dex3 clean calibration split (60 episodes)",
+ "controllers": {
+  "dex3": {
+   "clean_hours": 1.449749999999917,
+   "n_clean": 180,
+   "n_clean_excluded_failed": 0,
+   "excluded": [],
+   "n_disturbed": 64,
+   "n_disturbed_excluded_fell_before_onset": 0,
+   "curves": {
+    "observer": [
+     {
+      "threshold": 20,
+      "false_alerts": 100,
+      "per_hour": 68.97740989826227,
+      "ci95": [
+       56.1227737547355,
+       83.89501210031615
+      ],
+      "detect_100ms": 0.46875,
+      "detect_200ms": 0.78125,
+      "detect_500ms": 0.9375,
+      "latency_median_ms": 104.99999999999775,
+      "latency_p90_ms": 214.99999999999542,
+      "alert_in_2s_before_onset": 0.09375,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.875,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 24.999999999999467
+       },
+       "push60": {
+        "within_200ms": 0.3125,
+        "median_ms": 214.99999999999542
+       },
+       "push120": {
+        "within_200ms": 0.9375,
+        "median_ms": 144.9999999999969
+       }
+      }
+     },
+     {
+      "threshold": 25,
+      "false_alerts": 23,
+      "per_hour": 15.86480427660032,
+      "ci95": [
+       10.05692501261977,
+       23.804995961258843
+      ],
+      "detect_100ms": 0.5,
+      "detect_200ms": 0.765625,
+      "detect_500ms": 1.0,
+      "latency_median_ms": 89.99999999999808,
+      "latency_p90_ms": 234.999999999995,
+      "alert_in_2s_before_onset": 0.015625,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 24.999999999999467
+       },
+       "push60": {
+        "within_200ms": 0.125,
+        "median_ms": 224.9999999999952
+       },
+       "push120": {
+        "within_200ms": 0.9375,
+        "median_ms": 174.99999999999628
+       }
+      }
+     },
+     {
+      "threshold": 30,
+      "false_alerts": 6,
+      "per_hour": 4.138644593895736,
+      "ci95": [
+       1.5188096247566663,
+       9.008086927069794
+      ],
+      "detect_100ms": 0.5,
+      "detect_200ms": 0.703125,
+      "detect_500ms": 1.0,
+      "latency_median_ms": 94.99999999999798,
+      "latency_p90_ms": 251.99999999999469,
+      "alert_in_2s_before_onset": 0.015625,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 239.99999999999488
+       },
+       "push120": {
+        "within_200ms": 0.8125,
+        "median_ms": 184.99999999999605
+       }
+      }
+     },
+     {
+      "threshold": 35,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.4375,
+      "detect_200ms": 0.59375,
+      "detect_500ms": 0.96875,
+      "latency_median_ms": 154.9999999999967,
+      "latency_p90_ms": 264.9999999999944,
+      "alert_in_2s_before_onset": 0.015625,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.875,
+        "median_ms": 49.999999999998934
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 264.9999999999944
+       },
+       "push120": {
+        "within_200ms": 0.5,
+        "median_ms": 199.99999999999574
+       }
+      }
+     },
+     {
+      "threshold": 45,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.421875,
+      "detect_200ms": 0.5,
+      "detect_500ms": 0.9375,
+      "latency_median_ms": 194.99999999999585,
+      "latency_p90_ms": 326.99999999999307,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.75,
+        "median_ms": 54.99999999999883
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 314.9999999999933
+       },
+       "push120": {
+        "within_200ms": 0.25,
+        "median_ms": 214.99999999999542
+       }
+      }
+     },
+     {
+      "threshold": 55,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.375,
+      "detect_200ms": 0.40625,
+      "detect_500ms": 0.859375,
+      "latency_median_ms": 214.99999999999542,
+      "latency_p90_ms": 464.9999999999901,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.6875,
+        "median_ms": 74.99999999999841
+       },
+       "impulse35": {
+        "within_200ms": 0.9375,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 434.99999999999073
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 234.999999999995
+       }
+      }
+     },
+     {
+      "threshold": 70,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.296875,
+      "detect_200ms": 0.359375,
+      "detect_500ms": 0.640625,
+      "latency_median_ms": 114.99999999999756,
+      "latency_p90_ms": 336.99999999999284,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.625,
+        "median_ms": 79.9999999999983
+       },
+       "impulse35": {
+        "within_200ms": 0.8125,
+        "median_ms": 64.99999999999861
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1349.9999999999711
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 264.9999999999944
+       }
+      }
+     },
+     {
+      "threshold": 90,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.21875,
+      "detect_200ms": 0.3125,
+      "detect_500ms": 0.59375,
+      "latency_median_ms": 199.99999999999574,
+      "latency_p90_ms": 358.9999999999924,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.5,
+        "median_ms": 89.99999999999808
+       },
+       "impulse35": {
+        "within_200ms": 0.75,
+        "median_ms": 74.99999999999841
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1974.999999999958
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 309.9999999999934
+       }
+      }
+     },
+     {
+      "threshold": 120,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.140625,
+      "detect_200ms": 0.21875,
+      "detect_500ms": 0.234375,
+      "latency_median_ms": 854.9999999999818,
+      "latency_p90_ms": 1788.999999999962,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.25,
+        "median_ms": 104.99999999999775
+       },
+       "impulse35": {
+        "within_200ms": 0.625,
+        "median_ms": 84.99999999999818
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1984.9999999999577
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1294.9999999999725
+       }
+      }
+     },
+     {
+      "threshold": 160,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.078125,
+      "detect_200ms": 0.125,
+      "detect_500ms": 0.125,
+      "latency_median_ms": 1304.9999999999723,
+      "latency_p90_ms": 1880.0000000000177,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.5,
+        "median_ms": 89.99999999999808
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 2229.9999999999523
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1389.9999999999757
+       }
+      }
+     }
+    ],
+    "cv": [
+     {
+      "threshold": 2,
+      "false_alerts": 900,
+      "per_hour": 620.7966890843604,
+      "ci95": [
+       580.8959396403214,
+       662.7162795349134
+      ],
+      "detect_100ms": 0.21875,
+      "detect_200ms": 0.40625,
+      "detect_500ms": 0.84375,
+      "latency_median_ms": 319.9999999999932,
+      "latency_p90_ms": 599.9999999999873,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.625,
+        "median_ms": 159.9999999999966
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 99.99999999999787
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 579.9999999999876
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 419.999999999991
+       }
+      }
+     },
+     {
+      "threshold": 3,
+      "false_alerts": 378,
+      "per_hour": 260.73460941543135,
+      "ci95": [
+       235.1093344353622,
+       288.39080620963864
+      ],
+      "detect_100ms": 0.015625,
+      "detect_200ms": 0.109375,
+      "detect_500ms": 0.4375,
+      "latency_median_ms": 489.99999999998954,
+      "latency_p90_ms": 893.999999999981,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0625,
+        "median_ms": 359.9999999999923
+       },
+       "impulse35": {
+        "within_200ms": 0.375,
+        "median_ms": 239.99999999999488
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 809.9999999999827
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 559.9999999999881
+       }
+      }
+     },
+     {
+      "threshold": 4,
+      "false_alerts": 150,
+      "per_hour": 103.4661148473934,
+      "ci95": [
+       87.5710717718587,
+       121.4120821500842
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.03125,
+      "detect_500ms": 0.296875,
+      "latency_median_ms": 599.9999999999873,
+      "latency_p90_ms": 1161.9999999999754,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 379.9999999999919
+       },
+       "impulse35": {
+        "within_200ms": 0.125,
+        "median_ms": 319.9999999999932
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 999.9999999999786
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 599.9999999999873
+       }
+      }
+     },
+     {
+      "threshold": 5,
+      "false_alerts": 8,
+      "per_hour": 5.518192791860981,
+      "ci95": [
+       2.382363977753888,
+       10.873039641451433
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.109375,
+      "latency_median_ms": 789.9999999999832,
+      "latency_p90_ms": 1519.9999999999677,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 379.9999999999919
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 319.9999999999932
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1359.9999999999843
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 699.9999999999851
+       }
+      }
+     },
+     {
+      "threshold": 6,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.046875,
+      "latency_median_ms": 919.9999999999804,
+      "latency_p90_ms": 1633.9999999999652,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 319.9999999999932
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1539.9999999999673
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 789.9999999999832
+       }
+      }
+     },
+     {
+      "threshold": 8,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.046875,
+      "latency_median_ms": 899.9999999999808,
+      "latency_p90_ms": 1828.000000000062,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 379.9999999999919
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1730.0000000000462
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 899.9999999999808
+       }
+      }
+     },
+     {
+      "threshold": 10,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.015625,
+      "latency_median_ms": 1219.999999999974,
+      "latency_p90_ms": 1700.0000000000375,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 419.999999999991
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1730.0000000000462
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1029.999999999978
+       }
+      }
+     },
+     {
+      "threshold": 14,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1279.999999999976,
+      "latency_p90_ms": 1830.0000000000252,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1899.9999999999595
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1219.999999999974
+       }
+      }
+     },
+     {
+      "threshold": 20,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1490.0000000000045,
+      "latency_p90_ms": 2208.0000000000546,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 2459.9999999999477
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1439.9999999999866
+       }
+      }
+     },
+     {
+      "threshold": 30,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       2.5444935017169485
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1600.0000000000218,
+      "latency_p90_ms": 2560.000000000172,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1600.0000000000218
+       }
+      }
+     }
+    ]
+   },
+   "at_budget_observer": {
+    "threshold": 35,
+    "false_alerts": 0,
+    "per_hour": 0.0,
+    "ci95": [
+     0.0,
+     2.5444935017169485
+    ],
+    "detect_100ms": 0.4375,
+    "detect_200ms": 0.59375,
+    "detect_500ms": 0.96875,
+    "latency_median_ms": 154.9999999999967,
+    "latency_p90_ms": 264.9999999999944,
+    "alert_in_2s_before_onset": 0.015625,
+    "by_disturbance": {
+     "impulse20": {
+      "within_200ms": 0.875,
+      "median_ms": 49.999999999998934
+     },
+     "impulse35": {
+      "within_200ms": 1.0,
+      "median_ms": 34.999999999999254
+     },
+     "push60": {
+      "within_200ms": 0.0,
+      "median_ms": 264.9999999999944
+     },
+     "push120": {
+      "within_200ms": 0.5,
+      "median_ms": 199.99999999999574
+     }
+    }
+   },
+   "at_budget_cv": {
+    "threshold": 6,
+    "false_alerts": 0,
+    "per_hour": 0.0,
+    "ci95": [
+     0.0,
+     2.5444935017169485
+    ],
+    "detect_100ms": 0.0,
+    "detect_200ms": 0.0,
+    "detect_500ms": 0.046875,
+    "latency_median_ms": 919.9999999999804,
+    "latency_p90_ms": 1633.9999999999652,
+    "alert_in_2s_before_onset": 0.0,
+    "by_disturbance": {
+     "impulse20": {
+      "within_200ms": 0.0,
+      "median_ms": NaN
+     },
+     "impulse35": {
+      "within_200ms": 0.0,
+      "median_ms": 319.9999999999932
+     },
+     "push60": {
+      "within_200ms": 0.0,
+      "median_ms": 1539.9999999999673
+     },
+     "push120": {
+      "within_200ms": 0.0,
+      "median_ms": 789.9999999999832
+     }
+    }
+   }
+  },
+  "sumo": {
+   "clean_hours": 1.9329999999998848,
+   "n_clean": 240,
+   "n_clean_excluded_failed": 0,
+   "excluded": [],
+   "n_disturbed": 64,
+   "n_disturbed_excluded_fell_before_onset": 0,
+   "curves": {
+    "observer": [
+     {
+      "threshold": 20,
+      "false_alerts": 15,
+      "per_hour": 7.759958613554524,
+      "ci95": [
+       4.343189929013873,
+       12.79887163553405
+      ],
+      "detect_100ms": 0.40625,
+      "detect_200ms": 0.546875,
+      "detect_500ms": 0.953125,
+      "latency_median_ms": 184.99999999999605,
+      "latency_p90_ms": 304.9999999999935,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.875,
+        "median_ms": 44.99999999999904
+       },
+       "impulse35": {
+        "within_200ms": 0.8125,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 284.9999999999939
+       },
+       "push120": {
+        "within_200ms": 0.5,
+        "median_ms": 199.99999999999574
+       }
+      }
+     },
+     {
+      "threshold": 25,
+      "false_alerts": 3,
+      "per_hour": 1.5519917227109048,
+      "ci95": [
+       0.32005800460198564,
+       4.535578411662104
+      ],
+      "detect_100ms": 0.40625,
+      "detect_200ms": 0.5,
+      "detect_500ms": 0.953125,
+      "latency_median_ms": 194.99999999999585,
+      "latency_p90_ms": 314.9999999999933,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.875,
+        "median_ms": 44.99999999999904
+       },
+       "impulse35": {
+        "within_200ms": 0.8125,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 294.9999999999937
+       },
+       "push120": {
+        "within_200ms": 0.3125,
+        "median_ms": 209.9999999999955
+       }
+      }
+     },
+     {
+      "threshold": 30,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.40625,
+      "detect_200ms": 0.453125,
+      "detect_500ms": 0.953125,
+      "latency_median_ms": 204.99999999999562,
+      "latency_p90_ms": 324.99999999999307,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.875,
+        "median_ms": 44.99999999999904
+       },
+       "impulse35": {
+        "within_200ms": 0.8125,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 304.9999999999935
+       },
+       "push120": {
+        "within_200ms": 0.125,
+        "median_ms": 219.9999999999953
+       }
+      }
+     },
+     {
+      "threshold": 35,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.390625,
+      "detect_200ms": 0.421875,
+      "detect_500ms": 0.953125,
+      "latency_median_ms": 224.9999999999952,
+      "latency_p90_ms": 354.99999999999244,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.8125,
+        "median_ms": 44.99999999999904
+       },
+       "impulse35": {
+        "within_200ms": 0.8125,
+        "median_ms": 49.999999999998934
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 339.9999999999927
+       },
+       "push120": {
+        "within_200ms": 0.0625,
+        "median_ms": 229.9999999999951
+       }
+      }
+     },
+     {
+      "threshold": 45,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.359375,
+      "detect_200ms": 0.390625,
+      "detect_500ms": 0.890625,
+      "latency_median_ms": 234.999999999995,
+      "latency_p90_ms": 435.99999999999073,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.75,
+        "median_ms": 54.99999999999883
+       },
+       "impulse35": {
+        "within_200ms": 0.8125,
+        "median_ms": 44.99999999999904
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 399.9999999999915
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 244.99999999999477
+       }
+      }
+     },
+     {
+      "threshold": 55,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.34375,
+      "detect_200ms": 0.375,
+      "detect_500ms": 0.6875,
+      "latency_median_ms": 249.99999999999466,
+      "latency_p90_ms": 716.9999999999853,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.6875,
+        "median_ms": 64.99999999999861
+       },
+       "impulse35": {
+        "within_200ms": 0.8125,
+        "median_ms": 44.99999999999904
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 589.9999999999874
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 264.9999999999944
+       }
+      }
+     },
+     {
+      "threshold": 70,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.28125,
+      "detect_200ms": 0.3125,
+      "detect_500ms": 0.546875,
+      "latency_median_ms": 359.9999999999923,
+      "latency_p90_ms": 1354.9999999999764,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.625,
+        "median_ms": 74.99999999999841
+       },
+       "impulse35": {
+        "within_200ms": 0.625,
+        "median_ms": 69.99999999999851
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1024.9999999999782
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 359.9999999999923
+       }
+      }
+     },
+     {
+      "threshold": 90,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.25,
+      "detect_200ms": 0.296875,
+      "detect_500ms": 0.484375,
+      "latency_median_ms": 434.99999999999073,
+      "latency_p90_ms": 1402.99999999997,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.625,
+        "median_ms": 84.99999999999818
+       },
+       "impulse35": {
+        "within_200ms": 0.5625,
+        "median_ms": 84.99999999999818
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1344.999999999982
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 424.99999999999096
+       }
+      }
+     },
+     {
+      "threshold": 120,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.09375,
+      "detect_200ms": 0.15625,
+      "detect_500ms": 0.265625,
+      "latency_median_ms": 854.9999999999818,
+      "latency_p90_ms": 1559.9999999999668,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.1875,
+        "median_ms": 104.99999999999775
+       },
+       "impulse35": {
+        "within_200ms": 0.4375,
+        "median_ms": 104.99999999999775
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1499.999999999968
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 514.999999999989
+       }
+      }
+     },
+     {
+      "threshold": 160,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.046875,
+      "detect_200ms": 0.046875,
+      "detect_500ms": 0.046875,
+      "latency_median_ms": 1184.9999999999748,
+      "latency_p90_ms": 1714.9999999999634,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.1875,
+        "median_ms": 924.9999999999803
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1589.9999999999661
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 904.9999999999807
+       }
+      }
+     }
+    ],
+    "cv": [
+     {
+      "threshold": 2,
+      "false_alerts": 525,
+      "per_hour": 271.59855147440834,
+      "ci95": [
+       248.85985965386396,
+       295.8565413943366
+      ],
+      "detect_100ms": 0.15625,
+      "detect_200ms": 0.328125,
+      "detect_500ms": 0.703125,
+      "latency_median_ms": 359.9999999999923,
+      "latency_p90_ms": 639.9999999999864,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.5,
+        "median_ms": 219.9999999999953
+       },
+       "impulse35": {
+        "within_200ms": 0.8125,
+        "median_ms": 99.99999999999787
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 579.9999999999876
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 439.9999999999906
+       }
+      }
+     },
+     {
+      "threshold": 3,
+      "false_alerts": 5,
+      "per_hour": 2.586652871184841,
+      "ci95": [
+       0.8398791464658651,
+       6.0363849349836345
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.125,
+      "detect_500ms": 0.5,
+      "latency_median_ms": 489.99999999998954,
+      "latency_p90_ms": 761.9999999999839,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 419.999999999991
+       },
+       "impulse35": {
+        "within_200ms": 0.5,
+        "median_ms": 229.9999999999951
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 689.9999999999853
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 519.9999999999889
+       }
+      }
+     },
+     {
+      "threshold": 4,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0625,
+      "detect_500ms": 0.359375,
+      "latency_median_ms": 549.9999999999883,
+      "latency_p90_ms": 899.9999999999808,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 429.99999999999085
+       },
+       "impulse35": {
+        "within_200ms": 0.25,
+        "median_ms": 289.9999999999938
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 889.999999999981
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 549.9999999999883
+       }
+      }
+     },
+     {
+      "threshold": 5,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.015625,
+      "detect_500ms": 0.234375,
+      "latency_median_ms": 619.9999999999868,
+      "latency_p90_ms": 1003.9999999999787,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 679.9999999999854
+       },
+       "impulse35": {
+        "within_200ms": 0.0625,
+        "median_ms": 369.9999999999921
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 959.9999999999795
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 579.9999999999876
+       }
+      }
+     },
+     {
+      "threshold": 6,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.109375,
+      "latency_median_ms": 699.9999999999851,
+      "latency_p90_ms": 1287.9999999999723,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 599.9999999999873
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1139.9999999999757
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 699.9999999999851
+       }
+      }
+     },
+     {
+      "threshold": 8,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 889.999999999981,
+      "latency_p90_ms": 1633.999999999965,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 739.9999999999842
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1549.9999999999914
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 809.9999999999827
+       }
+      }
+     },
+     {
+      "threshold": 10,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1119.9999999999761,
+      "latency_p90_ms": 1697.9999999999638,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 939.99999999998
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1679.999999999964
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 879.9999999999812
+       }
+      }
+     },
+     {
+      "threshold": 14,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1219.999999999974,
+      "latency_p90_ms": 1745.999999999963,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 1029.999999999978
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1679.999999999964
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 999.9999999999786
+       }
+      }
+     },
+     {
+      "threshold": 20,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1189.9999999999745,
+      "latency_p90_ms": 1799.9999999999616,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 939.99999999998
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1589.999999999994
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1019.9999999999783
+       }
+      }
+     },
+     {
+      "threshold": 30,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.9083701262877162
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1259.9999999999732,
+      "latency_p90_ms": 1668.0000000000325,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 979.9999999999791
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1500.0000000000061
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1039.9999999999777
+       }
+      }
+     }
+    ]
+   },
+   "at_budget_observer": {
+    "threshold": 35,
+    "false_alerts": 0,
+    "per_hour": 0.0,
+    "ci95": [
+     0.0,
+     1.9083701262877162
+    ],
+    "detect_100ms": 0.390625,
+    "detect_200ms": 0.421875,
+    "detect_500ms": 0.953125,
+    "latency_median_ms": 224.9999999999952,
+    "latency_p90_ms": 354.99999999999244,
+    "alert_in_2s_before_onset": 0.0,
+    "by_disturbance": {
+     "impulse20": {
+      "within_200ms": 0.8125,
+      "median_ms": 44.99999999999904
+     },
+     "impulse35": {
+      "within_200ms": 0.8125,
+      "median_ms": 49.999999999998934
+     },
+     "push60": {
+      "within_200ms": 0.0,
+      "median_ms": 339.9999999999927
+     },
+     "push120": {
+      "within_200ms": 0.0625,
+      "median_ms": 229.9999999999951
+     }
+    }
+   },
+   "at_budget_cv": {
+    "threshold": 6,
+    "false_alerts": 0,
+    "per_hour": 0.0,
+    "ci95": [
+     0.0,
+     1.9083701262877162
+    ],
+    "detect_100ms": 0.0,
+    "detect_200ms": 0.0,
+    "detect_500ms": 0.109375,
+    "latency_median_ms": 699.9999999999851,
+    "latency_p90_ms": 1287.9999999999723,
+    "alert_in_2s_before_onset": 0.0,
+    "by_disturbance": {
+     "impulse20": {
+      "within_200ms": 0.0,
+      "median_ms": NaN
+     },
+     "impulse35": {
+      "within_200ms": 0.0,
+      "median_ms": 599.9999999999873
+     },
+     "push60": {
+      "within_200ms": 0.0,
+      "median_ms": 1139.9999999999757
+     },
+     "push120": {
+      "within_200ms": 0.0,
+      "median_ms": 699.9999999999851
+     }
+    }
+   }
+  },
+  "apex": {
+   "clean_hours": 1.8927291666665542,
+   "n_clean": 235,
+   "n_clean_excluded_failed": 5,
+   "excluded": [
+    10,
+    143,
+    181,
+    195,
+    230
+   ],
+   "n_disturbed": 64,
+   "n_disturbed_excluded_fell_before_onset": 0,
+   "curves": {
+    "observer": [
+     {
+      "threshold": 20,
+      "false_alerts": 56,
+      "per_hour": 29.586906032956815,
+      "ci95": [
+       22.349630854546135,
+       38.42105848437865
+      ],
+      "detect_100ms": 0.4375,
+      "detect_200ms": 0.8125,
+      "detect_500ms": 0.96875,
+      "latency_median_ms": 129.99999999999721,
+      "latency_p90_ms": 223.9999999999952,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.875,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 29.99999999999936
+       },
+       "push60": {
+        "within_200ms": 0.375,
+        "median_ms": 214.99999999999542
+       },
+       "push120": {
+        "within_200ms": 1.0,
+        "median_ms": 154.9999999999967
+       }
+      }
+     },
+     {
+      "threshold": 25,
+      "false_alerts": 27,
+      "per_hour": 14.265115408747036,
+      "ci95": [
+       9.400800941373896,
+       20.75499397219507
+      ],
+      "detect_100ms": 0.4375,
+      "detect_200ms": 0.703125,
+      "detect_500ms": 0.953125,
+      "latency_median_ms": 144.9999999999969,
+      "latency_p90_ms": 244.99999999999477,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.8125,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 29.99999999999936
+       },
+       "push60": {
+        "within_200ms": 0.125,
+        "median_ms": 229.9999999999951
+       },
+       "push120": {
+        "within_200ms": 0.875,
+        "median_ms": 164.99999999999648
+       }
+      }
+     },
+     {
+      "threshold": 30,
+      "false_alerts": 12,
+      "per_hour": 6.340051292776461,
+      "ci95": [
+       3.2759970195009864,
+       11.074793698611506
+      ],
+      "detect_100ms": 0.421875,
+      "detect_200ms": 0.625,
+      "detect_500ms": 0.953125,
+      "latency_median_ms": 164.99999999999648,
+      "latency_p90_ms": 264.9999999999944,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.8125,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 0.9375,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 244.99999999999477
+       },
+       "push120": {
+        "within_200ms": 0.75,
+        "median_ms": 174.99999999999628
+       }
+      }
+     },
+     {
+      "threshold": 35,
+      "false_alerts": 9,
+      "per_hour": 4.755038469582345,
+      "ci95": [
+       2.174306377190914,
+       9.026544184083486
+      ],
+      "detect_100ms": 0.421875,
+      "detect_200ms": 0.609375,
+      "detect_500ms": 0.9375,
+      "latency_median_ms": 174.99999999999628,
+      "latency_p90_ms": 284.9999999999939,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.8125,
+        "median_ms": 44.99999999999904
+       },
+       "impulse35": {
+        "within_200ms": 0.9375,
+        "median_ms": 49.999999999998934
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 264.9999999999944
+       },
+       "push120": {
+        "within_200ms": 0.6875,
+        "median_ms": 189.99999999999596
+       }
+      }
+     },
+     {
+      "threshold": 45,
+      "false_alerts": 6,
+      "per_hour": 3.1700256463882304,
+      "ci95": [
+       1.1633435423668106,
+       6.899811263287516
+      ],
+      "detect_100ms": 0.390625,
+      "detect_200ms": 0.46875,
+      "detect_500ms": 0.921875,
+      "latency_median_ms": 194.99999999999585,
+      "latency_p90_ms": 324.99999999999307,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.75,
+        "median_ms": 44.99999999999904
+       },
+       "impulse35": {
+        "within_200ms": 0.9375,
+        "median_ms": 44.99999999999904
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 314.9999999999933
+       },
+       "push120": {
+        "within_200ms": 0.1875,
+        "median_ms": 214.99999999999542
+       }
+      }
+     },
+     {
+      "threshold": 55,
+      "false_alerts": 4,
+      "per_hour": 2.113350430925487,
+      "ci95": [
+       0.5758168642509901,
+       5.411016460131496
+      ],
+      "detect_100ms": 0.390625,
+      "detect_200ms": 0.421875,
+      "detect_500ms": 0.84375,
+      "latency_median_ms": 214.99999999999542,
+      "latency_p90_ms": 494.9999999999894,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.75,
+        "median_ms": 54.99999999999883
+       },
+       "impulse35": {
+        "within_200ms": 0.9375,
+        "median_ms": 44.99999999999904
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 484.99999999998965
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 234.999999999995
+       }
+      }
+     },
+     {
+      "threshold": 70,
+      "false_alerts": 2,
+      "per_hour": 1.0566752154627435,
+      "ci95": [
+       0.12796827079625991,
+       3.8170741989716204
+      ],
+      "detect_100ms": 0.28125,
+      "detect_200ms": 0.375,
+      "detect_500ms": 0.625,
+      "latency_median_ms": 234.999999999995,
+      "latency_p90_ms": 1484.9999999999684,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.75,
+        "median_ms": 64.99999999999861
+       },
+       "impulse35": {
+        "within_200ms": 0.75,
+        "median_ms": 54.99999999999883
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1615.0000000000064
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 279.99999999999403
+       }
+      }
+     },
+     {
+      "threshold": 90,
+      "false_alerts": 1,
+      "per_hour": 0.5283376077313717,
+      "ci95": [
+       0.013376350103421936,
+       2.9437087403009654
+      ],
+      "detect_100ms": 0.234375,
+      "detect_200ms": 0.28125,
+      "detect_500ms": 0.546875,
+      "latency_median_ms": 304.9999999999935,
+      "latency_p90_ms": 1644.9999999999645,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.5,
+        "median_ms": 74.99999999999841
+       },
+       "impulse35": {
+        "within_200ms": 0.625,
+        "median_ms": 54.99999999999883
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1684.999999999964
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 314.9999999999933
+       }
+      }
+     },
+     {
+      "threshold": 120,
+      "false_alerts": 1,
+      "per_hour": 0.5283376077313717,
+      "ci95": [
+       0.013376350103421936,
+       2.9437087403009654
+      ],
+      "detect_100ms": 0.125,
+      "detect_200ms": 0.21875,
+      "detect_500ms": 0.265625,
+      "latency_median_ms": 594.9999999999873,
+      "latency_p90_ms": 1881.9999999999598,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.3125,
+        "median_ms": 104.99999999999775
+       },
+       "impulse35": {
+        "within_200ms": 0.5625,
+        "median_ms": 84.99999999999818
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1829.999999999961
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 694.9999999999852
+       }
+      }
+     },
+     {
+      "threshold": 160,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.948973745995965
+      ],
+      "detect_100ms": 0.078125,
+      "detect_200ms": 0.09375,
+      "detect_500ms": 0.09375,
+      "latency_median_ms": 1154.9999999999754,
+      "latency_p90_ms": 1974.999999999958,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.375,
+        "median_ms": 89.99999999999808
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1859.9999999999604
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1114.9999999999761
+       }
+      }
+     }
+    ],
+    "cv": [
+     {
+      "threshold": 2,
+      "false_alerts": 1399,
+      "per_hour": 739.1443132161891,
+      "ci95": [
+       700.9152619749847,
+       778.916324764551
+      ],
+      "detect_100ms": 0.171875,
+      "detect_200ms": 0.40625,
+      "detect_500ms": 0.78125,
+      "latency_median_ms": 279.99999999999403,
+      "latency_p90_ms": 659.9999999999859,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.625,
+        "median_ms": 199.99999999999574
+       },
+       "impulse35": {
+        "within_200ms": 0.875,
+        "median_ms": 109.99999999999766
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 659.9999999999859
+       },
+       "push120": {
+        "within_200ms": 0.125,
+        "median_ms": 379.9999999999919
+       }
+      }
+     },
+     {
+      "threshold": 3,
+      "false_alerts": 150,
+      "per_hour": 79.25064115970575,
+      "ci95": [
+       67.07571454865787,
+       92.99648845538384
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.109375,
+      "detect_500ms": 0.46875,
+      "latency_median_ms": 489.99999999998954,
+      "latency_p90_ms": 755.9999999999843,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0625,
+        "median_ms": 439.9999999999906
+       },
+       "impulse35": {
+        "within_200ms": 0.375,
+        "median_ms": 239.99999999999488
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 709.9999999999849
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 529.9999999999887
+       }
+      }
+     },
+     {
+      "threshold": 4,
+      "false_alerts": 59,
+      "per_hour": 31.17191885615093,
+      "ci95": [
+       23.729508912146404,
+       40.20950419262148
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.03125,
+      "detect_500ms": 0.328125,
+      "latency_median_ms": 539.9999999999885,
+      "latency_p90_ms": 1137.9999999999757,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 459.9999999999902
+       },
+       "impulse35": {
+        "within_200ms": 0.125,
+        "median_ms": 299.99999999999363
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 859.9999999999817
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 539.9999999999885
+       }
+      }
+     },
+     {
+      "threshold": 5,
+      "false_alerts": 18,
+      "per_hour": 9.51007693916469,
+      "ci95": [
+       5.636274311336229,
+       15.030021605061302
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.015625,
+      "detect_500ms": 0.171875,
+      "latency_median_ms": 639.9999999999864,
+      "latency_p90_ms": 1335.9999999999752,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0625,
+        "median_ms": 399.9999999999915
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1139.9999999999757
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 619.9999999999868
+       }
+      }
+     },
+     {
+      "threshold": 6,
+      "false_alerts": 10,
+      "per_hour": 5.283376077313717,
+      "ci95": [
+       2.5335841918566717,
+       9.716316716567851
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.140625,
+      "latency_median_ms": 729.9999999999844,
+      "latency_p90_ms": 1443.9999999999695,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 419.999999999991
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1229.9999999999739
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 739.9999999999842
+       }
+      }
+     },
+     {
+      "threshold": 8,
+      "false_alerts": 8,
+      "per_hour": 4.226700861850974,
+      "ci95": [
+       1.8247894297689395,
+       8.328285682813881
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.046875,
+      "latency_median_ms": 779.9999999999834,
+      "latency_p90_ms": 1688.0000000000105,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 639.9999999999864
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1569.9999999999666
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 779.9999999999834
+       }
+      }
+     },
+     {
+      "threshold": 10,
+      "false_alerts": 3,
+      "per_hour": 1.5850128231941152,
+      "ci95": [
+       0.32686774938075125,
+       4.6320800799953386
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.015625,
+      "latency_median_ms": 1099.9999999999766,
+      "latency_p90_ms": 1840.0000000000593,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 699.9999999999851
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1799.9999999999616
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1039.9999999999777
+       }
+      }
+     },
+     {
+      "threshold": 14,
+      "false_alerts": 1,
+      "per_hour": 0.5283376077313717,
+      "ci95": [
+       0.013376350103421936,
+       2.9437087403009654
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1129.999999999976,
+      "latency_p90_ms": 1900.000000000016,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 709.9999999999849
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1709.9999999999636
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1119.9999999999761
+       }
+      }
+     },
+     {
+      "threshold": 20,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.948973745995965
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1129.999999999976,
+      "latency_p90_ms": 1491.9999999999852,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 719.9999999999847
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1419.9999999999936
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1119.9999999999761
+       }
+      }
+     },
+     {
+      "threshold": 30,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       1.948973745995965
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1489.999999999998,
+      "latency_p90_ms": 1661.9999999999825,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1620.000000000025
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1359.999999999971
+       }
+      }
+     }
+    ]
+   },
+   "at_budget_observer": {
+    "threshold": 35,
+    "false_alerts": 9,
+    "per_hour": 4.755038469582345,
+    "ci95": [
+     2.174306377190914,
+     9.026544184083486
+    ],
+    "detect_100ms": 0.421875,
+    "detect_200ms": 0.609375,
+    "detect_500ms": 0.9375,
+    "latency_median_ms": 174.99999999999628,
+    "latency_p90_ms": 284.9999999999939,
+    "alert_in_2s_before_onset": 0.0,
+    "by_disturbance": {
+     "impulse20": {
+      "within_200ms": 0.8125,
+      "median_ms": 44.99999999999904
+     },
+     "impulse35": {
+      "within_200ms": 0.9375,
+      "median_ms": 49.999999999998934
+     },
+     "push60": {
+      "within_200ms": 0.0,
+      "median_ms": 264.9999999999944
+     },
+     "push120": {
+      "within_200ms": 0.6875,
+      "median_ms": 189.99999999999596
+     }
+    }
+   },
+   "at_budget_cv": {
+    "threshold": 6,
+    "false_alerts": 10,
+    "per_hour": 5.283376077313717,
+    "ci95": [
+     2.5335841918566717,
+     9.716316716567851
+    ],
+    "detect_100ms": 0.0,
+    "detect_200ms": 0.0,
+    "detect_500ms": 0.140625,
+    "latency_median_ms": 729.9999999999844,
+    "latency_p90_ms": 1443.9999999999695,
+    "alert_in_2s_before_onset": 0.0,
+    "by_disturbance": {
+     "impulse20": {
+      "within_200ms": 0.0,
+      "median_ms": NaN
+     },
+     "impulse35": {
+      "within_200ms": 0.0,
+      "median_ms": 419.999999999991
+     },
+     "push60": {
+      "within_200ms": 0.0,
+      "median_ms": 1229.9999999999739
+     },
+     "push120": {
+      "within_200ms": 0.0,
+      "median_ms": 739.9999999999842
+     }
+    }
+   }
+  },
+  "supermimic": {
+   "clean_hours": 0.49162500000010184,
+   "n_clean": 30,
+   "n_clean_excluded_failed": 10,
+   "excluded": [
+    "dance2_subject1",
+    "fallAndGetUp1_subject4",
+    "fallAndGetUp1_subject5",
+    "fallAndGetUp2_subject3",
+    "fallAndGetUp3_subject1",
+    "fight1_subject2",
+    "fightAndSports1_subject1",
+    "run2_subject4",
+    "sprint1_subject2",
+    "sprint1_subject4"
+   ],
+   "n_disturbed": 64,
+   "n_disturbed_excluded_fell_before_onset": 0,
+   "curves": {
+    "observer": [
+     {
+      "threshold": 20,
+      "false_alerts": 473,
+      "per_hour": 962.1154335111152,
+      "ci95": [
+       877.3526809875158,
+       1052.8564462590982
+      ],
+      "detect_100ms": 0.5,
+      "detect_200ms": 0.625,
+      "detect_500ms": 1.0,
+      "latency_median_ms": 109.99999999999766,
+      "latency_p90_ms": 281.99999999999403,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 24.999999999999467
+       },
+       "push60": {
+        "within_200ms": 0.0625,
+        "median_ms": 269.99999999999426
+       },
+       "push120": {
+        "within_200ms": 0.4375,
+        "median_ms": 209.9999999999955
+       }
+      }
+     },
+     {
+      "threshold": 25,
+      "false_alerts": 362,
+      "per_hour": 736.3335875920163,
+      "ci95": [
+       662.4259134611307,
+       816.2324407962
+      ],
+      "detect_100ms": 0.5,
+      "detect_200ms": 0.59375,
+      "detect_500ms": 0.984375,
+      "latency_median_ms": 114.99999999999756,
+      "latency_p90_ms": 301.99999999999363,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 24.999999999999467
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 284.9999999999939
+       },
+       "push120": {
+        "within_200ms": 0.375,
+        "median_ms": 219.9999999999953
+       }
+      }
+     },
+     {
+      "threshold": 30,
+      "false_alerts": 268,
+      "per_hour": 545.1309433001668,
+      "ci95": [
+       481.8131738820912,
+       614.4565919589368
+      ],
+      "detect_100ms": 0.5,
+      "detect_200ms": 0.59375,
+      "detect_500ms": 0.984375,
+      "latency_median_ms": 124.99999999999733,
+      "latency_p90_ms": 314.9999999999933,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 299.99999999999363
+       },
+       "push120": {
+        "within_200ms": 0.375,
+        "median_ms": 219.9999999999953
+       }
+      }
+     },
+     {
+      "threshold": 35,
+      "false_alerts": 212,
+      "per_hour": 431.2229849986394,
+      "ci95": [
+       375.1256018470897,
+       493.3430842310489
+      ],
+      "detect_100ms": 0.484375,
+      "detect_200ms": 0.5625,
+      "detect_500ms": 0.984375,
+      "latency_median_ms": 144.9999999999969,
+      "latency_p90_ms": 321.9999999999932,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 1.0,
+        "median_ms": 44.99999999999904
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 314.9999999999933
+       },
+       "push120": {
+        "within_200ms": 0.25,
+        "median_ms": 244.99999999999477
+       }
+      }
+     },
+     {
+      "threshold": 45,
+      "false_alerts": 144,
+      "per_hour": 292.90617848964183,
+      "ci95": [
+       247.02043467651217,
+       344.8431486346422
+      ],
+      "detect_100ms": 0.46875,
+      "detect_200ms": 0.515625,
+      "detect_500ms": 0.953125,
+      "latency_median_ms": 184.99999999999605,
+      "latency_p90_ms": 364.9999999999922,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.9375,
+        "median_ms": 44.99999999999904
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 354.99999999999244
+       },
+       "push120": {
+        "within_200ms": 0.125,
+        "median_ms": 254.99999999999457
+       }
+      }
+     },
+     {
+      "threshold": 55,
+      "false_alerts": 98,
+      "per_hour": 199.33892702767292,
+      "ci95": [
+       161.83297650512313,
+       242.9303031642218
+      ],
+      "detect_100ms": 0.453125,
+      "detect_200ms": 0.46875,
+      "detect_500ms": 0.875,
+      "latency_median_ms": 214.99999999999542,
+      "latency_p90_ms": 494.9999999999894,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.875,
+        "median_ms": 54.99999999999883
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 34.999999999999254
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 469.99999999999
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 289.9999999999938
+       }
+      }
+     },
+     {
+      "threshold": 70,
+      "false_alerts": 69,
+      "per_hour": 140.3508771929534,
+      "ci95": [
+       109.201359891856,
+       177.62301773715166
+      ],
+      "detect_100ms": 0.4375,
+      "detect_200ms": 0.46875,
+      "detect_500ms": 0.71875,
+      "latency_median_ms": 94.99999999999798,
+      "latency_p90_ms": 829.9999999999823,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.875,
+        "median_ms": 64.99999999999861
+       },
+       "impulse35": {
+        "within_200ms": 1.0,
+        "median_ms": 44.99999999999904
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 989.9999999999789
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 309.9999999999934
+       }
+      }
+     },
+     {
+      "threshold": 90,
+      "false_alerts": 40,
+      "per_hour": 81.36282735823384,
+      "ci95": [
+       58.12679672877304,
+       110.79307798418058
+      ],
+      "detect_100ms": 0.375,
+      "detect_200ms": 0.390625,
+      "detect_500ms": 0.625,
+      "latency_median_ms": 104.99999999999775,
+      "latency_p90_ms": 1236.999999999975,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.625,
+        "median_ms": 74.99999999999841
+       },
+       "impulse35": {
+        "within_200ms": 0.9375,
+        "median_ms": 54.99999999999883
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1704.9999999999636
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 349.99999999999255
+       }
+      }
+     },
+     {
+      "threshold": 120,
+      "false_alerts": 31,
+      "per_hour": 63.05619120263123,
+      "ci95": [
+       42.843622637452306,
+       89.50323011083577
+      ],
+      "detect_100ms": 0.25,
+      "detect_200ms": 0.34375,
+      "detect_500ms": 0.40625,
+      "latency_median_ms": 269.99999999999426,
+      "latency_p90_ms": 1515.999999999969,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.5,
+        "median_ms": 104.99999999999775
+       },
+       "impulse35": {
+        "within_200ms": 0.875,
+        "median_ms": 64.99999999999861
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1685.0000000000352
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 584.9999999999875
+       }
+      }
+     },
+     {
+      "threshold": 160,
+      "false_alerts": 29,
+      "per_hour": 58.98804983471954,
+      "ci95": [
+       39.5052227562551,
+       84.71667925467169
+      ],
+      "detect_100ms": 0.125,
+      "detect_200ms": 0.125,
+      "detect_500ms": 0.140625,
+      "latency_median_ms": 854.9999999999818,
+      "latency_p90_ms": 1806.9999999999623,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.5,
+        "median_ms": 74.99999999999841
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1694.9999999999638
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1084.9999999999768
+       }
+      }
+     }
+    ],
+    "cv": [
+     {
+      "threshold": 2,
+      "false_alerts": 580,
+      "per_hour": 1179.7609966943908,
+      "ci95": [
+       1085.689275225767,
+       1279.802209677701
+      ],
+      "detect_100ms": 0.21875,
+      "detect_200ms": 0.46875,
+      "detect_500ms": 0.84375,
+      "latency_median_ms": 219.9999999999953,
+      "latency_p90_ms": 553.9999999999883,
+      "alert_in_2s_before_onset": 0.21875,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.6875,
+        "median_ms": 149.99999999999682
+       },
+       "impulse35": {
+        "within_200ms": 0.9375,
+        "median_ms": 99.99999999999787
+       },
+       "push60": {
+        "within_200ms": 0.125,
+        "median_ms": 509.99999999998914
+       },
+       "push120": {
+        "within_200ms": 0.125,
+        "median_ms": 379.9999999999919
+       }
+      }
+     },
+     {
+      "threshold": 3,
+      "false_alerts": 405,
+      "per_hour": 823.7986270021177,
+      "ci95": [
+       745.5113367742662,
+       908.0714669732137
+      ],
+      "detect_100ms": 0.046875,
+      "detect_200ms": 0.203125,
+      "detect_500ms": 0.703125,
+      "latency_median_ms": 359.9999999999923,
+      "latency_p90_ms": 645.9999999999864,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0625,
+        "median_ms": 269.99999999999426
+       },
+       "impulse35": {
+        "within_200ms": 0.75,
+        "median_ms": 179.99999999999616
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 569.9999999999878
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 419.999999999991
+       }
+      }
+     },
+     {
+      "threshold": 4,
+      "false_alerts": 290,
+      "per_hour": 589.8804983471954,
+      "ci95": [
+       523.9359772824213,
+       661.8282755252459
+      ],
+      "detect_100ms": 0.03125,
+      "detect_200ms": 0.140625,
+      "detect_500ms": 0.5625,
+      "latency_median_ms": 439.9999999999906,
+      "latency_p90_ms": 875.9999999999815,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 309.9999999999934
+       },
+       "impulse35": {
+        "within_200ms": 0.5625,
+        "median_ms": 199.99999999999574
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 739.9999999999842
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 459.9999999999902
+       }
+      }
+     },
+     {
+      "threshold": 5,
+      "false_alerts": 165,
+      "per_hour": 335.6216628527146,
+      "ci95": [
+       286.36443836507635,
+       390.91946221345484
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.046875,
+      "detect_500ms": 0.328125,
+      "latency_median_ms": 579.9999999999876,
+      "latency_p90_ms": 1363.9999999999711,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 479.99999999998977
+       },
+       "impulse35": {
+        "within_200ms": 0.1875,
+        "median_ms": 259.99999999999443
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1019.9999999999783
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 569.9999999999878
+       }
+      }
+     },
+     {
+      "threshold": 6,
+      "false_alerts": 98,
+      "per_hour": 199.33892702767292,
+      "ci95": [
+       161.83297650512313,
+       242.9303031642218
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.03125,
+      "detect_500ms": 0.21875,
+      "latency_median_ms": 639.9999999999864,
+      "latency_p90_ms": 1765.9999999999623,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 1940.0000000001626
+       },
+       "impulse35": {
+        "within_200ms": 0.125,
+        "median_ms": 279.99999999999403
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1479.9999999999684
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 639.9999999999864
+       }
+      }
+     },
+     {
+      "threshold": 8,
+      "false_alerts": 27,
+      "per_hour": 54.91990846680785,
+      "ci95": [
+       36.19256573966151,
+       79.90558341246681
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.09375,
+      "latency_median_ms": 799.999999999983,
+      "latency_p90_ms": 1856.0000000000157,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": 319.9999999999932
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 379.9999999999919
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 1870.000000000006
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 779.9999999999834
+       }
+      }
+     },
+     {
+      "threshold": 10,
+      "false_alerts": 10,
+      "per_hour": 20.34070683955846,
+      "ci95": [
+       9.754159564976232,
+       37.40728409257863
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.046875,
+      "latency_median_ms": 1059.9999999999775,
+      "latency_p90_ms": 1219.999999999974,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 439.9999999999906
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 2260.000000000125
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1079.999999999977
+       }
+      }
+     },
+     {
+      "threshold": 14,
+      "false_alerts": 1,
+      "per_hour": 2.034070683955846,
+      "ci95": [
+       0.05149821100286729,
+       11.333116482965155
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1179.9999999999748,
+      "latency_p90_ms": 2396.0000000001205,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 1930.0000000001023
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": 3240.0000000002783
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1179.9999999999748
+       }
+      }
+     },
+     {
+      "threshold": 20,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       7.503441554260201
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": 1159.9999999999752,
+      "latency_p90_ms": 1619.9999999999654,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": 999.9999999999786
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": 1319.9999999999718
+       }
+      }
+     },
+     {
+      "threshold": 30,
+      "false_alerts": 0,
+      "per_hour": 0.0,
+      "ci95": [
+       0.0,
+       7.503441554260201
+      ],
+      "detect_100ms": 0.0,
+      "detect_200ms": 0.0,
+      "detect_500ms": 0.0,
+      "latency_median_ms": NaN,
+      "latency_p90_ms": NaN,
+      "alert_in_2s_before_onset": 0.0,
+      "by_disturbance": {
+       "impulse20": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "impulse35": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "push60": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       },
+       "push120": {
+        "within_200ms": 0.0,
+        "median_ms": NaN
+       }
+      }
+     }
+    ]
+   },
+   "at_budget_observer": {
+    "threshold": 35,
+    "false_alerts": 212,
+    "per_hour": 431.2229849986394,
+    "ci95": [
+     375.1256018470897,
+     493.3430842310489
+    ],
+    "detect_100ms": 0.484375,
+    "detect_200ms": 0.5625,
+    "detect_500ms": 0.984375,
+    "latency_median_ms": 144.9999999999969,
+    "latency_p90_ms": 321.9999999999932,
+    "alert_in_2s_before_onset": 0.0,
+    "by_disturbance": {
+     "impulse20": {
+      "within_200ms": 1.0,
+      "median_ms": 44.99999999999904
+     },
+     "impulse35": {
+      "within_200ms": 1.0,
+      "median_ms": 34.999999999999254
+     },
+     "push60": {
+      "within_200ms": 0.0,
+      "median_ms": 314.9999999999933
+     },
+     "push120": {
+      "within_200ms": 0.25,
+      "median_ms": 244.99999999999477
+     }
+    }
+   },
+   "at_budget_cv": {
+    "threshold": 6,
+    "false_alerts": 98,
+    "per_hour": 199.33892702767292,
+    "ci95": [
+     161.83297650512313,
+     242.9303031642218
+    ],
+    "detect_100ms": 0.0,
+    "detect_200ms": 0.03125,
+    "detect_500ms": 0.21875,
+    "latency_median_ms": 639.9999999999864,
+    "latency_p90_ms": 1765.9999999999623,
+    "alert_in_2s_before_onset": 0.0,
+    "by_disturbance": {
+     "impulse20": {
+      "within_200ms": 0.0,
+      "median_ms": 1940.0000000001626
+     },
+     "impulse35": {
+      "within_200ms": 0.125,
+      "median_ms": 279.99999999999403
+     },
+     "push60": {
+      "within_200ms": 0.0,
+      "median_ms": 1479.9999999999684
+     },
+     "push120": {
+      "within_200ms": 0.0,
+      "median_ms": 639.9999999999864
+     }
+    }
+   }
+  }
+ },
+ "budget_per_hour": 1.0,
+ "thresholds_fitted_on_dex3_calibration": {
+  "observer": 35,
+  "cv": 6
+ },
+ "calibration_hours": 0.4832499999999717,
+ "fault_confusion": {
+  "dex3|dropout|observer": {
+   "fault_only_n": 60,
+   "fault_only_alert": 1.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.25
+  },
+  "dex3|dropout|cv": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "dex3|freeze|observer": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.016666666666666666,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.171875
+  },
+  "dex3|freeze|cv": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "dex3|bias|observer": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.625
+  },
+  "dex3|bias|cv": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "dex3|lag|observer": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.515625
+  },
+  "dex3|lag|cv": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "sumo|dropout|observer": {
+   "fault_only_n": 60,
+   "fault_only_alert": 1.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.25
+  },
+  "sumo|dropout|cv": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "sumo|freeze|observer": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.03333333333333333,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.375
+  },
+  "sumo|freeze|cv": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "sumo|bias|observer": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.390625
+  },
+  "sumo|bias|cv": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "sumo|lag|observer": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.421875
+  },
+  "sumo|lag|cv": {
+   "fault_only_n": 60,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "apex|dropout|observer": {
+   "fault_only_n": 59,
+   "fault_only_alert": 1.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "apex|dropout|cv": {
+   "fault_only_n": 59,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "apex|freeze|observer": {
+   "fault_only_n": 59,
+   "fault_only_alert": 0.288135593220339,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.140625
+  },
+  "apex|freeze|cv": {
+   "fault_only_n": 59,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "apex|bias|observer": {
+   "fault_only_n": 59,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.578125
+  },
+  "apex|bias|cv": {
+   "fault_only_n": 59,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "apex|lag|observer": {
+   "fault_only_n": 59,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.453125
+  },
+  "apex|lag|cv": {
+   "fault_only_n": 59,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "supermimic|dropout|observer": {
+   "fault_only_n": 6,
+   "fault_only_alert": 1.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.28125
+  },
+  "supermimic|dropout|cv": {
+   "fault_only_n": 6,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.03125
+  },
+  "supermimic|freeze|observer": {
+   "fault_only_n": 6,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.3125
+  },
+  "supermimic|freeze|cv": {
+   "fault_only_n": 6,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  },
+  "supermimic|bias|observer": {
+   "fault_only_n": 6,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.546875
+  },
+  "supermimic|bias|cv": {
+   "fault_only_n": 6,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.03125
+  },
+  "supermimic|lag|observer": {
+   "fault_only_n": 6,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.5
+  },
+  "supermimic|lag|cv": {
+   "fault_only_n": 6,
+   "fault_only_alert": 0.0,
+   "fault_plus_disturbance_n": 64,
+   "fault_plus_disturbance_detect_200ms": 0.0
+  }
+ }
+}

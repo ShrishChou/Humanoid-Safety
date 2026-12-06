@@ -1,0 +1,250 @@
+{
+ "35": {
+  "dance": {
+   "clips": 7,
+   "hours": 0.115,
+   "alerts": 44,
+   "per_hour": 383.6,
+   "ci95": [
+    278.7,
+    514.9
+   ]
+  },
+  "fall-and-get-up": {
+   "clips": 2,
+   "hours": 0.033,
+   "alerts": 43,
+   "per_hour": 1312.0,
+   "ci95": [
+    949.5,
+    1767.2
+   ]
+  },
+  "fight/sports": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 18,
+   "per_hour": 366.1,
+   "ci95": [
+    217.0,
+    578.6
+   ]
+  },
+  "jumps": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 32,
+   "per_hour": 650.9,
+   "ci95": [
+    445.2,
+    918.9
+   ]
+  },
+  "run/sprint": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 68,
+   "per_hour": 1383.2,
+   "ci95": [
+    1074.1,
+    1753.5
+   ]
+  },
+  "walk": {
+   "clips": 12,
+   "hours": 0.197,
+   "alerts": 7,
+   "per_hour": 35.6,
+   "ci95": [
+    14.3,
+    73.3
+   ]
+  }
+ },
+ "55": {
+  "dance": {
+   "clips": 7,
+   "hours": 0.115,
+   "alerts": 12,
+   "per_hour": 104.6,
+   "ci95": [
+    54.1,
+    182.7
+   ]
+  },
+  "fall-and-get-up": {
+   "clips": 2,
+   "hours": 0.033,
+   "alerts": 51,
+   "per_hour": 1556.1,
+   "ci95": [
+    1158.6,
+    2045.9
+   ]
+  },
+  "fight/sports": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 5,
+   "per_hour": 101.7,
+   "ci95": [
+    33.0,
+    237.3
+   ]
+  },
+  "jumps": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 17,
+   "per_hour": 345.8,
+   "ci95": [
+    201.4,
+    553.6
+   ]
+  },
+  "run/sprint": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 12,
+   "per_hour": 244.1,
+   "ci95": [
+    126.1,
+    426.4
+   ]
+  },
+  "walk": {
+   "clips": 12,
+   "hours": 0.197,
+   "alerts": 1,
+   "per_hour": 5.1,
+   "ci95": [
+    0.1,
+    28.3
+   ]
+  }
+ },
+ "90": {
+  "dance": {
+   "clips": 7,
+   "hours": 0.115,
+   "alerts": 2,
+   "per_hour": 17.4,
+   "ci95": [
+    2.1,
+    63.0
+   ]
+  },
+  "fall-and-get-up": {
+   "clips": 2,
+   "hours": 0.033,
+   "alerts": 38,
+   "per_hour": 1159.4,
+   "ci95": [
+    820.5,
+    1591.4
+   ]
+  },
+  "fight/sports": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 0,
+   "per_hour": 0.0,
+   "ci95": [
+    0.0,
+    75.0
+   ]
+  },
+  "jumps": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 0,
+   "per_hour": 0.0,
+   "ci95": [
+    0.0,
+    75.0
+   ]
+  },
+  "run/sprint": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 0,
+   "per_hour": 0.0,
+   "ci95": [
+    0.0,
+    75.0
+   ]
+  },
+  "walk": {
+   "clips": 12,
+   "hours": 0.197,
+   "alerts": 0,
+   "per_hour": 0.0,
+   "ci95": [
+    0.0,
+    18.8
+   ]
+  }
+ },
+ "160": {
+  "dance": {
+   "clips": 7,
+   "hours": 0.115,
+   "alerts": 2,
+   "per_hour": 17.4,
+   "ci95": [
+    2.1,
+    63.0
+   ]
+  },
+  "fall-and-get-up": {
+   "clips": 2,
+   "hours": 0.033,
+   "alerts": 27,
+   "per_hour": 823.8,
+   "ci95": [
+    542.9,
+    1198.6
+   ]
+  },
+  "fight/sports": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 0,
+   "per_hour": 0.0,
+   "ci95": [
+    0.0,
+    75.0
+   ]
+  },
+  "jumps": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 0,
+   "per_hour": 0.0,
+   "ci95": [
+    0.0,
+    75.0
+   ]
+  },
+  "run/sprint": {
+   "clips": 3,
+   "hours": 0.049,
+   "alerts": 0,
+   "per_hour": 0.0,
+   "ci95": [
+    0.0,
+    75.0
+   ]
+  },
+  "walk": {
+   "clips": 12,
+   "hours": 0.197,
+   "alerts": 0,
+   "per_hour": 0.0,
+   "ci95": [
+    0.0,
+    18.8
+   ]
+  }
+ }
+}

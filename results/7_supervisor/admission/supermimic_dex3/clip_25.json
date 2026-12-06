@@ -1,0 +1,1 @@
+{"clip": "run2_subject4", "norm_return": 0.10625949198398374, "failed": true, "steps": 1681, "clip_len": 12241, "model": "harness G1 + Dex3 (embodiment shift)", "seconds": 13.293535947799683, "ms_per_step": 7.908111807138419, "published": 0.8321}

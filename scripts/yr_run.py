@@ -28,10 +28,17 @@ def main() -> None:
   ap.add_argument("--threshold", type=float, default=35.0)
   ap.add_argument("--limit", type=int, default=0)
   ap.add_argument("--tag", default="", help="prefix for the row files (keeps added runs beside the grid)")
+  ap.add_argument("--walker", default="dex3", choices=("dex3", "sumo"),
+                  help="sumo: the SUMO velocity walker on the same Dex3 model (embodiment shift for SUMO)")
   a = ap.parse_args()
   out = Path(a.out) / a.mode
   out.mkdir(parents=True, exist_ok=True)
-  walker = OnnxWalker(s0.WALKER_ONNX)
+  if a.walker == "sumo":
+    from hsafe.walker import SUMO_POLICY
+    walker = OnnxWalker(SUMO_POLICY)
+    walker.scene = "g1dex3_flat"
+  else:
+    walker = OnnxWalker(s0.WALKER_ONNX)
   t0 = time.time()
   if a.mode == "fa":
     rows = yr.false_alarms(walker, seconds=20.0, onsets=[0.05 * k for k in range(a.shard, 64, a.nshards)], seed=1000 * a.shard)

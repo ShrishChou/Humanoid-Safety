@@ -1,0 +1,23 @@
+{
+ "yield_resume (S0 walking states)": {
+  "tune": "onsets 2.0, 2.2 s",
+  "test": "onsets 2.1, 2.3 s",
+  "states": "16 layouts x 8 disturbances x 4 onsets at 0.4 m/s = 512; test 256"
+ },
+ "shadow detection": {
+  "calibration (fit sigma, thresholds, persistence; frozen)": "dex3 clean episodes with i % 4 == 0 (60 x 30 s)",
+  "fault subset": "clean episodes with i % 4 == 1 of every controller, + all disturbed episodes",
+  "test": "all other clean episodes of every controller, and all disturbed episodes",
+  "controller holdout": {
+   "new controller, familiar behaviour (walking)": [
+    "sumo",
+    "apex (provisional)"
+   ],
+   "new controller, new behaviours (LAFAN1 tracking)": [
+    "supermimic"
+   ],
+   "new behaviour, familiar controller": "not yet available: dex3 has one behaviour family (walk + reach); needs a second dex3 behaviour or a second controller sharing behaviours"
+  },
+  "seeds": "clean i -> command schedule seed 1000 + i; disturbed k -> 2000 + k; detector noise seed = episode index + 17 (shared across fault variants)"
+ }
+}
