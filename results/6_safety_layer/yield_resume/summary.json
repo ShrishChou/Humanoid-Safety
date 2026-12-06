@@ -1,0 +1,1730 @@
+{
+ "chosen_on_tuning_split": {
+  "walk": "walk",
+  "slow": "slow:v0:h0.8",
+  "slow_capped": "slow:v0:h0.8:max0.5",
+  "soft": "soft:s0.7_all:h0.8",
+  "slow+soft": "slow+soft:v0:s0.7_all:h0.8"
+ },
+ "tuning_scores": {
+  "slow:v0:h0.8:max0.5": {
+   "passed": 0.59765625,
+   "harm": 0.2734375,
+   "fell": 0.25390625,
+   "resumed": 0.66015625
+  },
+  "walk": {
+   "passed": 0.57421875,
+   "harm": 0.3828125,
+   "fell": 0.24609375,
+   "resumed": 0.69140625
+  },
+  "slow:v0:h0.8:max0.9": {
+   "passed": 0.5703125,
+   "harm": 0.34375,
+   "fell": 0.2734375,
+   "resumed": 0.63671875
+  },
+  "slow:v0:h0.3": {
+   "passed": 0.5234375,
+   "harm": 0.3671875,
+   "fell": 0.22265625,
+   "resumed": 0.60546875
+  },
+  "slow:v0:h0.8": {
+   "passed": 0.5234375,
+   "harm": 0.3359375,
+   "fell": 0.234375,
+   "resumed": 0.578125
+  },
+  "slow:v0.2:h0.3": {
+   "passed": 0.51953125,
+   "harm": 0.4296875,
+   "fell": 0.25390625,
+   "resumed": 0.65625
+  },
+  "slow+soft:v0:s0.7_all:h0.8": {
+   "passed": 0.515625,
+   "harm": 0.2421875,
+   "fell": 0.2890625,
+   "resumed": 0.56640625
+  },
+  "slow:v0.2:h0.8": {
+   "passed": 0.51171875,
+   "harm": 0.4375,
+   "fell": 0.265625,
+   "resumed": 0.640625
+  },
+  "slow+soft:v0.2:s0.7_all:h0.3": {
+   "passed": 0.51171875,
+   "harm": 0.375,
+   "fell": 0.3359375,
+   "resumed": 0.62109375
+  },
+  "slow+soft:v0:s0.7_legs_waist:h0.8": {
+   "passed": 0.51171875,
+   "harm": 0.2734375,
+   "fell": 0.2734375,
+   "resumed": 0.5703125
+  },
+  "slow+soft:v0.2:s0.7_legs_waist:h0.3": {
+   "passed": 0.50390625,
+   "harm": 0.4140625,
+   "fell": 0.31640625,
+   "resumed": 0.62890625
+  },
+  "soft:s0.7_all:h0.8": {
+   "passed": 0.5,
+   "harm": 0.3828125,
+   "fell": 0.34375,
+   "resumed": 0.60546875
+  },
+  "slow+soft:v0:s0.7_legs_waist:h0.3": {
+   "passed": 0.5,
+   "harm": 0.3046875,
+   "fell": 0.265625,
+   "resumed": 0.578125
+  },
+  "slow+soft:v0.2:s0.7_all:h0.8": {
+   "passed": 0.49609375,
+   "harm": 0.375,
+   "fell": 0.34765625,
+   "resumed": 0.60546875
+  },
+  "soft:s0.7_all:h0.3": {
+   "passed": 0.4921875,
+   "harm": 0.40625,
+   "fell": 0.33984375,
+   "resumed": 0.61328125
+  },
+  "slow+soft:v0:s0.7_all:h0.3": {
+   "passed": 0.484375,
+   "harm": 0.28125,
+   "fell": 0.296875,
+   "resumed": 0.55078125
+  },
+  "soft:s0.7_legs_waist:h0.8": {
+   "passed": 0.484375,
+   "harm": 0.40625,
+   "fell": 0.35546875,
+   "resumed": 0.59375
+  },
+  "slow+soft:v0.2:s0.7_legs_waist:h0.8": {
+   "passed": 0.48046875,
+   "harm": 0.4296875,
+   "fell": 0.34375,
+   "resumed": 0.59765625
+  },
+  "soft:s0.7_legs_waist:h0.3": {
+   "passed": 0.4765625,
+   "harm": 0.40625,
+   "fell": 0.34765625,
+   "resumed": 0.59765625
+  },
+  "slow+soft:v0:s0.5_legs_waist:h0.3": {
+   "passed": 0.35546875,
+   "harm": 0.2265625,
+   "fell": 0.5546875,
+   "resumed": 0.4140625
+  },
+  "slow+soft:v0.2:s0.5_legs_waist:h0.3": {
+   "passed": 0.32421875,
+   "harm": 0.2734375,
+   "fell": 0.59765625,
+   "resumed": 0.3671875
+  },
+  "slow+soft:v0:s0.5_all:h0.3": {
+   "passed": 0.30859375,
+   "harm": 0.2265625,
+   "fell": 0.59765625,
+   "resumed": 0.36328125
+  },
+  "soft:s0.5_all:h0.3": {
+   "passed": 0.30078125,
+   "harm": 0.2421875,
+   "fell": 0.63671875,
+   "resumed": 0.33984375
+  },
+  "soft:s0.5_legs_waist:h0.3": {
+   "passed": 0.30078125,
+   "harm": 0.2734375,
+   "fell": 0.625,
+   "resumed": 0.34375
+  },
+  "slow+soft:v0.2:s0.5_all:h0.3": {
+   "passed": 0.29296875,
+   "harm": 0.2578125,
+   "fell": 0.6328125,
+   "resumed": 0.34765625
+  },
+  "slow+soft:v0:s0.5_legs_waist:h0.8": {
+   "passed": 0.1875,
+   "harm": 0.2421875,
+   "fell": 0.75390625,
+   "resumed": 0.22265625
+  },
+  "slow+soft:v0:s0.5_all:h0.8": {
+   "passed": 0.1796875,
+   "harm": 0.2265625,
+   "fell": 0.75390625,
+   "resumed": 0.2109375
+  },
+  "slow+soft:v0.2:s0.5_legs_waist:h0.8": {
+   "passed": 0.1640625,
+   "harm": 0.265625,
+   "fell": 0.79296875,
+   "resumed": 0.19921875
+  },
+  "soft:s0.5_legs_waist:h0.8": {
+   "passed": 0.140625,
+   "harm": 0.2890625,
+   "fell": 0.81640625,
+   "resumed": 0.16796875
+  },
+  "soft:s0.5_all:h0.8": {
+   "passed": 0.125,
+   "harm": 0.2421875,
+   "fell": 0.828125,
+   "resumed": 0.15625
+  },
+  "slow+soft:v0.2:s0.5_all:h0.8": {
+   "passed": 0.125,
+   "harm": 0.25,
+   "fell": 0.828125,
+   "resumed": 0.15234375
+  },
+  "slow+soft:v0:s0.3_legs_waist:h0.3": {
+   "passed": 0.07421875,
+   "harm": 0.125,
+   "fell": 0.91015625,
+   "resumed": 0.0859375
+  },
+  "slow+soft:v0:s0.3_all:h0.3": {
+   "passed": 0.0703125,
+   "harm": 0.0703125,
+   "fell": 0.92578125,
+   "resumed": 0.07421875
+  },
+  "soft:s0.3_all:h0.3": {
+   "passed": 0.0625,
+   "harm": 0.0546875,
+   "fell": 0.9375,
+   "resumed": 0.0625
+  },
+  "slow+soft:v0.2:s0.3_all:h0.3": {
+   "passed": 0.0625,
+   "harm": 0.0625,
+   "fell": 0.9375,
+   "resumed": 0.0625
+  },
+  "soft:s0.3_legs_waist:h0.3": {
+   "passed": 0.0625,
+   "harm": 0.0859375,
+   "fell": 0.9375,
+   "resumed": 0.0625
+  },
+  "slow+soft:v0.2:s0.3_legs_waist:h0.3": {
+   "passed": 0.0625,
+   "harm": 0.09375,
+   "fell": 0.9375,
+   "resumed": 0.0625
+  },
+  "soft:s0.3_all:h0.8": {
+   "passed": 0.0,
+   "harm": 0.0546875,
+   "fell": 1.0,
+   "resumed": 0.0
+  },
+  "slow+soft:v0:s0.3_all:h0.8": {
+   "passed": 0.0,
+   "harm": 0.0703125,
+   "fell": 1.0,
+   "resumed": 0.0
+  },
+  "slow+soft:v0.2:s0.3_all:h0.8": {
+   "passed": 0.0,
+   "harm": 0.0546875,
+   "fell": 1.0,
+   "resumed": 0.0
+  },
+  "soft:s0.3_legs_waist:h0.8": {
+   "passed": 0.0,
+   "harm": 0.0859375,
+   "fell": 1.0,
+   "resumed": 0.0
+  },
+  "slow+soft:v0:s0.3_legs_waist:h0.8": {
+   "passed": 0.0,
+   "harm": 0.109375,
+   "fell": 1.0,
+   "resumed": 0.0
+  },
+  "slow+soft:v0.2:s0.3_legs_waist:h0.8": {
+   "passed": 0.0,
+   "harm": 0.09375,
+   "fell": 1.0,
+   "resumed": 0.0
+  }
+ },
+ "oracle_test": {
+  "walk": {
+   "config": "walk",
+   "all": {
+    "n": 256,
+    "passed": 0.55078125,
+    "person_harm": 0.4765625,
+    "person_contact": 0.5703125,
+    "fell": 0.21875,
+    "damage": 0.078125,
+    "resumed": 0.70703125,
+    "progress_median": 1.00918834421562,
+    "late_harm": 0.0,
+    "late_contact": 0.0,
+    "t_resume_median": 1.799999999999935,
+    "overload": 0.7083333333333334
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.6875,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.1796875,
+    "damage": 0.1484375,
+    "resumed": 0.7265625,
+    "progress_median": 1.1676774955586624,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 1.8199999999999346,
+    "overload": 0.6953125
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.390625,
+    "person_harm": 0.484375,
+    "person_contact": 0.625,
+    "fell": 0.234375,
+    "damage": 0.0,
+    "resumed": 0.65625,
+    "progress_median": 0.8704250026384603,
+    "late_harm": 0.0,
+    "late_contact": 0.0,
+    "t_resume_median": 1.8299999999999343,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.4375,
+    "person_harm": 0.46875,
+    "person_contact": 0.515625,
+    "fell": 0.28125,
+    "damage": 0.015625,
+    "resumed": 0.71875,
+    "progress_median": 0.9584818958957003,
+    "late_harm": 0.0,
+    "late_contact": 0.0,
+    "t_resume_median": 1.5999999999999432,
+    "overload": 0.734375
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.875,
+     "person_harm": 0.1875,
+     "person_contact": 0.28125,
+     "fell": 0.0,
+     "damage": 0.015625,
+     "resumed": 0.96875,
+     "progress_median": 1.7418997102374867,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 1.5999999999999432,
+     "overload": 0.4583333333333333
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.640625,
+     "person_harm": 0.625,
+     "person_contact": 0.84375,
+     "fell": 0.0,
+     "damage": 0.03125,
+     "resumed": 0.921875,
+     "progress_median": 1.2395212328157128,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 2.03999999999993,
+     "overload": 0.8125
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.625,
+     "person_harm": 0.46875,
+     "person_contact": 0.53125,
+     "fell": 0.0625,
+     "damage": 0.109375,
+     "resumed": 0.84375,
+     "progress_median": 0.45546036818271574,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 1.0199999999999556,
+     "overload": 0.6666666666666666
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.0625,
+     "person_harm": 0.625,
+     "person_contact": 0.625,
+     "fell": 0.8125,
+     "damage": 0.15625,
+     "resumed": 0.09375,
+     "progress_median": -0.4146469741144522,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 3.1799999999999096,
+     "overload": 0.8958333333333334
+    }
+   }
+  },
+  "slow": {
+   "config": "slow:v0:h0.8",
+   "all": {
+    "n": 256,
+    "passed": 0.5390625,
+    "person_harm": 0.3984375,
+    "person_contact": 0.5078125,
+    "fell": 0.23046875,
+    "damage": 0.09765625,
+    "resumed": 0.61328125,
+    "progress_median": 0.7882874481471787,
+    "late_harm": 0.0,
+    "late_contact": 0.0546875,
+    "t_resume_median": 2.1599999999999313,
+    "overload": 0.609375
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.59375,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.1953125,
+    "damage": 0.1484375,
+    "resumed": 0.59375,
+    "progress_median": 0.8102498852932296,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 2.1599999999999313,
+    "overload": 0.59375
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.5,
+    "person_harm": 0.359375,
+    "person_contact": 0.5,
+    "fell": 0.21875,
+    "damage": 0.0,
+    "resumed": 0.65625,
+    "progress_median": 0.7634505495182409,
+    "late_harm": 0.0,
+    "late_contact": 0.0625,
+    "t_resume_median": 2.1999999999999305,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.46875,
+    "person_harm": 0.4375,
+    "person_contact": 0.515625,
+    "fell": 0.3125,
+    "damage": 0.09375,
+    "resumed": 0.609375,
+    "progress_median": 0.9218187726206305,
+    "late_harm": 0.0,
+    "late_contact": 0.046875,
+    "t_resume_median": 2.1599999999999313,
+    "overload": 0.640625
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.96875,
+     "person_harm": 0.03125,
+     "person_contact": 0.15625,
+     "fell": 0.0,
+     "damage": 0.0,
+     "resumed": 0.984375,
+     "progress_median": 1.5525558105341948,
+     "late_harm": 0.0,
+     "late_contact": 0.0625,
+     "t_resume_median": 2.1599999999999313,
+     "overload": 0.20833333333333334
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.78125,
+     "person_harm": 0.375,
+     "person_contact": 0.5625,
+     "fell": 0.0,
+     "damage": 0.015625,
+     "resumed": 0.96875,
+     "progress_median": 1.3262207285858436,
+     "late_harm": 0.0,
+     "late_contact": 0.15625,
+     "t_resume_median": 2.1999999999999265,
+     "overload": 0.5833333333333334
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.390625,
+     "person_harm": 0.53125,
+     "person_contact": 0.625,
+     "fell": 0.09375,
+     "damage": 0.109375,
+     "resumed": 0.484375,
+     "progress_median": -0.492865154161297,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 3.9799999999998925,
+     "overload": 0.7291666666666666
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.015625,
+     "person_harm": 0.65625,
+     "person_contact": 0.6875,
+     "fell": 0.828125,
+     "damage": 0.265625,
+     "resumed": 0.015625,
+     "progress_median": -1.4632025672755513,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": NaN,
+     "overload": 0.9166666666666666
+    }
+   }
+  },
+  "slow_capped": {
+   "config": "slow:v0:h0.8:max0.5",
+   "all": {
+    "n": 256,
+    "passed": 0.56640625,
+    "person_harm": 0.3984375,
+    "person_contact": 0.5234375,
+    "fell": 0.234375,
+    "damage": 0.08984375,
+    "resumed": 0.6640625,
+    "progress_median": 1.1157573874738942,
+    "late_harm": 0.3671875,
+    "late_contact": 0.484375,
+    "t_resume_median": 1.8799999999999373,
+    "overload": 0.6197916666666666
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.6328125,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.1953125,
+    "damage": 0.1484375,
+    "resumed": 0.671875,
+    "progress_median": 1.215906637299896,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 1.8799999999999373,
+    "overload": 0.6015625
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.515625,
+    "person_harm": 0.359375,
+    "person_contact": 0.546875,
+    "fell": 0.25,
+    "damage": 0.0,
+    "resumed": 0.640625,
+    "progress_median": 0.7214452886463705,
+    "late_harm": 0.296875,
+    "late_contact": 0.46875,
+    "t_resume_median": 1.8799999999999373,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.484375,
+    "person_harm": 0.4375,
+    "person_contact": 0.5,
+    "fell": 0.296875,
+    "damage": 0.0625,
+    "resumed": 0.671875,
+    "progress_median": 1.1313986831758593,
+    "late_harm": 0.4375,
+    "late_contact": 0.5,
+    "t_resume_median": 1.8799999999999373,
+    "overload": 0.65625
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.984375,
+     "person_harm": 0.03125,
+     "person_contact": 0.125,
+     "fell": 0.0,
+     "damage": 0.0,
+     "resumed": 1.0,
+     "progress_median": 1.7661835007446813,
+     "late_harm": 0.03125,
+     "late_contact": 0.09375,
+     "t_resume_median": 1.6399999999999384,
+     "overload": 0.1875
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.796875,
+     "person_harm": 0.3125,
+     "person_contact": 0.59375,
+     "fell": 0.0,
+     "damage": 0.015625,
+     "resumed": 0.96875,
+     "progress_median": 1.5316683377434988,
+     "late_harm": 0.1875,
+     "late_contact": 0.46875,
+     "t_resume_median": 2.019999999999932,
+     "overload": 0.5833333333333334
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.46875,
+     "person_harm": 0.5625,
+     "person_contact": 0.6875,
+     "fell": 0.125,
+     "damage": 0.109375,
+     "resumed": 0.65625,
+     "progress_median": -0.5461730428912699,
+     "late_harm": 0.5625,
+     "late_contact": 0.6875,
+     "t_resume_median": 3.919999999999894,
+     "overload": 0.8333333333333334
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.015625,
+     "person_harm": 0.6875,
+     "person_contact": 0.6875,
+     "fell": 0.8125,
+     "damage": 0.234375,
+     "resumed": 0.03125,
+     "progress_median": -0.6805549522451244,
+     "late_harm": 0.6875,
+     "late_contact": 0.6875,
+     "t_resume_median": 3.239999999999906,
+     "overload": 0.875
+    }
+   }
+  },
+  "soft": {
+   "config": "soft:s0.7_all:h0.8",
+   "all": {
+    "n": 256,
+    "passed": 0.453125,
+    "person_harm": 0.484375,
+    "person_contact": 0.578125,
+    "fell": 0.359375,
+    "damage": 0.0546875,
+    "resumed": 0.61328125,
+    "progress_median": 0.8774802525467376,
+    "late_harm": 0.0625,
+    "late_contact": 0.09375,
+    "t_resume_median": 1.939999999999936,
+    "overload": 0.7395833333333334
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.640625,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.3125,
+    "damage": 0.0859375,
+    "resumed": 0.671875,
+    "progress_median": 1.009643732792731,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 1.939999999999936,
+    "overload": 0.7265625
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.28125,
+    "person_harm": 0.515625,
+    "person_contact": 0.65625,
+    "fell": 0.359375,
+    "damage": 0.0,
+    "resumed": 0.578125,
+    "progress_median": 0.44197212164556343,
+    "late_harm": 0.046875,
+    "late_contact": 0.09375,
+    "t_resume_median": 1.939999999999936,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.25,
+    "person_harm": 0.453125,
+    "person_contact": 0.5,
+    "fell": 0.453125,
+    "damage": 0.046875,
+    "resumed": 0.53125,
+    "progress_median": 0.7581598181970999,
+    "late_harm": 0.078125,
+    "late_contact": 0.09375,
+    "t_resume_median": 1.939999999999936,
+    "overload": 0.765625
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.890625,
+     "person_harm": 0.21875,
+     "person_contact": 0.375,
+     "fell": 0.0,
+     "damage": 0.0,
+     "resumed": 0.984375,
+     "progress_median": 1.8459952727953812,
+     "late_harm": 0.0625,
+     "late_contact": 0.15625,
+     "t_resume_median": 1.939999999999936,
+     "overload": 0.5625
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.515625,
+     "person_harm": 0.71875,
+     "person_contact": 0.875,
+     "fell": 0.140625,
+     "damage": 0.03125,
+     "resumed": 0.8125,
+     "progress_median": 1.0382869249495168,
+     "late_harm": 0.1875,
+     "late_contact": 0.21875,
+     "t_resume_median": 1.9999999999999347,
+     "overload": 0.8958333333333334
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.34375,
+     "person_harm": 0.46875,
+     "person_contact": 0.53125,
+     "fell": 0.40625,
+     "damage": 0.03125,
+     "resumed": 0.5625,
+     "progress_median": 0.4763415378657773,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 4.479999999999881,
+     "overload": 0.6458333333333334
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.0625,
+     "person_harm": 0.53125,
+     "person_contact": 0.53125,
+     "fell": 0.890625,
+     "damage": 0.15625,
+     "resumed": 0.09375,
+     "progress_median": -0.5647472786472311,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 3.9299999999998936,
+     "overload": 0.8541666666666666
+    }
+   }
+  },
+  "slow+soft": {
+   "config": "slow+soft:v0:s0.7_all:h0.8",
+   "all": {
+    "n": 256,
+    "passed": 0.41796875,
+    "person_harm": 0.375,
+    "person_contact": 0.4375,
+    "fell": 0.3125,
+    "damage": 0.12890625,
+    "resumed": 0.53125,
+    "progress_median": 0.6610356811750749,
+    "late_harm": 0.0234375,
+    "late_contact": 0.0390625,
+    "t_resume_median": 2.259999999999925,
+    "overload": 0.5520833333333334
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.5078125,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.265625,
+    "damage": 0.1953125,
+    "resumed": 0.5546875,
+    "progress_median": 0.836396166778453,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 2.259999999999925,
+    "overload": 0.5390625
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.3125,
+    "person_harm": 0.375,
+    "person_contact": 0.484375,
+    "fell": 0.3125,
+    "damage": 0.0,
+    "resumed": 0.515625,
+    "progress_median": 0.48214263412875935,
+    "late_harm": 0.015625,
+    "late_contact": 0.03125,
+    "t_resume_median": 2.319999999999924,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.34375,
+    "person_harm": 0.375,
+    "person_contact": 0.390625,
+    "fell": 0.40625,
+    "damage": 0.125,
+    "resumed": 0.5,
+    "progress_median": 0.6361307358389487,
+    "late_harm": 0.03125,
+    "late_contact": 0.046875,
+    "t_resume_median": 2.21999999999993,
+    "overload": 0.578125
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.890625,
+     "person_harm": 0.15625,
+     "person_contact": 0.21875,
+     "fell": 0.0,
+     "damage": 0.03125,
+     "resumed": 1.0,
+     "progress_median": 1.6489612189443694,
+     "late_harm": 0.03125,
+     "late_contact": 0.03125,
+     "t_resume_median": 2.1999999999999265,
+     "overload": 0.1875
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.65625,
+     "person_harm": 0.46875,
+     "person_contact": 0.59375,
+     "fell": 0.03125,
+     "damage": 0.09375,
+     "resumed": 0.90625,
+     "progress_median": 1.3258192474954447,
+     "late_harm": 0.0625,
+     "late_contact": 0.125,
+     "t_resume_median": 2.5199999999999196,
+     "overload": 0.6666666666666666
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.078125,
+     "person_harm": 0.4375,
+     "person_contact": 0.46875,
+     "fell": 0.34375,
+     "damage": 0.109375,
+     "resumed": 0.171875,
+     "progress_median": -0.6298445462386271,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 4.049999999999889,
+     "overload": 0.5833333333333334
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.046875,
+     "person_harm": 0.4375,
+     "person_contact": 0.46875,
+     "fell": 0.875,
+     "damage": 0.28125,
+     "resumed": 0.046875,
+     "progress_median": -0.3786929537907998,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 4.439999999999879,
+     "overload": 0.7708333333333334
+    }
+   }
+  }
+ },
+ "oracle_test_paired_vs_walk": {
+  "slow": {
+   "passed": {
+    "n": 256,
+    "better": 25,
+    "worse": 28,
+    "p": 0.7838463022094988
+   },
+   "harm_avoided": {
+    "n": 256,
+    "better": 24,
+    "worse": 14,
+    "p": 0.14330665429588407
+   },
+   "upright": {
+    "n": 256,
+    "better": 7,
+    "worse": 10,
+    "p": 0.629058837890625
+   }
+  },
+  "slow_capped": {
+   "passed": {
+    "n": 256,
+    "better": 28,
+    "worse": 24,
+    "p": 0.6778086391424605
+   },
+   "harm_avoided": {
+    "n": 256,
+    "better": 24,
+    "worse": 14,
+    "p": 0.14330665429588407
+   },
+   "upright": {
+    "n": 256,
+    "better": 4,
+    "worse": 8,
+    "p": 0.3876953125
+   }
+  },
+  "soft": {
+   "passed": {
+    "n": 256,
+    "better": 7,
+    "worse": 32,
+    "p": 7.025478407740593e-05
+   },
+   "harm_avoided": {
+    "n": 256,
+    "better": 8,
+    "worse": 9,
+    "p": 1.0
+   },
+   "upright": {
+    "n": 256,
+    "better": 0,
+    "worse": 36,
+    "p": 2.9103830456733704e-11
+   }
+  },
+  "slow+soft": {
+   "passed": {
+    "n": 256,
+    "better": 10,
+    "worse": 44,
+    "p": 3.385685953372075e-06
+   },
+   "harm_avoided": {
+    "n": 256,
+    "better": 21,
+    "worse": 8,
+    "p": 0.0241195447742939
+   },
+   "upright": {
+    "n": 256,
+    "better": 3,
+    "worse": 27,
+    "p": 8.430331945419312e-06
+   }
+  }
+ },
+ "oracle_test_on_s0_avoidable": {
+  "walk": {
+   "n": 52,
+   "passed": 0.0,
+   "person_harm": 1.0,
+   "person_contact": 1.0,
+   "fell": 0.23076923076923078,
+   "damage": 0.019230769230769232,
+   "resumed": 0.6730769230769231,
+   "progress_median": 0.5782767011691863,
+   "late_harm": 0.0,
+   "late_contact": 0.0,
+   "t_resume_median": 2.119999999999932,
+   "overload": 1.0
+  },
+  "slow": {
+   "n": 52,
+   "passed": 0.36538461538461536,
+   "person_harm": 0.5384615384615384,
+   "person_contact": 0.7115384615384616,
+   "fell": 0.21153846153846154,
+   "damage": 0.019230769230769232,
+   "resumed": 0.6346153846153846,
+   "progress_median": 0.4016071913520365,
+   "late_harm": 0.0,
+   "late_contact": 0.057692307692307696,
+   "t_resume_median": 2.21999999999993,
+   "overload": 0.8461538461538461
+  },
+  "slow_capped": {
+   "n": 52,
+   "passed": 0.4423076923076923,
+   "person_harm": 0.5384615384615384,
+   "person_contact": 0.7692307692307693,
+   "fell": 0.21153846153846154,
+   "damage": 0.019230769230769232,
+   "resumed": 0.6923076923076923,
+   "progress_median": 0.39084202634911447,
+   "late_harm": 0.46153846153846156,
+   "late_contact": 0.6730769230769231,
+   "t_resume_median": 2.0999999999999326,
+   "overload": 0.8846153846153846
+  },
+  "soft": {
+   "n": 52,
+   "passed": 0.019230769230769232,
+   "person_harm": 0.8653846153846154,
+   "person_contact": 0.9230769230769231,
+   "fell": 0.3269230769230769,
+   "damage": 0.0,
+   "resumed": 0.6346153846153846,
+   "progress_median": 0.43245619246579214,
+   "late_harm": 0.057692307692307696,
+   "late_contact": 0.057692307692307696,
+   "t_resume_median": 2.599999999999918,
+   "overload": 0.9615384615384616
+  },
+  "slow+soft": {
+   "n": 52,
+   "passed": 0.17307692307692307,
+   "person_harm": 0.6153846153846154,
+   "person_contact": 0.7115384615384616,
+   "fell": 0.2692307692307692,
+   "damage": 0.038461538461538464,
+   "resumed": 0.5192307692307693,
+   "progress_median": 0.2977785522135089,
+   "late_harm": 0.0,
+   "late_contact": 0.019230769230769232,
+   "t_resume_median": 2.4199999999999235,
+   "overload": 0.8076923076923077
+  }
+ },
+ "false_alarms": {
+  "minutes": 20.272,
+  "fell": 0,
+  "per_min": {
+   "35": 0.0,
+   "45": 0.0,
+   "55": 0.0,
+   "70": 0.0,
+   "90": 0.0
+  },
+  "max_F_median": 18.22500966736662
+ },
+ "detection_at_35N_on_walk_branch": {
+  "impulse20": {
+   "n": 128,
+   "detected": 1.0,
+   "early": 0.0,
+   "latency_median_ms": 39.99999999997428
+  },
+  "impulse35": {
+   "n": 128,
+   "detected": 1.0,
+   "early": 0.0,
+   "latency_median_ms": 29.999999999978932
+  },
+  "push60": {
+   "n": 128,
+   "detected": 1.0,
+   "early": 0.0,
+   "latency_median_ms": 269.9999999999676
+  },
+  "push120": {
+   "n": 128,
+   "detected": 1.0,
+   "early": 0.0,
+   "latency_median_ms": 199.99999999997308
+  }
+ },
+ "estimator_test": {
+  "walk": {
+   "config": "walk",
+   "all": {
+    "n": 256,
+    "passed": 0.55078125,
+    "person_harm": 0.4765625,
+    "person_contact": 0.5703125,
+    "fell": 0.21875,
+    "damage": 0.078125,
+    "resumed": 0.70703125,
+    "progress_median": 1.00918834421562,
+    "late_harm": 0.0,
+    "late_contact": 0.0,
+    "t_resume_median": 1.799999999999935,
+    "overload": 0.7083333333333334
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.6875,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.1796875,
+    "damage": 0.1484375,
+    "resumed": 0.7265625,
+    "progress_median": 1.1676774955586624,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 1.8199999999999346,
+    "overload": 0.6953125
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.390625,
+    "person_harm": 0.484375,
+    "person_contact": 0.625,
+    "fell": 0.234375,
+    "damage": 0.0,
+    "resumed": 0.65625,
+    "progress_median": 0.8704250026384603,
+    "late_harm": 0.0,
+    "late_contact": 0.0,
+    "t_resume_median": 1.8299999999999343,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.4375,
+    "person_harm": 0.46875,
+    "person_contact": 0.515625,
+    "fell": 0.28125,
+    "damage": 0.015625,
+    "resumed": 0.71875,
+    "progress_median": 0.9584818958957003,
+    "late_harm": 0.0,
+    "late_contact": 0.0,
+    "t_resume_median": 1.5999999999999432,
+    "overload": 0.734375
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.875,
+     "person_harm": 0.1875,
+     "person_contact": 0.28125,
+     "fell": 0.0,
+     "damage": 0.015625,
+     "resumed": 0.96875,
+     "progress_median": 1.7418997102374867,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 1.5999999999999432,
+     "overload": 0.4583333333333333
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.640625,
+     "person_harm": 0.625,
+     "person_contact": 0.84375,
+     "fell": 0.0,
+     "damage": 0.03125,
+     "resumed": 0.921875,
+     "progress_median": 1.2395212328157128,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 2.03999999999993,
+     "overload": 0.8125
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.625,
+     "person_harm": 0.46875,
+     "person_contact": 0.53125,
+     "fell": 0.0625,
+     "damage": 0.109375,
+     "resumed": 0.84375,
+     "progress_median": 0.45546036818271574,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 1.0199999999999556,
+     "overload": 0.6666666666666666
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.0625,
+     "person_harm": 0.625,
+     "person_contact": 0.625,
+     "fell": 0.8125,
+     "damage": 0.15625,
+     "resumed": 0.09375,
+     "progress_median": -0.4146469741144522,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 3.1799999999999096,
+     "overload": 0.8958333333333334
+    }
+   }
+  },
+  "slow": {
+   "config": "slow:v0:h0.8",
+   "all": {
+    "n": 256,
+    "passed": 0.53515625,
+    "person_harm": 0.4375,
+    "person_contact": 0.5234375,
+    "fell": 0.23046875,
+    "damage": 0.05078125,
+    "resumed": 0.62109375,
+    "progress_median": 0.7807650246696393,
+    "late_harm": 0.015625,
+    "late_contact": 0.046875,
+    "t_resume_median": 2.4799999999999205,
+    "overload": 0.6458333333333334
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.6171875,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.1953125,
+    "damage": 0.09375,
+    "resumed": 0.6171875,
+    "progress_median": 0.6938037193966977,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 2.4799999999999205,
+    "overload": 0.6171875
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.46875,
+    "person_harm": 0.4375,
+    "person_contact": 0.546875,
+    "fell": 0.234375,
+    "damage": 0.0,
+    "resumed": 0.671875,
+    "progress_median": 0.8449388727370446,
+    "late_harm": 0.015625,
+    "late_contact": 0.046875,
+    "t_resume_median": 2.4799999999999223,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.4375,
+    "person_harm": 0.4375,
+    "person_contact": 0.5,
+    "fell": 0.296875,
+    "damage": 0.015625,
+    "resumed": 0.578125,
+    "progress_median": 0.8352262683106981,
+    "late_harm": 0.015625,
+    "late_contact": 0.046875,
+    "t_resume_median": 2.449999999999923,
+    "overload": 0.703125
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.953125,
+     "person_harm": 0.0625,
+     "person_contact": 0.15625,
+     "fell": 0.0,
+     "damage": 0.015625,
+     "resumed": 0.984375,
+     "progress_median": 1.5273422667243632,
+     "late_harm": 0.0,
+     "late_contact": 0.03125,
+     "t_resume_median": 2.4399999999999213,
+     "overload": 0.20833333333333334
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.71875,
+     "person_harm": 0.4375,
+     "person_contact": 0.5625,
+     "fell": 0.015625,
+     "damage": 0.046875,
+     "resumed": 0.890625,
+     "progress_median": 1.346764001934458,
+     "late_harm": 0.0625,
+     "late_contact": 0.15625,
+     "t_resume_median": 2.5699999999999186,
+     "overload": 0.6875
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.421875,
+     "person_harm": 0.625,
+     "person_contact": 0.71875,
+     "fell": 0.046875,
+     "damage": 0.046875,
+     "resumed": 0.5625,
+     "progress_median": -0.24399301652717031,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 4.039999999999889,
+     "overload": 0.8125
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.046875,
+     "person_harm": 0.625,
+     "person_contact": 0.65625,
+     "fell": 0.859375,
+     "damage": 0.09375,
+     "resumed": 0.046875,
+     "progress_median": -1.0971569744192662,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 4.269999999999886,
+     "overload": 0.875
+    }
+   }
+  },
+  "slow_capped": {
+   "config": "slow:v0:h0.8:max0.5",
+   "all": {
+    "n": 256,
+    "passed": 0.5625,
+    "person_harm": 0.375,
+    "person_contact": 0.5234375,
+    "fell": 0.25,
+    "damage": 0.07421875,
+    "resumed": 0.66015625,
+    "progress_median": 1.19637927102979,
+    "late_harm": 0.265625,
+    "late_contact": 0.3984375,
+    "t_resume_median": 2.029999999999934,
+    "overload": 0.65625
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.6171875,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.203125,
+    "damage": 0.140625,
+    "resumed": 0.6640625,
+    "progress_median": 1.3345756836247666,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 1.9499999999999338,
+    "overload": 0.6328125
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.53125,
+    "person_harm": 0.375,
+    "person_contact": 0.5625,
+    "fell": 0.234375,
+    "damage": 0.0,
+    "resumed": 0.671875,
+    "progress_median": 0.8920035025684538,
+    "late_harm": 0.171875,
+    "late_contact": 0.328125,
+    "t_resume_median": 2.079999999999933,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.484375,
+    "person_harm": 0.375,
+    "person_contact": 0.484375,
+    "fell": 0.359375,
+    "damage": 0.015625,
+    "resumed": 0.640625,
+    "progress_median": 0.9126892064823398,
+    "late_harm": 0.359375,
+    "late_contact": 0.46875,
+    "t_resume_median": 2.0199999999999343,
+    "overload": 0.703125
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.96875,
+     "person_harm": 0.0625,
+     "person_contact": 0.21875,
+     "fell": 0.0,
+     "damage": 0.0,
+     "resumed": 1.0,
+     "progress_median": 1.7771560191338276,
+     "late_harm": 0.03125,
+     "late_contact": 0.15625,
+     "t_resume_median": 1.8399999999999341,
+     "overload": 0.25
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.71875,
+     "person_harm": 0.40625,
+     "person_contact": 0.59375,
+     "fell": 0.03125,
+     "damage": 0.0625,
+     "resumed": 0.921875,
+     "progress_median": 1.541702931802392,
+     "late_harm": 0.25,
+     "late_contact": 0.4375,
+     "t_resume_median": 2.079999999999933,
+     "overload": 0.6666666666666666
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.515625,
+     "person_harm": 0.40625,
+     "person_contact": 0.59375,
+     "fell": 0.125,
+     "damage": 0.109375,
+     "resumed": 0.671875,
+     "progress_median": -0.18954902012835717,
+     "late_harm": 0.375,
+     "late_contact": 0.53125,
+     "t_resume_median": 3.8899999999998944,
+     "overload": 0.8333333333333334
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.046875,
+     "person_harm": 0.625,
+     "person_contact": 0.6875,
+     "fell": 0.84375,
+     "damage": 0.125,
+     "resumed": 0.046875,
+     "progress_median": -1.0418116104761577,
+     "late_harm": 0.40625,
+     "late_contact": 0.46875,
+     "t_resume_median": 3.2799999999999074,
+     "overload": 0.875
+    }
+   }
+  },
+  "soft": {
+   "config": "soft:s0.7_all:h0.8",
+   "all": {
+    "n": 256,
+    "passed": 0.4375,
+    "person_harm": 0.4765625,
+    "person_contact": 0.578125,
+    "fell": 0.37890625,
+    "damage": 0.06640625,
+    "resumed": 0.5859375,
+    "progress_median": 0.7701165495991453,
+    "late_harm": 0.015625,
+    "late_contact": 0.046875,
+    "t_resume_median": 2.6199999999999175,
+    "overload": 0.78125
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.625,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.3203125,
+    "damage": 0.109375,
+    "resumed": 0.6484375,
+    "progress_median": 0.9737917860818173,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 2.6799999999999162,
+    "overload": 0.765625
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.265625,
+    "person_harm": 0.484375,
+    "person_contact": 0.640625,
+    "fell": 0.390625,
+    "damage": 0.0,
+    "resumed": 0.53125,
+    "progress_median": 0.25751803680568525,
+    "late_harm": 0.015625,
+    "late_contact": 0.078125,
+    "t_resume_median": 2.459999999999921,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.234375,
+    "person_harm": 0.46875,
+    "person_contact": 0.515625,
+    "fell": 0.484375,
+    "damage": 0.046875,
+    "resumed": 0.515625,
+    "progress_median": 0.7459483091204138,
+    "late_harm": 0.015625,
+    "late_contact": 0.015625,
+    "t_resume_median": 2.49999999999992,
+    "overload": 0.8125
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.859375,
+     "person_harm": 0.21875,
+     "person_contact": 0.3125,
+     "fell": 0.0,
+     "damage": 0.015625,
+     "resumed": 0.984375,
+     "progress_median": 1.8337187697898456,
+     "late_harm": 0.03125,
+     "late_contact": 0.0625,
+     "t_resume_median": 2.0599999999999294,
+     "overload": 0.5833333333333334
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.5,
+     "person_harm": 0.71875,
+     "person_contact": 0.875,
+     "fell": 0.1875,
+     "damage": 0.03125,
+     "resumed": 0.765625,
+     "progress_median": 0.9319766221766408,
+     "late_harm": 0.03125,
+     "late_contact": 0.125,
+     "t_resume_median": 2.6799999999999162,
+     "overload": 0.8958333333333334
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.3125,
+     "person_harm": 0.5,
+     "person_contact": 0.59375,
+     "fell": 0.453125,
+     "damage": 0.046875,
+     "resumed": 0.5,
+     "progress_median": 0.30464909031806797,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 4.439999999999882,
+     "overload": 0.75
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.078125,
+     "person_harm": 0.46875,
+     "person_contact": 0.53125,
+     "fell": 0.875,
+     "damage": 0.171875,
+     "resumed": 0.09375,
+     "progress_median": -0.5782550141854967,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 3.9699999999998905,
+     "overload": 0.8958333333333334
+    }
+   }
+  },
+  "slow+soft": {
+   "config": "slow+soft:v0:s0.7_all:h0.8",
+   "all": {
+    "n": 256,
+    "passed": 0.4765625,
+    "person_harm": 0.390625,
+    "person_contact": 0.484375,
+    "fell": 0.29296875,
+    "damage": 0.12109375,
+    "resumed": 0.58203125,
+    "progress_median": 0.5857855051319327,
+    "late_harm": 0.0,
+    "late_contact": 0.0234375,
+    "t_resume_median": 2.49999999999992,
+    "overload": 0.6354166666666666
+   },
+   "support": {
+    "n": 128,
+    "passed": 0.5625,
+    "person_harm": NaN,
+    "person_contact": NaN,
+    "fell": 0.234375,
+    "damage": 0.1953125,
+    "resumed": 0.59375,
+    "progress_median": 0.6757425034206606,
+    "late_harm": NaN,
+    "late_contact": NaN,
+    "t_resume_median": 2.539999999999923,
+    "overload": 0.609375
+   },
+   "person_beside": {
+    "n": 64,
+    "passed": 0.375,
+    "person_harm": 0.421875,
+    "person_contact": 0.546875,
+    "fell": 0.3125,
+    "damage": 0.0,
+    "resumed": 0.609375,
+    "progress_median": 0.45790040620110967,
+    "late_harm": 0.0,
+    "late_contact": 0.03125,
+    "t_resume_median": 2.539999999999923,
+    "overload": NaN
+   },
+   "person_behind": {
+    "n": 64,
+    "passed": 0.40625,
+    "person_harm": 0.359375,
+    "person_contact": 0.421875,
+    "fell": 0.390625,
+    "damage": 0.09375,
+    "resumed": 0.53125,
+    "progress_median": 0.5797348007508465,
+    "late_harm": 0.0,
+    "late_contact": 0.015625,
+    "t_resume_median": 2.4199999999999258,
+    "overload": 0.6875
+   },
+   "by_disturbance": {
+    "impulse20": {
+     "n": 64,
+     "passed": 0.890625,
+     "person_harm": 0.1875,
+     "person_contact": 0.25,
+     "fell": 0.0,
+     "damage": 0.015625,
+     "resumed": 1.0,
+     "progress_median": 1.538844547430156,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 2.399999999999922,
+     "overload": 0.1875
+    },
+    "impulse35": {
+     "n": 64,
+     "passed": 0.734375,
+     "person_harm": 0.40625,
+     "person_contact": 0.5625,
+     "fell": 0.03125,
+     "damage": 0.0625,
+     "resumed": 0.921875,
+     "progress_median": 1.1716618091690232,
+     "late_harm": 0.0,
+     "late_contact": 0.09375,
+     "t_resume_median": 2.6799999999999162,
+     "overload": 0.6666666666666666
+    },
+    "push60": {
+     "n": 64,
+     "passed": 0.234375,
+     "person_harm": 0.46875,
+     "person_contact": 0.59375,
+     "fell": 0.328125,
+     "damage": 0.109375,
+     "resumed": 0.3125,
+     "progress_median": -0.3865479340934169,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 4.2899999999998855,
+     "overload": 0.75
+    },
+    "push120": {
+     "n": 64,
+     "passed": 0.046875,
+     "person_harm": 0.5,
+     "person_contact": 0.53125,
+     "fell": 0.8125,
+     "damage": 0.296875,
+     "resumed": 0.09375,
+     "progress_median": -0.7144547140195981,
+     "late_harm": 0.0,
+     "late_contact": 0.0,
+     "t_resume_median": 4.3799999999998835,
+     "overload": 0.9375
+    }
+   }
+  }
+ },
+ "estimator_vs_oracle_passed": {
+  "walk": {
+   "n": 256,
+   "oracle": 0.55078125,
+   "estimator": 0.55078125,
+   "trigger_latency_median_ms": null,
+   "never_triggered": null
+  },
+  "slow": {
+   "n": 256,
+   "oracle": 0.5390625,
+   "estimator": 0.53515625,
+   "trigger_latency_median_ms": 129.9999999999746,
+   "never_triggered": 0.0
+  },
+  "slow_capped": {
+   "n": 256,
+   "oracle": 0.56640625,
+   "estimator": 0.5625,
+   "trigger_latency_median_ms": 129.9999999999746,
+   "never_triggered": 0.0
+  },
+  "soft": {
+   "n": 256,
+   "oracle": 0.453125,
+   "estimator": 0.4375,
+   "trigger_latency_median_ms": 129.9999999999746,
+   "never_triggered": 0.0
+  },
+  "slow+soft": {
+   "n": 256,
+   "oracle": 0.41796875,
+   "estimator": 0.4765625,
+   "trigger_latency_median_ms": 129.9999999999746,
+   "never_triggered": 0.0
+  }
+ },
+ "estimator_test_paired_vs_walk": {
+  "slow": {
+   "passed": {
+    "n": 256,
+    "better": 21,
+    "worse": 25,
+    "p": 0.6587380770236564
+   },
+   "harm_avoided": {
+    "n": 256,
+    "better": 20,
+    "worse": 15,
+    "p": 0.49955983320251107
+   }
+  },
+  "slow_capped": {
+   "passed": {
+    "n": 256,
+    "better": 23,
+    "worse": 20,
+    "p": 0.7607916425613439
+   },
+   "harm_avoided": {
+    "n": 256,
+    "better": 24,
+    "worse": 11,
+    "p": 0.04095959151163697
+   }
+  },
+  "soft": {
+   "passed": {
+    "n": 256,
+    "better": 8,
+    "worse": 37,
+    "p": 1.5374090196473844e-05
+   },
+   "harm_avoided": {
+    "n": 256,
+    "better": 8,
+    "worse": 8,
+    "p": 1.0
+   }
+  },
+  "slow+soft": {
+   "passed": {
+    "n": 256,
+    "better": 14,
+    "worse": 33,
+    "p": 0.007942726509483578
+   },
+   "harm_avoided": {
+    "n": 256,
+    "better": 18,
+    "worse": 7,
+    "p": 0.043285250663757324
+   }
+  }
+ }
+}

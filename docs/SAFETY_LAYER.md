@@ -155,3 +155,16 @@ Results are in `results/6_safety_layer/s0/README.md`. There were 1024 identical-
 - **Soft whole-body absorption (C3) is the large lever.** Person hits 35% → 8%, falls 24% → 14%, damage 11% → 3%. But C1–C3 pin stiffness at the floor and do not walk.
 
 **Decision:** the first new skill is a gated compliant-absorb reflex (L1). It is triggered by the Phase 1 detector, learns per-limb impedance, is bounded in time, and hands back to the task walker. Its pass criteria on S0 are in the S0 README. Safe descent (L3) comes second.
+
+## 9. First capability: yield and resume (2026-12-05)
+
+Results are in `results/6_safety_layer/yield_resume/README.md`: S0's walking states, branch parameters chosen on half the gait phases and reported on the other half.
+
+- **Shoves: works.** A brief stop, triggered by the momentum observer at 35 N (median latency about 40 ms; zero false alarms in 20 minutes of walking), passes more often: 76% → 84%, p = 0.03. It cuts harmful person contact from 41% to 25% (p = 0.006), with falls at 1% vs 0%, and the robot resumes walking (94%).
+- **Sustained pushes: stopping is the wrong response.** Pass falls from 34% to 23%. The observer's time above threshold does not separate shoves from pushes reliably.
+- **Lowering an untrained walker's stiffness makes it fall,** even at 70% gain. Compliance has to be trained into the policy, and C1–C3 show that training it in without a task-retention term loses walking.
+
+**Next:**
+1. a shove/push classifier from the observer (force profile, not just duration) or Phase 1's learned type head;
+2. a learned response for sustained pushes (walk with the push, or brace), trained from S0-style branch states with a resume requirement;
+3. safe descent for the 120 N cases.
